@@ -1,7 +1,7 @@
 // Run: node check.mjs. Tests the mail reading between the college markers in index.html. All rows are made up.
 import fs from "node:fs"; import assert from "node:assert/strict";
 const html = fs.readFileSync(new URL("index.html", import.meta.url), "utf8"), src = html.split("/* college:start */")[1].split("/* college:end */")[0];
-const { WANT, mailText, splitQuote, forMe, divsIn, dateIn, hasTime, seat, cleanItem, fold } = new Function(src + ";return{WANT,mailText,splitQuote,forMe,divsIn,dateIn,hasTime,seat,cleanItem,fold}")();
+const { WANT, mailText, splitQuote, forMe, divsIn, dateIn, hasTime, seat, cleanItem, fold, courseIn } = new Function(src + ";return{WANT,mailText,splitQuote,forMe,divsIn,dateIn,hasTime,seat,cleanItem,fold,courseIn}")();
 
 const t = mailText(`<style>p{}</style><p>Dear&nbsp;All, 5 &lt; 6</p><table><tr><td><p>1</p></td><td>Tue</td><td>15-Dec-26</td><td></td></tr><tr><td>2</td><td>Fri</td><td>18-Dec-26</td></tr></table>Bye`);
 assert.equal(t, "Dear All, 5 < 6\n1 | Tue | 15-Dec-26\n2 | Fri | 18-Dec-26\nBye");
@@ -35,4 +35,8 @@ assert.deepEqual(fold([cls("2027-01-16", "11:50")], [{ ...cls("2027-01-16", ""),
 const due = (k, start) => ({ key: "cap|deadline|" + k, type: "deadline", course: "Cap", title: k, date: "2027-01-15", start, at }); assert.equal(fold([due("round 7", "23:30")], [due("round 8", "13:10"), due("assignment 7", "")]).length, 3);
 const L = { link: "https://example.com/9" }; assert.equal(fold([{ ...due("round 8", "13:10"), ...L }], [{ ...due("capstone round 8", "13:10"), ...L }]).length, 1, "same mail read twice"); assert.equal(fold([], [{ ...due("assignment 1", "23:59"), ...L }, { ...due("assignment 2", "23:59"), ...L }]).length, 2);
 assert.ok(WANT.test("OB 2 Quiz 2 - Seating Arrangment") && WANT.test("VRCM - extra class") && !WANT.test("Canteen menu"));
+const W = [" cf =Corporate Finance", " production and operations =POM", " pom =POM", " sm =Strategic Management", " negotiation=Negotiations", " a teacher =Corporate Finance", "=broken", " x ="], K = ["Corporate Finance", "Production & Operations Management", "Strategic Management", "Negotiations: Skills"], at1 = (...x) => courseIn(x, W, K);
+assert.equal(at1("CF_CO_2026.pdf"), K[0]); assert.equal(at1("Fw: POM1 slides"), K[1], "the folder's short name becomes the name on your list"); assert.equal(at1("Negotiations workshop"), K[3]); assert.equal(at1("strategic mgmt case"), K[2]);
+assert.equal(at1("CF and SM quiz", "Corporate Finance"), "", "two courses in one place: a person decides"); assert.equal(at1("Fw: Inform", undefined, "A Teacher a.teacher@example.com"), K[0]); assert.equal(at1("Canteen menu", "Smart class", "cfo@example.com"), "");
+assert.equal(courseIn(["Corporate Finance case"], [], K), K[0], "works without the word list"); assert.equal(courseIn(["CF case"], [], []), "");
 console.log("All checks passed");
