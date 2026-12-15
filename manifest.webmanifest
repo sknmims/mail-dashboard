@@ -1,5 +1,5 @@
 {
-  "id": "./", "name": "Mail dashboard", "short_name": "Mail", "description": "College mail sorted into urgent items, deadlines and files.",
+  "id": "/mail-dashboard/", "name": "Mail dashboard", "short_name": "Mail", "description": "College mail sorted into urgent items, deadlines and files.",
   "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#0b0c0e", "theme_color": "#eceef1",
   "icons": [
     { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },

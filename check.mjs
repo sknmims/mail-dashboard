@@ -53,4 +53,6 @@ assert.equal(R(F("Round 1 Submission - 3 days left", banner + " Submit by 18 Nov
 assert.equal(F("Re: Corporate Project", "The deadline is 20 November 2026, 12:00 PM").due, "2026-11-20", "but its date still shows"); assert.equal(R(F("Quiz marks", "Please find your marks")), "info"); assert.equal(F("Canteen menu", "Dosa today"), null); assert.equal(F("Security: You have messages in quarantine", banner + " Held as of 18/11/2026. You must review them."), null); assert.equal(F("Your login passcode", "Use it by 18 November 2026"), null);
 const nd = F("Quiz 3 guidelines", "Read these carefully"); assert.deepEqual([R(nd), R(nd, "2026-11-21")], ["deadline", "info"], "no date: asks for three days, then stops");
 assert.equal(R(F("Civic internship", "Each student is required to meet the mentor before January 20, 2027 (Wednesday).")), "deadline");
+// "./" here means the whole github.io site, which is what College uses, and browsers would then take the two for one app.
+assert.equal(JSON.parse(fs.readFileSync(new URL("manifest.webmanifest", import.meta.url), "utf8")).id, "/mail-dashboard/");
 console.log("All checks passed");
