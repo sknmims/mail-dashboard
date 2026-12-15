@@ -79,7 +79,7 @@ h1{margin:0;font-size:clamp(calc(32px*var(--tz)),4.5vw,calc(48px*var(--tz)));lin
 .range label{display:inline-flex;align-items:center;gap:6px;font-size:calc(13px*var(--tz));font-weight:600;color:var(--mute)}
 .range input{min-height:40px;border:1px solid var(--line);border-radius:999px;padding:0 12px;background:var(--card);color:var(--ink);font:600 calc(16px*var(--tz)) var(--font,Manrope,system-ui,sans-serif)}
 .grid{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));
- grid-template-areas:"sched unread week" "sched note week" "trend note files" "trend prog files" "rules rules rules"}
+ grid-template-areas:"ask ask ask" "sched unread week" "sched note week" "trend note files" "trend prog files" "rules rules rules"}
 .card{background:var(--card);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px #0000000a}
 .card.black{background:#000;color:#fff}
 .card.yellow{background:var(--yellow);color:#231a00}
@@ -214,11 +214,17 @@ h2{margin:0;font-size:calc(16px*var(--tz));font-weight:700}
 .pfoot{position:sticky;bottom:-40px;background:var(--card);padding:12px 0 0;display:flex;gap:8px;align-items:center}
 #bodywrap{contain:paint;background:var(--card);overflow:auto;border-radius:14px;border:1px solid var(--line);margin-top:8px}
 #mailbody{display:block}
-@media(max-width:1080px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"unread week" "sched week" "sched note" "trend note" "files files" "rules rules" "prog prog"}}
+#gather{grid-area:ask;display:grid;grid-template-columns:minmax(200px,1fr) 3fr;align-items:center;gap:12px 20px}#briefBox:empty,#weekBox:empty{display:none}#gather h2{margin:0}#gather p{margin:4px 0 0;color:var(--mute);font-size:calc(13px*var(--tz))}
+.gb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.gb button{min-height:60px;padding:8px 14px;border-radius:16px;text-align:left;background:var(--chip);line-height:1.3}.gb b,.gb small{display:block}.gb small{font-weight:500;font-size:calc(12px*var(--tz));color:var(--mute);margin-top:2px}.gb button:hover:enabled{border-color:var(--ink)}
+.setup{max-width:640px;margin:0 auto;gap:16px}.setup h2{margin:0;font-size:calc(24px*var(--tz));letter-spacing:-.02em;outline:0}.setup p{margin:0}.setup ol,.setup ul{margin:0;padding-left:22px;display:grid;gap:8px}.setup .srow{grid-template-columns:minmax(0,1fr)}.setup details{border:1px solid var(--line);border-radius:14px;padding:12px 14px}.setup summary{cursor:pointer;font-weight:600;min-height:24px}.setup details>*+*{margin-top:10px}
+.setup input[type=url]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--chip);color:var(--ink);font:inherit;font-size:calc(16px*var(--tz))}.setup .suF{justify-content:flex-end;border-top:1px solid var(--line);padding-top:16px}.setup .suF #suBack{margin-right:auto}.setup button.dark,.setup a.btn{min-height:44px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn.dark{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.solo :is(.side,.acts,#status,.range,#dashView){display:none}.solo .app{display:block;padding-top:min(8vh,64px)}.solo header{max-width:672px}
+@media(max-width:1080px){#gather{grid-template-columns:minmax(0,1fr)}.gb{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"ask ask" "unread week" "sched week" "sched note" "trend note" "files files" "rules rules" "prog prog"}}
 @media(max-width:900px){.rules{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;top:0;z-index:4;height:auto;flex-direction:row;justify-content:center;padding:8px;background:var(--bg);border-bottom:1px solid var(--line)}.logo{display:none}.side{justify-content:space-around}.side .setb{margin-top:0}.side button{width:auto;min-height:52px;padding:4px 10px;gap:2px;font-size:calc(11px*var(--tz))}.qb{top:0;right:0}.srow{grid-template-columns:minmax(0,1fr)}
  .mrow input{width:26px;height:26px}.mopen{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"from meta" "sub sub";gap:2px 8px}.mfrom{grid-area:from}.msub{grid-area:sub;flex-direction:column;align-items:stretch;gap:0}.msub b{max-width:100%}.mmeta{grid-area:meta}.mmeta .k:not(.k-exam){display:none}
- .grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"note" "sched" "unread" "week" "files" "rules" "trend" "prog"}}
+ .grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"note" "sched" "ask" "unread" "week" "files" "rules" "trend" "prog"}}
 </style>
 </head>
 <body>
@@ -233,13 +239,17 @@ h2{margin:0;font-size:calc(16px*var(--tz));font-weight:700}
 <div>
 <header>
   <div><h1>Mail dashboard</h1><p id="status">Connecting to Outlook…</p></div>
-  <div class="acts"><button id="sort" hidden>Sort new mail</button><button id="toRules">Rules</button><button id="refresh" disabled>Refresh</button><button id="install" class="dark" hidden>Install as app</button></div>
+  <div class="acts"><a class="btn dark" id="fix" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener" hidden>Connect Outlook</a><button id="toRules">Ask Claude</button><button id="refresh" class="dark" disabled>Get new mail</button><button id="install" class="dark" hidden>Install as app</button></div>
 </header>
 <div class="range" id="range" role="group" aria-label="Date range">
   <button data-preset="start">From 11 Dec</button><button data-preset="today">Today</button><button data-preset="7">Last 7 days</button><button data-preset="30">Last 30 days</button>
   <label>From <input type="date" id="from"></label><label>To <input type="date" id="to"></label>
 </div>
 <main class="grid" id="dashView">
+  <section class="card" id="gather" aria-labelledby="gT" hidden>
+    <div><h2 id="gT">Extra help from Claude</h2><p id="gWhy"></p></div>
+    <div class="gb"><button id="sort"><b>Check my sorting</b><small></small></button><button id="gBrief"><b>Write my briefing</b><small></small></button><button id="gWeek"><b>Plan my week</b><small></small></button><button id="gShare"><b>Send dates to College</b><small></small></button></div>
+  </section>
   <section class="card" style="grid-area:sched">
     <div class="hd"><h2>Coming up</h2><div class="pager"><button id="calAll" class="calb" hidden aria-label="Add all upcoming dates to your Outlook calendar" style="white-space:nowrap;font-size:calc(12px*var(--tz))">Add all</button><button id="sPrev" aria-label="Earlier">‹</button><button id="sNext" aria-label="Later">›</button></div></div>
     <ul id="sched" class="rows"></ul>
@@ -307,7 +317,11 @@ h2{margin:0;font-size:calc(16px*var(--tz));font-weight:700}
   </div>
 </section>
 <section id="settingsView" class="mailbox" hidden>
-  <div class="card"><div class="srow"><div><b>You</b><small>Used to pick out what's for your division, and to find your seat in seating lists.</small></div><div class="crow me"><input id="me-roll" placeholder="Roll number" aria-label="Roll number" autocomplete="off"><input id="me-sap" placeholder="SAP ID" aria-label="SAP ID" inputmode="numeric" autocomplete="off"><input id="me-div" placeholder="Division" aria-label="Division" maxlength="2" autocomplete="off"><input id="me-el" placeholder="Elective and group" aria-label="Elective and group" autocomplete="off"></div></div><div class="srow"><div><b>Courses</b><small>This term's course names, separated by commas.</small></div><textarea id="me-courses" rows="2" aria-label="Courses" spellcheck="false"></textarea></div><div class="srow"><div><b>College dashboard</b><small>Quizzes, seats, deadlines, extra and cancelled classes and course files go to it from your mail. <span id="shareS" aria-live="polite"></span></small></div><div class="crow"><button id="shareNow" class="dark">Share now</button><button id="shareCopy">Copy for College</button></div></div><div class="srow"><div><b>Save folder</b><small>Where Save puts files. Change the folder per file after saving.</small></div><div class="crow"><input id="setRoot" aria-label="Save folder" spellcheck="false"><button id="setRootShow">Show</button></div></div><div class="srow"><div><b>When Claude runs</b><small>Only when I ask: nothing uses Claude until you press Sort new mail, Brief me now, Share now or another Claude button. By itself: while this is open, Claude sorts new mail, shares it with College and writes briefings and the weekly digest on time.</small></div><div class="chips" role="group" aria-label="When Claude runs"><button data-set="auto" data-v="false">Only when I ask</button><button data-set="auto" data-v="true">By itself</button></div></div><div class="srow"><div><b>Daily briefings</b><small>Claude checks your mail at these times and writes the day's notes and to-dos: for today before noon, for tomorrow after. Runs while the dashboard is open, or as soon as you open it, if Claude runs by itself.</small></div><div><div class="chips" id="times"></div><div class="crow" style="margin-top:8px"><input type="time" id="timeNew" aria-label="New briefing time"><button id="timeAdd">Add time</button><button id="briefNow" class="dark">Brief me now</button></div></div></div><div class="srow"><div><b>Copy to OneDrive</b><small>Each saved file also goes to the same folder in your OneDrive, with a OneDrive ↗ link that opens it on any device. Your PC folder is unchanged.</small></div><div class="chips" role="group"><button data-set="odOn" data-v="true">On</button><button data-set="odOn" data-v="false">Off</button></div></div><div class="srow"><div><b>OneDrive folder</b><small>Its place on this PC, and its address on the web for the OneDrive ↗ links.</small></div><div class="crow me"><input id="setOd" placeholder="C:\Users\you\OneDrive\College" aria-label="OneDrive folder on this PC" spellcheck="false"><input id="setWeb" placeholder="https://…sharepoint.com/…" aria-label="OneDrive folder web address" spellcheck="false"></div></div><div class="srow"><div><b>Weekly digest</b><small>A week-ahead summary in the yellow card, at this day and time.</small></div><div><div class="chips" role="group"><button data-set="weekOn" data-v="true">On</button><button data-set="weekOn" data-v="false">Off</button></div><div class="crow" style="margin-top:8px"><select id="weekDay" aria-label="Digest day" class="sel"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select><input type="time" id="weekTime" aria-label="Digest time"><button id="weekNow">Write it now</button></div></div></div><div class="srow"><div><b>Sender groups</b><small>Name a group and list senders: full addresses, or part of a name or address. Groups become filters in the Mailbox.</small></div><div><div id="groups"></div><button id="grpAdd">Add group</button></div></div><div class="srow"><div><b>Queue files at briefings</b><small>Adds new attachments to the save queue. They download when you press Run now.</small></div><div class="chips" role="group"><button data-set="briefFiles" data-v="true">On</button><button data-set="briefFiles" data-v="false">Off</button></div></div><div class="srow"><div><b>Theme</b></div><div class="chips" role="group"><button data-set="theme" data-v="system">System</button><button data-set="theme" data-v="light">Light</button><button data-set="theme" data-v="dark">Dark</button></div></div><div class="srow"><div><b>Text size</b></div><div class="chips" role="group"><button data-set="text" data-v="0.92">Small</button><button data-set="text" data-v="1">Default</button><button data-set="text" data-v="1.12">Large</button><button data-set="text" data-v="1.25">Larger</button></div></div><div class="srow"><div><b>Font</b></div><div class="chips" role="group"><button data-set="font" data-v="manrope">Manrope</button><button data-set="font" data-v="system">System</button><button data-set="font" data-v="serif">Serif</button></div></div><div class="srow"><div><b>Display size</b><small>Makes everything bigger or smaller.</small></div><div class="chips" role="group"><button data-set="zoom" data-v="0.9">90%</button><button data-set="zoom" data-v="1">100%</button><button data-set="zoom" data-v="1.1">110%</button><button data-set="zoom" data-v="1.25">125%</button></div></div><div class="srow"><div><b>Open on</b><small>The view you see first.</small></div><div class="chips" role="group"><button data-set="open" data-v="last">Where I left off</button><button data-set="open" data-v="dash">Dashboard</button><button data-set="open" data-v="mail">Mailbox</button><button data-set="open" data-v="queue">Queue</button></div></div><div class="srow"><div><b>Check for new mail</b></div><div class="chips" role="group"><button data-set="refresh" data-v="10">Every 10 min</button><button data-set="refresh" data-v="30">Every 30 min</button><button data-set="refresh" data-v="0">Only when I press Refresh</button></div></div><div class="srow"><div><b>Desktop alerts</b><small>For urgent mail and saved files, in the installed app.</small></div><div class="chips" role="group"><button data-set="notify" data-v="true">On</button><button data-set="notify" data-v="false">Off</button></div></div><div class="srow"><div><b>Default start date</b><small>Used by the first date button.</small></div><input type="date" id="setStart" aria-label="Default start date"></div><div class="srow"><div><b>Reset</b><small>Look, times and alerts go back to the defaults. Your details and folders stay.</small></div><div><button id="setReset">Reset settings</button></div></div></div>
+  <div class="card"><div class="srow"><div><b>Setup</b><small>Go through the first steps again.</small></div><div class="crow"><button data-view="setup">Run setup again</button></div></div><div class="srow"><div><b>You</b><small>Used to pick out what's for your division, and to find your seat in seating lists.</small></div><div class="crow me"><input id="me-roll" placeholder="Roll number" aria-label="Roll number" autocomplete="off"><input id="me-sap" placeholder="SAP ID" aria-label="SAP ID" inputmode="numeric" autocomplete="off"><input id="me-div" placeholder="Division" aria-label="Division" maxlength="2" autocomplete="off"><input id="me-el" placeholder="Elective and group" aria-label="Elective and group" autocomplete="off"></div></div><div class="srow"><div><b>Courses</b><small>This term's course names, separated by commas.</small></div><textarea id="me-courses" rows="2" aria-label="Courses" spellcheck="false"></textarea></div><div class="srow"><div><b>College dashboard</b><small>Quizzes, seats, deadlines, extra and cancelled classes and course files go to it from your mail. <span id="shareS" aria-live="polite"></span></small></div><div class="crow"><button id="shareNow" class="dark">Send dates to College</button><button id="shareCopy">Copy for College</button></div></div><div class="srow"><div><b>Save folder</b><small>Where Save puts files. Change the folder per file after saving.</small></div><div class="crow"><input id="setRoot" aria-label="Save folder" spellcheck="false"><button id="setRootShow">Show</button></div></div><div class="srow"><div><b>When Claude runs</b><small>Sorting, dates, courses and files never need it. Only when I ask: Claude runs when you press one of its buttons. By itself: while this is open, Claude also checks the sorting, sends dates to College and writes briefings and the weekly plan on time.</small></div><div class="chips" role="group" aria-label="When Claude runs"><button data-set="auto" data-v="false">Only when I ask</button><button data-set="auto" data-v="true">By itself</button></div></div><div class="srow"><div><b>Daily briefings</b><small>Claude checks your mail at these times and writes the day's notes and to-dos: for today before noon, for tomorrow after. Runs while the dashboard is open, or as soon as you open it, if Claude runs by itself.</small></div><div><div class="chips" id="times"></div><div class="crow" style="margin-top:8px"><input type="time" id="timeNew" aria-label="New briefing time"><button id="timeAdd">Add time</button><button id="briefNow" class="dark">Write my briefing</button></div></div></div><div class="srow"><div><b>Copy to OneDrive</b><small>Each saved file also goes to the same folder in your OneDrive, with a OneDrive ↗ link that opens it on any device. Your PC folder is unchanged.</small></div><div class="chips" role="group"><button data-set="odOn" data-v="true">On</button><button data-set="odOn" data-v="false">Off</button></div></div><div class="srow"><div><b>OneDrive folder</b><small>Its place on this PC, and its address on the web for the OneDrive ↗ links.</small></div><div class="crow me"><input id="setOd" placeholder="C:\Users\you\OneDrive\College" aria-label="OneDrive folder on this PC" spellcheck="false"><input id="setWeb" placeholder="https://…sharepoint.com/…" aria-label="OneDrive folder web address" spellcheck="false"></div></div><div class="srow"><div><b>Weekly digest</b><small>A week-ahead summary in the yellow card, at this day and time.</small></div><div><div class="chips" role="group"><button data-set="weekOn" data-v="true">On</button><button data-set="weekOn" data-v="false">Off</button></div><div class="crow" style="margin-top:8px"><select id="weekDay" aria-label="Digest day" class="sel"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select><input type="time" id="weekTime" aria-label="Digest time"><button id="weekNow" class="dark">Plan my week</button></div></div></div><div class="srow"><div><b>Sender groups</b><small>Name a group and list senders: full addresses, or part of a name or address. Groups become filters in the Mailbox.</small></div><div><div id="groups"></div><button id="grpAdd">Add group</button></div></div><div class="srow"><div><b>Queue files at briefings</b><small>Adds new attachments to the save queue. They download when you press Run now.</small></div><div class="chips" role="group"><button data-set="briefFiles" data-v="true">On</button><button data-set="briefFiles" data-v="false">Off</button></div></div><div class="srow"><div><b>Theme</b></div><div class="chips" role="group"><button data-set="theme" data-v="system">System</button><button data-set="theme" data-v="light">Light</button><button data-set="theme" data-v="dark">Dark</button></div></div><div class="srow"><div><b>Text size</b></div><div class="chips" role="group"><button data-set="text" data-v="0.92">Small</button><button data-set="text" data-v="1">Default</button><button data-set="text" data-v="1.12">Large</button><button data-set="text" data-v="1.25">Larger</button></div></div><div class="srow"><div><b>Font</b></div><div class="chips" role="group"><button data-set="font" data-v="manrope">Manrope</button><button data-set="font" data-v="system">System</button><button data-set="font" data-v="serif">Serif</button></div></div><div class="srow"><div><b>Display size</b><small>Makes everything bigger or smaller.</small></div><div class="chips" role="group"><button data-set="zoom" data-v="0.9">90%</button><button data-set="zoom" data-v="1">100%</button><button data-set="zoom" data-v="1.1">110%</button><button data-set="zoom" data-v="1.25">125%</button></div></div><div class="srow"><div><b>Open on</b><small>The view you see first.</small></div><div class="chips" role="group"><button data-set="open" data-v="last">Where I left off</button><button data-set="open" data-v="dash">Dashboard</button><button data-set="open" data-v="mail">Mailbox</button><button data-set="open" data-v="queue">Queue</button></div></div><div class="srow"><div><b>Check for new mail</b></div><div class="chips" role="group"><button data-set="refresh" data-v="10">Every 10 min</button><button data-set="refresh" data-v="30">Every 30 min</button><button data-set="refresh" data-v="0">Only when I press Get new mail</button></div></div><div class="srow"><div><b>Desktop alerts</b><small>For urgent mail and saved files, in the installed app.</small></div><div class="chips" role="group"><button data-set="notify" data-v="true">On</button><button data-set="notify" data-v="false">Off</button></div></div><div class="srow"><div><b>Trimester start</b><small>The dashboard shows mail from this day on.</small></div><input type="date" id="setStart" aria-label="Default start date"></div><div class="srow"><div><b>Reset</b><small>Look, times and alerts go back to the defaults. Your details and folders stay.</small></div><div><button id="setReset">Reset settings</button></div></div></div>
+</section>
+<section id="setupView" class="mailbox" hidden>
+  <div class="card setup"><p class="hint" id="suN"></p><h2 id="suT" tabindex="-1"></h2><div id="suB" style="display:grid;gap:14px"></div><p class="warn" id="suE" role="alert" hidden></p>
+    <div class="crow suF"><button id="suBack">Back</button><button id="suNext" class="dark">Continue</button></div></div>
 </section>
 <section id="queueView" class="mailbox" hidden>
   <div class="card">
@@ -355,7 +369,8 @@ const courseIn=(from,words,courses)=>{const W=words.map(w=>w.split("=")).filter(
   return""};
 // The writer's own words, and what they forwarded or replied to, without the From/To/Cc lines (those name every division).
 const splitQuote=t=>{const L=t.split("\n"),head=/^(from|sent|date|to|cc|bcc|subject|importance)\s*:/i,at=L.findIndex((l,i)=>/^from\s*:/i.test(l)&&L.slice(i+1,i+5).some(x=>/^(sent|date)\s*:/i.test(x)));
-  const body=a=>a.filter(l=>!head.test(l)&&!/^_{5,}$|^get outlook for/i.test(l)).join("\n");return at<0?{own:body(L),quote:""}:{own:body(L.slice(0,at)),quote:body(L.slice(at))}};
+  const body=(a,q)=>{let h=false;return a.filter(l=>{const x=head.test(l);h=/^from\s*:/i.test(l)||h&&x;return!(q&&x&&(h||!/^date/i.test(l)))&&!/^_{5,}$|^get outlook for/i.test(l)}).join("\n")}; // "Date: 18 Nov" in the mail itself is kept
+  return at<0?{own:body(L),quote:""}:{own:body(L.slice(0,at)),quote:body(L.slice(at),true)}};
 // Divisions a line names ("Div: G & H", "Divisions A to E"). "*" means all of them.
 const divsIn=s=>{const out=new Set;if(/\ball (the )?div/i.test(s))out.add("*");
   for(const m of s.matchAll(/\b[Dd][Ii][Vv](?:[Ss]|[Ii][Ss][Ii][Oo][Nn][Ss]?)?\b[\s.:()-]*([A-Z]\b(?:[\s(]*(?:,|&|\/|-|–|\bto\b|\band\b)[\s,]*(?:[Dd]iv\w*\.?\s*)?[A-Z]\b)*)/g)){
@@ -375,7 +390,7 @@ const dateIn=(text,date,got)=>{if(!/^\d{4}-\d\d-\d\d$/.test(date||""))return fal
   for(const p of pats)for(const x of t.matchAll(new RegExp(p,"g"))){const near=[t.slice(0,x.index).match(/([a-z]+)[\s,.(|:-]*$/)?.[1],t.slice(x.index+x[0].length).match(/^[\s,.(|:-]*([a-z]+)/)?.[1]].filter(w=>w&&w.length>2&&WDAY.some(k=>k.startsWith(w)||k.slice(0,4)===w));
     if(!near.length||near.some(w=>wd.startsWith(w)||wd.slice(0,4)===w))return true}
   const gap=Math.round((Date.parse(date)-Date.parse(r))/864e5);
-  return gap===0&&/\btoday\b/.test(t)||gap===1&&/\b(tomorrow|tmrw|tmr)\b/.test(t)||gap>=0&&gap<8&&new RegExp(`\\b(on|this|next|coming|by)\\s+${wd}\\b`).test(t)};
+  return gap===0&&/\btoday\b/.test(t)||gap===1&&/\b(tomorrow|tmrw|tmr)\b/.test(t)||gap>=0&&gap<8&&new RegExp(`\\b(on|this|next|coming|by)\\s+${wd}\\b(?![\\s,]*(?:the\\s+)?(?:\\d{1,2}(?:st|nd|rd|th|[/-]\\d|[\\s-]*(?:${MON.map(m=>m.slice(0,3)).join("|")}))|${MON.map(m=>m.slice(0,3)).join("|")}))`).test(t)}; // "on Saturday 28th" means the 28th, not this Saturday
 const hasTime=(text,hm)=>{if(!/^\d\d:\d\d$/.test(hm||""))return false;const[h,m]=hm.split(":"),H=+h,h12=H%12||12,ap=H<12?"a":"p",t=low(text),mer="\\s*([ap])\\.?\\s?m\\b";
   for(const x of t.matchAll(new RegExp(`(?<![\\d:.])0?(${H}|${h12})\\s*[:.]\\s*${m}(?:[:.]00)?(?!\\d)(?:${mer})?`,"g")))if(!x[2]||x[2]===ap)return true;
   if(new RegExp(`(?<!\\d)${h}${m}\\s*(hrs?|hours)\\b`).test(t)||H===12&&m==="00"&&/\bnoon\b/.test(t))return true;
@@ -406,6 +421,38 @@ const fold=(old,inc)=>{const out=old.map(x=>({...x})),was=new Set(old.map(x=>x.k
     const[a,b]=o.at<=x.at?[o,x]:[x,o],r={...a,key:o.key};if(a!==x&&b.date&&a.date&&b.date!==a.date){r.start=r.end=r.room=""}
     for(const[k,v]of Object.entries(b))if(k!=="key"&&v!==""&&v!=null)r[k]=v;r.check=b.check||(b.date?"":a.check)||"";out[i]=r}
   return out};
+// Sorting without Claude: what a mail is, its date and time, and whether you have to act, from its own words.
+const EXT=/\*{3,}[^*]{0,20}MAIL BELOW IS FROM AN EXTERNAL[^*]*\*{3,}/i,NAG=/You don['’]?t often get email from \S+( Learn why this is important)?/i;
+const DONE=/\b(marks|results?|scores?|grades?|slides?|ppts?|reading|course outlines?|photographs?|recordings?)\b/i;
+const CLUB=/\b(regist(er|rations?)|rsvp|join us|webinar|podcast|series|episode|pre-?placement|(live|corporate) projects?|internship program|competitions?|challenge|hackathon|conclave|fest|guest lecture|live session|hosting|attendees|digest|newsletter|certification|applications?|apply|last marketeer|santa)\b/i;
+const MUST=/\b(you (have|need) to|(is|are) required to|must (complete|submit|attend|meet|report|fill)|you must|interview|mandatory|compulsory|last (date|day|reminder)|final (reminder|notice)|deadline|on or before|no later than|without fail|unless|(till|until|by) (today|tomorrow|tonight|\d))\b/i,NOW=/\b((last|final) reminder|immediately|asap|urgent(ly)?)\b/i;
+const SORTK=[["admin",/\b(feedback|library)\b/i],["exam",/\b(re-?quiz|quiz(zes)?|(class|mid|end|surprise)[ -]?(term|test)s?( test)?|midterms?|tests?|exams?|examinations?|viva|seating)\b/i],
+  ["class",/\b((class|session|lecture)(es|s)?\b.{0,50}\b(cancel|postpon|prepon|reschedul|shift)\w*|reschedul\w*|extra (class|session|lecture)(es|s)?|change (of|in) (venue|room|class)|time ?table)\b/i],
+  ["assignment",/\b(assignments?|submissions?|submit|group project|presentations?|capstone|simulation)\b/i],["admin",/\b(fees?|feedback|attendance|electives?|enrol\w*|undertaking)\b/i]];
+const topicOf=s=>String(s||"").replace(/^\s*((re|fwd?)\s*:\s*)+/i,"").replace(/^((important|imp|announcement|(gentle |final |last )?reminder|urgent)( communication| notice)?\s*[:|–-]+\s*)+/i,"").replace(/\s+/g," ").trim();
+// A preview is one line, so the quoted mail and each division's part get their own lines first.
+const previewText=s=>{let t=String(s||"");const i=t.search(/\bFrom:\s.{1,160}?\b(Sent|Date):/);if(i>=0)t=t.slice(0,i)+"\n"+t.slice(i).replace(/\s+(Sent|Date|To|Cc|Subject):/g,"\n$1:");return t.replace(/_{5,}/g,"\n").replace(/\s(?=DIV\w*\s+[A-Z]\b)/g,"\n")};
+const clock=s=>{let m=/(?<![\d:.]|after )(\d{1,2})(?:[:.]([0-5]\d))?(?::00)?\s*(?:(?:to|-|–|and|&)\s*(\d{1,2})(?:[:.]\d\d)?\s*)?([ap])\s?m\b/i.exec(s);
+  if(m&&+m[1]<24){const h=+m[1]%12,pm=m[4].toLowerCase()==="p"&&!(m[3]&&+m[3]%12<h);return`${String(+m[1]>12?+m[1]:h+(pm?12:0)).padStart(2,"0")}:${m[2]||"00"}`}
+  m=/(?<!\d)([01]?\d|2[0-3])[:.]?([0-5]\d)\s*(hrs?|hours)\b/i.exec(s);return m?`${m[1].padStart(2,"0")}:${m[2]}`:/\b(12 )?noon\b/i.test(s)?"12:00":""};
+// The first date on or after `from`. Sentences that sound like a deadline go first; in a table the nearest date wins, with the time that follows it in its row.
+// "Tomorrow" in an older, quoted mail means another day, so it is ignored there.
+const SIG=/\b(by|before|till|until|last (date|day)|deadline|due|extended|scheduled|held|clos(e|es|ing)|reschedul\w*|postpon\w*|submi\w+|tomorrow|today)\b/i,DAYISH=new RegExp(`\\d[/.-]\\d|${MON.map(m=>m.slice(0,3)).join("|")}|today|tomorrow|tmr|\\w+day\\b`,"i");
+const findDate=(text,got,own,from=got)=>{const t=own?text.replace(/\b(tonight|end of (the )?day)\b/gi,"today"):text.replace(/\b(today|tonight|tomorrow|tmrw?|(on|this|next|coming|by)\s+(?=\w{3,6}day\b))/gi," "),lag=Math.max(0,Math.round((Date.parse(from)-Date.parse(got))/864e5));let best=null;
+  for(const s of t.split(/\n|[.!?;•](?=\s)/).filter(s=>DAYISH.test(s)).sort((a,b)=>SIG.test(b)-SIG.test(a)))for(let n=lag;n<=lag+120;n++){const date=isoAdd(got,n);if(!dateIn(s,date,got))continue;
+    if(!s.includes(" | "))return best||{date,time:clock(s)};const c=s.split(" | ");if(!best||date<best.date)best={date,time:clock(c.slice(c.findIndex(x=>dateIn(x,date,got))).join(" | ")),table:true};break}
+  return best};
+// m: {subject, summary, got: the local day it arrived}. body: the whole mail as plain text, once it has been read.
+const factsOf=(m,body,div,today=m.got)=>{const raw=body||previewText(m.summary),ext=EXT.test(m.summary||"")||EXT.test(raw),dot=s=>s.replace(EXT," ").replace(NAG," ").replace(/\b([ap])\.\s?m\b\.?/gi,"$1m"),q=splitQuote(raw),own=dot(forMe(q.own,div)),quote=dot(forMe(q.quote,div)),s=topicOf(m.subject),pick=t=>SORTK.find(([,r])=>r.test(t))?.[0];
+  const must=MUST.test(own),now=NOW.test(own),done=DONE.test(s),top=!done&&!CLUB.test(s)&&pick(s),kind=top||(CLUB.test(s)?"event":done?must&&"other":CLUB.test(own)?"event":ext?must&&"event":pick(own)||must&&"other");if(!kind||/quarantine|pass ?code|verification code/i.test(s))return null; // notices and codes are never a task
+  const src=[[s,true],[own,true],...(kind==="event"?[]:[[quote,false]])];let d=null,in_="";for(const[t,o]of src)if(!d&&t){d=findDate(t,m.got,o);if(d?.table&&d.date<today)d=findDate(t,m.got,o,today)||d;in_=t}
+  if(!d&&must&&/\b(by|till|until|before)\s+\d{1,2}([:.]\d\d)?\s*[ap]m\b/i.test(own))d={date:m.got,time:clock(own)};
+  if(d&&!d.time)d.time=clock(own.split("\n").find(l=>div&&divsIn(l).has(div)&&clock(l))||/\btime\s*[:–-].{0,40}/i.exec(in_)?.[0]||"");
+  const act=!ext&&kind!=="event"&&(["exam","class","assignment"].includes(kind)?!!(d||top):must&&!!(d||now||kind==="admin"));
+  return{kind,act,due:d?.date||"",time:d?.time||"",table:!!d?.table,what:s.slice(0,60),now}};
+// How pressing it is today. A date that has passed, or a mail without one after three days, stops asking for you.
+const rankOf=(f,today,got)=>{const left=f.due?Math.round((Date.parse(f.due)-Date.parse(today))/864e5):null,age=Math.round((Date.parse(today)-Date.parse(got))/864e5);
+  return!f.act||(left===null?age>3:left<0)?"info":left===null?f.now?"urgent":"deadline":left<=2?"urgent":"deadline"};
 /* college:end */
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`), lc=s=>String(s??"").toLowerCase();
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
@@ -434,7 +481,7 @@ const clean=s=>String(s||"").replace(/[<>:"/\\|?*\x00-\x1f]/g," ").replace(/\s+/
 const texts=r=>(r?.content||[]).filter(b=>b.type==="text").map(b=>{try{return JSON.parse(b.text)}catch{return null}}).filter(Boolean);
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const BUSY=e=>/"graphStatusCode"\s*:\s*(429|50\d)|INTERNAL_ERROR|throttl|too many requests/i.test(e?.message||"");
-const errText=e=>{if(BUSY(e))return"Outlook is busy right now. Wait a minute, then press Refresh.";const t=({needs_reauth:"Outlook sign-in expired. Reconnect Microsoft 365 in claude.ai Settings, Connectors.",
+const errText=e=>{if(BUSY(e))return"Outlook is busy right now. Wait a minute, then press Get new mail.";const t=({needs_reauth:"Outlook sign-in expired. Reconnect Microsoft 365 in claude.ai Settings, Connectors.",
  server_not_connected:"Microsoft 365 isn't connected. Check claude.ai Settings, Connectors.",
  not_in_manifest:"This page isn't allowed to use that Outlook action. Turn it on for this page from the page menu.",
  approval_required:"That Outlook action needs your approval. Try again and allow it.",
@@ -466,9 +513,22 @@ const condText=c=>[c.fromAddresses?.length&&`From ${c.fromAddresses.join(" or ")
 const scope=r=>OUTLOOK.has(r.action)?"Runs in Outlook on new mail":r.action==="sort"?"Changes how this dashboard sorts":r.action==="saveFiles"?"Runs when the desktop app refreshes":"Runs on every refresh while this dashboard is open, on all matching mail in the date range shown";
 
 const courseAt=(...from)=>courseIn(from,cfg.words,cfg.courses);
+// Every mail is sorted by its own words, with no Claude. In a thread only the newest mail asks for you, with the last date any of them gave.
+const bodyOf=f=>f?.body?.contentType==="html"?mailText(f.body.content):String(f?.body?.content||""),auto=new Map;
+const SAY={exam:["Quiz or exam","Get ready for"],assignment:["Work to hand in","Work on"],class:["Class change","Note the change"],admin:["Something to complete","Complete"],event:["Event",""],other:["Needs you","See to"]};
+function ruled(){const now=new Date(),today=ymd(now),next=isoAdd(today,1),time=now.toTimeString().slice(0,5),out={},top={};
+  for(const m of all){const k=`${today}|${cfg.div}|${full[m.id]?1:0}`;let a=auto.get(m.id);
+    const got=ymd(new Date(m.receivedDateTime)),read=day=>auto.set(m.id,a={k,day,f:factsOf({subject:m.subject,summary:m.summary,got},bodyOf(full[m.id]),cfg.div,day)});
+    if(a?.k!==k)read(today);if(a.day===today&&a.f?.due===today&&a.f.time&&a.f.time<time)read(next); // over for today: a schedule moves on, anything else stops asking
+    if(!a.f)continue;const f={...a.f},key=low(f.what),n=key&&top[key];out[m.id]={f,got,day:a.day};
+    if(n&&f.act){if(!n.due&&f.due)Object.assign(n,{due:f.due,time:f.time,table:f.table,act:true});f.act=false;f.due=f.time=""}else if(key&&f.act)top[key]=f}
+  for(const[id,{f,got,day}]of Object.entries(out)){const level=rankOf(f,f.due>=day?today:day,got),need=level!=="info",on=f.due&&new Date(f.due+"T00:00").toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"})+(f.time?", "+hm(`${f.due}T${f.time}`):"");
+    out[id]={level,kind:f.kind,due:f.due||null,time:f.time||null,what:f.what||null,why:!need?"":f.table?`Next date in its schedule: ${on}.`:on?`${SAY[f.kind][0]}: ${on}.`:"No date found. Open it to check.",
+      action:!need?null:`${f.table?"Check the schedule":on?SAY[f.kind][1]:"Open and check"}: ${f.what}`}}
+  return out}
 // Your rule decides first, then Claude's pick if it is on your course list, then the words in the title, first lines and sender.
-function computeEff(){eff={};
-  for(const m of all){let e=tri[m.id]?{...tri[m.id]}:null,mine="";
+function computeEff(){eff={};const own=DEMO?{}:ruled();
+  for(const m of all){let e=tri[m.id]||own[m.id]?{...tri[m.id]||own[m.id]}:null,mine="";
     for(const r of rules)if(r.action==="sort"&&r.set&&hits(r,m)){e=e||{level:"info",why:"",kind:"other"};
       if(r.set.level){e.level=r.set.level;e.why=e.why||r.summary}if(r.set.course)mine=r.set.course;if(r.set.hide)e.hide=true}
     const c=mine?courseAt(mine)||mine:courseAt(e?.course,m.subject,m.summary,`${m.senderName||""} ${m.sender||""}`)||(cfg.courses.length?"":e?.course);
@@ -478,7 +538,7 @@ const E=m=>eff[m.id];
 const fileCourse=(m,a)=>courseAt(a?.name)||E(m)?.course||""; // one mail can carry files for several courses
 const isAct=m=>["urgent","deadline"].includes(E(m)?.level);
 const fileList=()=>Object.entries(atts).flatMap(([id,a])=>{const m=byId[id];return m&&!E(m)?.hide?a.map(x=>({...x,id,m})):[]}).sort((a,b)=>b.m.receivedDateTime.localeCompare(a.m.receivedDateTime));
-function waitMsg(empty){return sorting?"Claude is reading your mail for this…":!sample&&!DEMO?"Appears once Claude can sort your mail.":!DEMO&&!cfg.auto&&mails.some(m=>!tri[m.id])?"Press Sort new mail to fill this in.":empty}
+function waitMsg(empty){return loaded||DEMO||all.length?empty:"Getting your mail…"}
 
 function rSched(){
   const t=ymd(new Date()),per=5,key=m=>E(m).due+(E(m).time||"99");
@@ -545,7 +605,7 @@ async function brief(slot,manual,fresh){
   if(briefing||!sample||!mcp&&!DEMO){if(manual)status("Briefings need Claude and Outlook, which aren't available in this view.");return}
   briefing=true;rBrief();put("briefAt",Date.now());
   try{
-    if(!DEMO&&!fresh){status("Briefing: checking your mail…");await load();await triage(false)}
+    if(!DEMO&&!fresh){status("Briefing: checking your mail…");await load();if(cfg.auto)await triage(false)}
     const at=new Date(slot),forDay=new Date(+day0(at)+(at.getHours()>=12?DAY:0)),fd=ymd(forDay);
     const since=bf?.at||Date.now()-DAY,rows=mails.filter(m=>E(m)&&E(m).level!=="info"&&(new Date(m.receivedDateTime)>=Date.now()-7*DAY||E(m).due>=ymd(new Date()))).slice(0,30)
       .map(m=>{const x=E(m)||{};return{id:m.id,subject:m.subject,course:x.course,due:x.due,time:x.time,action:x.action,why:x.why,done:done.has(m.id)||undefined}});
@@ -575,7 +635,7 @@ function rNote(){rBrief();rWeek2();
   const todos=mails.filter(m=>E(m)?.action).sort((a,b)=>(done.has(a.id)-done.has(b.id))||dk(a).localeCompare(dk(b))||b.receivedDateTime.localeCompare(a.receivedDateTime)).slice(0,7);
   const bt=(bf?.todos||[]).filter(x=>!x.mailId||!todos.some(m=>m.id===x.mailId));
   $("#todo").innerHTML=(bt.length?bt.map(x=>`<li><label><input type="checkbox" data-id="${esc(x.id)}"${done.has(x.id)?" checked":""}><span>${esc(x.text)}<small>From your briefing</small></span></label></li>`).join(""):"")+(todos.length?todos.map(m=>{const x=E(m);return `<li><label><input type="checkbox" data-id="${esc(m.id)}"${done.has(m.id)?" checked":""}><span>${esc(x.action)}${x.due?`<small>By ${esc(new Date(x.due+"T00:00").toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"}))}</small>`:""}</span></label></li>`}).join(""):bt.length?"":`<li style="font-size:14px;padding:6px 0">${esc(waitMsg("No to-dos found in mail from this period."))}</li>`);
-  $("#sortedAt").textContent=sortedAt?`Sorted by Claude at ${hm(sortedAt)}`:"";
+  const ck=mails.filter(m=>tri[m.id]).length;$("#sortedAt").textContent=mails.length?`Sorted by fixed rules${ck?`; Claude checked ${ck===mails.length?"all":ck} of them`:""}. Open a mail to check its details.`:"";
 }
 function rFiles(){
   if(view!=="dash")return;
@@ -667,11 +727,12 @@ function ruleBlob(x,i){const ms=Object.keys(x.match||{}).length?all.filter(m=>hi
       ${canApply?`<label><input type="checkbox" data-apply checked> Also apply to the ${n} matching mail${pl(n)} now</label>`:""}
       ${noFolder?"":`<div class="crow"><button class="dark" data-p="add">${esc(btn)}</button></div>`}<p class="hint" data-msg></p></div>`}
 const CLIP=`<svg class="clip" viewBox="0 0 24 24" role="img" aria-label="Has files"><path d="M20 11.5l-8 8a5 5 0 01-7-7l8.5-8.5a3.3 3.3 0 014.7 4.7L9.7 17.2a1.7 1.7 0 01-2.4-2.4L15 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
-function setView(v){if(!$("#drawer").hidden)closeDrawer();view=["mail","queue","settings"].includes(v)?v:"dash";put("view",view);
-  $("#dashView").hidden=view!=="dash";$("#mailView").hidden=view!=="mail";$("#queueView").hidden=view!=="queue";$("#settingsView").hidden=view!=="settings";$("#range").hidden=view==="queue"||view==="settings";
-  $("h1").textContent={mail:"Mailbox",queue:"Save queue",settings:"Settings",dash:"Mail dashboard"}[view];
+const ROWS=[...$("#settingsView .card").children]; // setup borrows some of these rows, and setView puts them back in order
+function setView(v){if(!$("#drawer").hidden)closeDrawer();view=["mail","queue","settings","setup"].includes(v)?v:"dash";if(view!=="setup"){put("view",view);$("#settingsView .card").append(...ROWS)}
+  $("#dashView").hidden=view!=="dash";$("#mailView").hidden=view!=="mail";$("#queueView").hidden=view!=="queue";$("#settingsView").hidden=view!=="settings";$("#setupView").hidden=view!=="setup";$("#range").hidden=["queue","settings","setup"].includes(view);
+  $("h1").textContent={mail:"Mailbox",queue:"Save queue",settings:"Settings",setup:"Setup",dash:"Mail dashboard"}[view];
   document.querySelectorAll("[data-view]").forEach(b=>b.dataset.view===view?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-  if(view==="mail")rMail();else if(view==="queue"){rQueue();readQ()}else if(view==="dash")rDash()}
+  if(view==="mail")rMail();else if(view==="queue"){rQueue();readQ()}else if(view==="setup")setup(1);else if(view==="dash")rDash()}
 function applyCfg(){const r=document.documentElement;cfg.theme==="system"?delete r.dataset.theme:r.dataset.theme=cfg.theme;
   r.style.setProperty("--tz",cfg.text);r.style.setProperty("--font",{system:"system-ui,sans-serif",serif:"Georgia,'Times New Roman',serif"}[cfg.font]||"Manrope,system-ui,sans-serif");document.body.style.zoom=cfg.zoom;
   $('[data-preset="start"]').textContent=`From ${new Date(cfg.start+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"})}`;
@@ -707,17 +768,25 @@ function rMail(){
 let linkedUp;const linked=new Promise(r=>linkedUp=r);
 const rDash=()=>{rSched();rUnread();rWeek();rNote();rFiles();rTrend();rProg()};
 // Draws only the view on screen; setView draws the rest when it is opened.
-function render(){computeEff();if(view==="dash")rDash();rRules();rCompose();rMail();rQueue();
-  $("#sort").hidden=!sample||sorting||!mails.some(m=>!tri[m.id])}
+function render(){computeEff();if(view==="dash")rDash();rRules();rCompose();rMail();rQueue();rGather();rOutlook()}
+// Everything that needs a press, in one place. Each button says what is waiting.
+function rGather(){const on=DEMO||!!(mcp&&sample);$("#gather").hidden=!on;if(!on)return;
+  const n=mails.filter(m=>!tri[m.id]).length,w=DEMO||!cfg.div?0:toShare().length,at=t=>`Written ${when(new Date(t).toISOString())}`,set=(id,text,off)=>{const b=$(id);b.disabled=!!off;b.querySelector("small").textContent=text};
+  $("#gWhy").textContent=cfg.auto?"Your mail is already sorted. These use Claude. They also run by themselves, as you chose in Settings.":"Your mail is already sorted. These use Claude, so they run only when you press them.";
+  set("#sort",sorting?"Claude is reading…":n?`${n} mail${pl(n)} not checked yet`:"All checked",sorting||!n);
+  set("#gBrief",briefing?"Claude is writing…":bf?at(bf.at):`For ${new Date().getHours()<12?"today":"tomorrow"}`,briefing||DEMO);
+  set("#gWeek",weeking?"Claude is writing…":wk?at(wk.at):"The next seven days",weeking||DEMO);
+  set("#gShare",sharing==="ai"?`Reading ${w} mail${pl(w)}…`:!DEMO&&!cfg.div?"Add your division in Settings":w?`${w} mail${pl(w)} waiting`:"Up to date",sharing||!DEMO&&!cfg.div||!w)}
 const trendRO=new ResizeObserver(()=>rTrend());trendRO.observe($("#trend"));
 
 const rangeKey=()=>range.from+"|"+range.to;
 // Outlook lists each folder newest first, so a quick load stops at the first page that ends in mail already here. Older mail read or deleted in Outlook catches up at the next full load.
 let fullAt=0,capped=false;
+const getting=v=>{const b=$("#refresh");b.disabled=v;b.textContent=v?"Getting mail…":"Get new mail"},OFFLINK=["needs_reauth","server_not_connected"];
 async function load(quick){
   if(!mcp)return[];
   const seq=++loadSeq,{f,t}=span(),fl=["Inbox",...new Set(rules.filter(r=>r.action==="move"&&r.folder).map(r=>r.folder))];
-  status("Fetching mail…");$("#refresh").disabled=true;
+  status("Getting your mail…");getting(true);
   const got=[],known=new Set(),old=new Set();let err=null;if(quick)for(const m of all)known.add(m.folder+m.id);else capped=false;
   await Promise.all(fl.map(async folder=>{let off=0;
     try{for(let p=0;p<10;p++){
@@ -730,7 +799,7 @@ async function load(quick){
     catch(e){err=e;if(quick)old.add(folder)}}));
   if(seq!==loadSeq)return[];
   if(err)fullAt=0;else if(!quick)fullAt=Date.now();
-  $("#refresh").disabled=false;
+  getting(false);$("#fix").hidden=!OFFLINK.includes(err?.code);
   if(!got.length&&err){status(errText(err));return[]}
   for(const m of got)if(m.id in rd){if(rd[m.id]===m.isRead)delete rd[m.id];else m.isRead=rd[m.id]}put("rd",rd);
   for(const folder of old){const last=got.findLast(m=>m.folder===folder)?.receivedDateTime||"9";got.push(...all.filter(m=>m.folder===folder&&m.receivedDateTime<=last))}
@@ -741,9 +810,9 @@ async function load(quick){
   render();await runDeleteRules();loadAtts();
   return mails.filter(m=>!tri[m.id]);
 }
-async function fetchAtts(m){
-  if(atts[m.id]||!mcp)return;if(!m.hasAttachments){atts[m.id]=[];return}
-  try{const f=texts(await readTool("read_resource",{uri:m.uri},WEEKC))[0];full[m.id]=f;atts[m.id]=(f?.attachments||[]).filter(a=>!a.isInline)}catch{atts[m.id]=[]}}
+async function fetchAtts(m,whole){
+  if(!mcp||atts[m.id]&&(!whole||full[m.id]))return;if(!m.hasAttachments&&!whole){atts[m.id]=[];return}
+  try{const f=texts(await readTool("read_resource",{uri:m.uri},WEEKC))[0];full[m.id]=f;atts[m.id]=(f?.attachments||[]).filter(a=>!a.isInline)}catch{atts[m.id]||=[]}}
 async function loadFilesFor(x,p){
   x.loading=true;rCompose();const ms=targets(x,p).slice(0,20);let i=0;
   const work=async()=>{while(i<ms.length)await fetchAtts(ms[i++])};await Promise.all([work(),work()]);
@@ -753,7 +822,11 @@ async function loadAtts(){
   const need=[...new Set(want)].filter(m=>!atts[m.id]);
   if(need.length){loadingAtts=true;rFiles();let i=0;
     const work=async()=>{while(i<need.length){await fetchAtts(need[i++]);rFiles();rProg()}};
-    await Promise.all([work(),work()]);loadingAtts=false;rFiles()}
+    await Promise.all([work(),work()]);loadingAtts=false}
+  // A preview often stops before the date, so mail that asks for you is read in full. Outlook does this, not Claude.
+  const dig=mails.filter(m=>!full[m.id]&&!tri[m.id]&&auto.get(m.id)?.f&&!auto.get(m.id).f.due&&auto.get(m.id).f.kind!=="event"&&Date.now()-new Date(m.receivedDateTime)<21*DAY).slice(0,20);
+  for(let i=0;i<dig.length;i+=2)await Promise.all(dig.slice(i,i+2).map(m=>fetchAtts(m,true)));
+  if(need.length||dig.length)render();
   runSaveRules();
 }
 function logLine(t){log.push(t);rRules()}
@@ -837,10 +910,10 @@ async function runSaveRules(){
 
 // Claude only starts by itself when the setting says so. Otherwise every Claude call comes from a button.
 function newMail(notify){if(cfg.auto)return triage(notify);
-  const n=mails.filter(m=>!tri[m.id]).length;if(n&&sample)status(`${n} new mail${pl(n)} to sort. Press Sort new mail when you want Claude to do it.`);return share()}
+  return share()}
 async function triage(notify){
   const todo=mails.filter(m=>!tri[m.id]);if(!todo.length||!sample||sorting){share();return}
-  sorting=true;render();status(`Claude is sorting ${todo.length} mails…`);
+  sorting=true;render();status(`Claude is checking ${todo.length} mail${pl(todo.length)}…`);
   const now=new Date(),fresh=[],notes=rules.filter(r=>r.action==="sort").map(r=>r.note||r.summary);
   try{
     for(let i=0;i<todo.length;i+=40){
@@ -863,7 +936,7 @@ ${JSON.stringify(rows)}`,{modelTier:"quick"});
           due:/^\d{4}-\d{2}-\d{2}$/.test(t.due||"")?t.due:null,time:/^\d{1,2}:\d{2}$/.test(t.time||"")?t.time:null,what:s(t.what,60),action:s(t.action,100)};fresh.push(m)}
       sortedAt=Date.now();keep();render();
     }
-    status(`Sorted ${fresh.length} mails. ${fresh.filter(m=>E(m)?.level==="urgent").length} urgent.`);
+    status(`Claude checked ${fresh.length} mail${pl(fresh.length)}. ${fresh.filter(m=>E(m)?.level==="urgent").length} urgent.`);
   }catch(e){status(errText(e));if(e?.code==="not_granted")sample=null}
   sorting=false;keep();render();
   const urg=fresh.filter(m=>E(m)?.level==="urgent"&&!E(m)?.hide);
@@ -876,11 +949,11 @@ let feed=get("feed")||{at:"",items:[],files:[]},fed=new Set(get("fed")||[]),miss
 const FDIR="College dashboard",FFILE="mail-feed.json",DOCS=/assign|quiz|test|schedule|guideline|seat|arrang|rubric/i,WEEKC={cache:{staleTime:6048e5,gcTime:6048e5}};
 const feedJson=()=>JSON.stringify({v:1,kind:"mail",at:feed.at,who:cfg.roll,items:feed.items,files:feed.files},null,1);
 const toShare=()=>all.filter(m=>!fed.has(m.id)&&!E(m)?.hide&&(WANT.test(`${m.subject} ${m.summary||""}`)||E(m)?.due||(atts[m.id]||[]).some(a=>DOCS.test(a.name)))).sort((a,b)=>a.receivedDateTime.localeCompare(b.receivedDateTime));
-function rShare(){const n=mcp&&sample?toShare().length:0;$("#shareNow").disabled=$("#shareCopy").disabled=sharing;
-  $("#shareS").textContent=DEMO?"Sample data: nothing is shared.":shareErr||(sharing==="ai"?`Reading ${n} mail${pl(n)} for dates…`:!cfg.div?"Add your division above to start.":feed.at?`${feed.items.length} dated items and ${feed.files.length} files, last updated ${when(feed.at)}.${desktop?.fs?cfg.root?"":" Set your save folder to write them there.":" In this view, use Copy for College, then Paste from Mail dashboard there."}`:mcp?"Nothing shared yet.":"Needs Outlook and Claude, which this view doesn't have.")+(n&&!sharing&&!DEMO&&!cfg.auto&&cfg.div?` ${n} mail${pl(n)} may hold new dates. Share now has Claude read ${n>1?"them":"it"}.`:"")}
+function rShare(){rGather();const n=mcp&&sample?toShare().length:0;$("#shareNow").disabled=$("#shareCopy").disabled=sharing;
+  $("#shareS").textContent=DEMO?"Sample data: nothing is shared.":shareErr||(sharing==="ai"?`Reading ${n} mail${pl(n)} for dates…`:!cfg.div?"Add your division above to start.":feed.at?`${feed.items.length} dated items and ${feed.files.length} files, last updated ${when(feed.at)}.${desktop?.fs?cfg.root?"":" Set your save folder to write them there.":" In this view, use Copy for College, then Paste from Mail dashboard there."}`:mcp?"Nothing shared yet.":"Needs Outlook and Claude, which this view doesn't have.")+(n&&!sharing&&!DEMO&&!cfg.auto&&cfg.div?` ${n} mail${pl(n)} may hold new dates. The button has Claude read ${n>1?"them":"it"}.`:"")}
 async function readForDates(m){
   const f=full[m.id]||(full[m.id]=texts(await readTool("read_resource",{uri:m.uri},WEEKC))[0]);if(!f)throw new Error("Outlook sent nothing back.");
-  const{own,quote}=splitQuote(f.body?.contentType==="html"?mailText(f.body.content):String(f.body?.content||""));let files="",room="",lost=false;
+  const{own,quote}=splitQuote(bodyOf(f));let files="",room="",lost=false;
   for(const a of(f.attachments||[]).filter(a=>!a.isInline&&DOCS.test(a.name)&&(a.size||0)<3e6).slice(0,4)){
     const t=((await readTool("read_resource",{uri:a.uri},WEEKC)).content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n");if(/^\s*\{\s*"note"\s*:\s*"Binary/.test(t))continue;
     if(/seat|arrang/i.test(a.name)){const s=seat(t,cfg);s?room=s:lost=true;files+=`\n[File: ${a.name}]\n${t.split(/\b\d{11}\b/)[0].slice(0,800)}`}
@@ -1029,7 +1102,7 @@ async function addRule(i,box){
       else if(apply&&ms.length&&x.action==="move"){say(`Moving ${ms.length} mails…`);const n=await fileMails(ms,{moveToFolderId:x.folderId});ms.forEach(m=>m.folder=x.folder);logLine(`Moved ${n} mails to ${x.folder}.`)}
       else if(apply&&ms.length&&x.action==="label"){say(`Labelling ${ms.length} mails…`);const n=await fileMails(ms,{addCategories:[x.label]});logLine(`Labelled ${n} mails “${x.label}”.`)}
       else if(apply&&x.action==="saveFiles")loadAtts();
-      if(x.action==="sort"&&x.note){for(const m of all)delete tri[m.id];keep();if(cfg.auto)triage(false);else status("Rule added. Press Sort new mail to apply it.")}
+      if(x.action==="sort"&&x.note){for(const m of all)delete tri[m.id];keep();if(cfg.auto)triage(false);else status("Rule added. Press Check my sorting to apply it.")}
     }
     proposal.items[i]=null;if(!proposal.items.some(Boolean)){proposal=null;refs=[];$("#ruleText").value=""}
     render();
@@ -1281,7 +1354,9 @@ $("#grpAdd").onclick=()=>{cfg.groups.push({name:`Group ${cfg.groups.length+1}`,s
 $("#groups").onchange=e=>{const g=cfg.groups[+(e.target.dataset.gname??e.target.dataset.gsend)];if(!g)return;
   if("gname" in e.target.dataset)g.name=e.target.value.trim().slice(0,40)||g.name;else g.senders=e.target.value.split(/[,;\n]/).map(x=>lc(x.trim())).filter(x=>x.length>=2).slice(0,50);
   put("cfg",cfg);applyCfg();rMail()};
-$("#calAll").onclick=()=>{const t=ymd(new Date());calAct(mails.filter(m=>E(m)?.due>=t&&!cal[m.id]).slice(0,20))};
+// Two presses: the first says how many, because these go into your real calendar.
+$("#calAll").onclick=e=>{const b=e.currentTarget,t=ymd(new Date()),l=mails.filter(m=>E(m)?.due>=t&&!cal[m.id]).slice(0,20),back=()=>{b.textContent="Add all";delete b.dataset.sure};if(b.dataset.sure){back();calAct(l)}else{b.dataset.sure=1;b.textContent=`Add ${l.length} to Outlook?`;setTimeout(back,6000)}};
+$("#gBrief").onclick=()=>brief(Date.now(),true);$("#gWeek").onclick=()=>weekly(Date.now(),true);$("#gShare").onclick=()=>share(true);
 $("#briefNow").onclick=()=>brief(Date.now(),true);
 $("#setReset").onclick=()=>{Object.assign(cfg,DEF,pick(cfg));put("cfg",cfg);applyCfg()};
 $("#qq").oninput=()=>rQueue();
@@ -1333,6 +1408,42 @@ function demo(){
   computeEff();render();status("Sample data, for layout preview only.");
 }
 
+// Setup. The copy on GitHub can't sign in to Claude (Anthropic doesn't allow other sites to), so it keeps the link to your own Mail page in Claude and opens it for you.
+const CONN="https://claude.ai/customize/connectors",GUIDE="https://sknmims.github.io/mail-dashboard/SETUP-WITH-CLAUDE.md";
+// Only ever a page on claude.ai: this address is opened without asking.
+const mailPage=v=>{try{const u=new URL(String(v).trim());return u.protocol==="https:"&&u.host==="claude.ai"&&/\/artifacts?\/[\w-]+/.test(u.pathname)?u.origin+u.pathname:""}catch{return""}};
+// The College dashboard on this device may already have the link. This only looks: opening a store that isn't there would create an empty one and break College.
+async function fromCollege(){const ask=(r,f)=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>no(r.error);if(f)r.onupgradeneeded=f});
+  try{if(!(await indexedDB.databases()).some(d=>d.name==="college"))return"";const r=indexedDB.open("college"),db=await ask(r,()=>r.transaction.abort());
+    try{return mailPage((await ask(db.transaction("kv").objectStore("kv").get("me")))?.mail)}finally{db.close()}}catch{return""}}
+const rOutlook=()=>{const o=$("#suO");if(o)o.innerHTML=loaded?`<b>✓ Outlook is connected.</b> ${all.length} mail${pl(all.length)} found.`:esc($("#status").textContent)};
+function suDraw(n,title,html,{back,backT="Back",next="Continue",go,quiet}={}){$("#suN").textContent=n?`Step ${n} of 2`:"";$("#suN").hidden=!n;$("#suT").textContent=title;$("#suB").innerHTML=html;$("#suE").hidden=true;
+  $("#suBack").hidden=!back;$("#suBack").onclick=back||null;$("#suBack").textContent=backT;$("#suNext").classList.toggle("dark",!quiet);$("#suNext").textContent=next;$("#suNext").onclick=go;$("#suT").focus({preventScroll:true});scrollTo(0,0)}
+// On a new device your saved details arrive a moment after the page does, so this waits for them.
+const firstRun=()=>{if(mcp&&(rulesFresh||!rulesCol)&&!get("setup")&&!cfg.roll&&!cfg.div&&!cfg.courses.length)setView("setup")};
+// Inside Claude: who you are, then what runs when. The rows are the ones in Settings, so they save the same way.
+function setup(n){const row=k=>ROWS.find(r=>r.contains($(k)));$("#settingsView .card").append(...ROWS);
+  if(n===1){suDraw(1,"About you",`<p class="note" id="suO" aria-live="polite"></p>`,{go:()=>setup(2)});$("#suB").append(...["#me-roll","#me-courses","#setStart"].map(row));rOutlook()}
+  else{const end=()=>{put("setup",1);setView("dash")};
+    suDraw(2,"What happens when",`<p><b>Each time you open it</b>, your mail is fetched and sorted by course, date and urgency. No AI is used.</p><p><b>When you press a button</b>, Claude can check the sorting, write a briefing, plan your week or send dates to your College dashboard. The buttons sit together on the dashboard.</p>`,{back:()=>setup(1),next:"Open my mail",go:end});$("#suB").append(row('[data-set="auto"]'))}}
+// On GitHub: connect once on this device, then it opens by itself.
+async function alone(){document.body.classList.add("solo");$("#setupView").hidden=false;let wait=0;
+  const ses=v=>{try{return v?sessionStorage.setItem("went",v):sessionStorage.getItem("went")}catch{return 1}},open=()=>{ses("1");location.href=mailPage(get("claudeLink"))},change=()=>{clearTimeout(wait);removeEventListener("online",open);two()};
+  const ready=(title,text)=>suDraw(0,title,`<p>${text}</p>`,{back:change,backT:"Change the link",next:"Open my mail",go:open}),demo=`<p class="hint"><a href="#demo">Look around with sample mail first</a></p>`,OPENS="From now on, this app opens your mail in Claude by itself.";
+  const one=()=>suDraw(1,"Connect Outlook to Claude",`<p>Claude reads your college mail for this app. You do this once.</p><ol><li>Open Claude's connections.</li><li>Find <b>Microsoft 365</b> and press <b>Connect</b>.</li><li>Sign in with your college account.</li></ol><p><a class="btn dark" href="${CONN}" target="_blank" rel="noopener">Open Claude's connections</a></p>${demo}`,{go:two,next:"It's connected",quiet:true});
+  const two=()=>{suDraw(2,"Add your Mail page",`<label for="suL">Paste the link to your Mail dashboard in Claude. You do this once on each device.</label><input type="url" id="suL" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://claude.ai/artifact/…" value="${esc(mailPage(get("claudeLink")))}">
+<details><summary>Where do I find it?</summary><p>Open your Mail dashboard in Claude and copy the address at the top of the browser.</p></details>
+<details><summary>I don't have one yet</summary><p>Claude can make one. Copy this request, paste it into Claude, then bring back the link it gives you.</p><div class="crow"><button id="suC">Copy the request</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div></details>`,
+    {back:one,next:"Connect",go:()=>{const l=mailPage($("#suL").value);if(!l){$("#suE").hidden=false;$("#suE").textContent="That isn't a link to a page in Claude. It should start with https://claude.ai/ and have “artifact” in it.";$("#suL").focus();return}put("claudeLink",l);ready("Connected",OPENS)}});
+    $("#suL").onkeydown=e=>{if(e.key==="Enter")$("#suNext").click()};
+    $("#suC").onclick=async e=>{const t=`Set up the Mail dashboard for me. Follow ${GUIDE}`;try{await navigator.clipboard.writeText(t);e.target.textContent="Copied"}catch{e.target.parentElement.insertAdjacentHTML("beforebegin",`<p>Copy this: <b>${esc(t)}</b></p>`)}}};
+  const had=mailPage(get("claudeLink")),link=had||await fromCollege();if(link&&!had)put("claudeLink",link);
+  if(!link)return one();if(location.hash==="#setup")return two();
+  if(!navigator.onLine){ready("You're offline","Your mail opens by itself once you're back online.");return addEventListener("online",open)}
+  if(!had)return ready("Connected","Your College dashboard already had the link, so there's nothing to paste. "+OPENS);
+  if(ses())return ready("Your mail is ready","It's on your Mail page in Claude.");
+  ready("Opening your mail…","If nothing happens, press Open my mail.");wait=setTimeout(open,1200)}
+
 // Outside Claude this is an ordinary web app: it can be installed and opens offline. It has no way to sign in to Outlook there.
 const ALONE=!window.claude&&/^https?:$/.test(location.protocol);
 if(ALONE){for(const[rel,href]of[["manifest","manifest.webmanifest"],["apple-touch-icon","icons/icon-192.png"]])document.head.append(Object.assign(document.createElement("link"),{rel,href}));navigator.serviceWorker?.register("sw.js").catch(()=>{})}
@@ -1341,8 +1452,10 @@ if(ALONE){for(const[rel,href]of[["manifest","manifest.webmanifest"],["apple-touc
   $(".logo").innerHTML=mascot("idle","#fff","#000",36);applyCfg();rRange();
   document.head.append(Object.assign(document.createElement("link"),{rel:"stylesheet",href:$("#font").href}));
   const c=DEMO?null:get("lastMail");if(c?.key===rangeKey()&&Array.isArray(c.all)){all=c.all;for(const m of all)if(m.id in rd)m.isRead=rd[m.id];status(`Showing mail from ${when(new Date(c.at).toISOString())}. Checking for new mail…`)}
+  if(ALONE)addEventListener("hashchange",()=>location.reload());
+  if(ALONE&&!DEMO)return alone();
   setView(view);render();
-  if(DEMO)return demo();
+  if(DEMO){demo();if(ALONE){const a=$("#fix");a.textContent="Use my own mail";a.href="#setup";a.removeAttribute("target");a.hidden=false}return}
   const use=n=>window.claude?window.claude.use(n).catch(()=>null):Promise.resolve(null);
   const [m,s,d,db,user]=await Promise.all(["mcp","sample","desktop","db","user"].map(use));mcp=m;sample=s;desktop=d;linkedUp();
   if(desktop?.fs)icon().then(u=>desktop.app.dock.setIcon(u)).catch(()=>{});
@@ -1357,12 +1470,13 @@ if(ALONE){for(const[rel,href]of[["manifest","manifest.webmanifest"],["apple-touc
       rulesCol.onSnapshot(snap=>{const sig=r=>r.filter(x=>x.action==="move").map(x=>x.folder).sort().join("|"),before=sig(rules);
         for(const d of snap.docs){const v=d.data();if(v?.kind==="file"&&/^https:\/\//.test(v.od||"")&&typeof v.uri==="string")odFiles[v.uri]=v.od}put("odFiles",odFiles);const p=snap.docs.map(x=>x.data()).find(v=>v?.kind==="profile");if(p&&!desktop?.fs&&JSON.stringify(pick(p))!==JSON.stringify(prof))useProfile(p);
         rules=snap.docs.filter(x=>x.data()?.kind==="rule").map(x=>({...x.data(),id:x.id})).sort((a,b)=>(a.created||0)-(b.created||0));
-        if(!snap.metadata.fromCache){clearTimeout(timer);$("#ruleStore").textContent="";if(!rulesFresh){rulesFresh=true;if(loaded)runDeleteRules()}}
+        if(!snap.metadata.fromCache){clearTimeout(timer);$("#ruleStore").textContent="";if(!rulesFresh){rulesFresh=true;firstRun();if(loaded)runDeleteRules()}}
         render();if(first){first=false;res()}else if(loaded&&sig(rules)!==before)load()},
       ()=>{clearTimeout(timer);localRules();render();if(first){first=false;res()}})});
   }else localRules();
   if(desktop?.fs&&rulesCol&&prof)rulesCol.doc("profile").set({kind:"profile",...pick(cfg)}).catch(()=>{});
-  if(!mcp){status(ALONE?"This installed copy can't sign in to Outlook yet. Open your Mail dashboard in Claude to see your mail.":"Outlook isn't reachable from this view. Open this page on claude.ai or in its desktop app.");render();return}
+  if(!mcp){status("Outlook isn't reachable here. Open this page on claude.ai or in its desktop app. If you already have, press Connect Outlook.");render();$("#fix").hidden=false;return}
+  firstRun();
   if(desktop?.fs){await readQ();setInterval(()=>{if(!document.hidden)readQ()},2e4)}
   await load();newMail(false);
   let last=Date.now();

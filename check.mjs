@@ -1,7 +1,7 @@
 // Run: node check.mjs. Tests the mail reading between the college markers in index.html. All rows are made up.
 import fs from "node:fs"; import assert from "node:assert/strict";
 const html = fs.readFileSync(new URL("index.html", import.meta.url), "utf8"), src = html.split("/* college:start */")[1].split("/* college:end */")[0];
-const { WANT, mailText, splitQuote, forMe, divsIn, dateIn, hasTime, seat, cleanItem, fold, courseIn } = new Function(src + ";return{WANT,mailText,splitQuote,forMe,divsIn,dateIn,hasTime,seat,cleanItem,fold,courseIn}")();
+const { WANT, mailText, splitQuote, forMe, divsIn, dateIn, hasTime, seat, cleanItem, fold, courseIn, clock, factsOf, rankOf } = new Function(src + ";return{WANT,mailText,splitQuote,forMe,divsIn,dateIn,hasTime,seat,cleanItem,fold,courseIn,clock,factsOf,rankOf}")();
 
 const t = mailText(`<style>p{}</style><p>Dear&nbsp;All, 5 &lt; 6</p><table><tr><td><p>1</p></td><td>Tue</td><td>15-Dec-26</td><td></td></tr><tr><td>2</td><td>Fri</td><td>18-Dec-26</td></tr></table>Bye`);
 assert.equal(t, "Dear All, 5 < 6\n1 | Tue | 15-Dec-26\n2 | Fri | 18-Dec-26\nBye");
@@ -16,6 +16,7 @@ const at = "2026-10-12T05:55:00.000Z", mail = "will now be scheduled on Friday, 
 assert.ok(dateIn(mail, "2026-10-16", at) && dateIn(mail, "2026-10-23", at)); assert.ok(!dateIn(mail, "2026-10-15", at)); assert.ok(!dateIn("Monday 16 October", "2026-10-16", at));
 assert.ok(dateIn("5 | Tue | 5-Jan-27 | 3:40", "2027-01-05", "2026-12-14T00:00:00Z")); assert.ok(dateIn("on 15th, 16th and 17th October", "2026-10-15", at)); assert.ok(dateIn("16/10/2026", "2026-10-16", at)); assert.ok(dateIn("class tomorrow", "2026-10-13", at));
 assert.ok(!dateIn("16 October 2026", "2027-10-16", at), "too far away");
+assert.ok(dateIn("class on Saturday at 9 am", "2026-10-17", at)); assert.ok(!dateIn("class on Saturday 24th October", "2026-10-17", at) && !dateIn("class on Saturday, Oct 24", "2026-10-17", at) && dateIn("class on Saturday 24th October", "2026-10-24", at), "a weekday with a date beside it means that date");
 assert.ok(hasTime(mail, "08:05") && hasTime(mail, "08:25") && hasTime(mail, "17:30")); assert.ok(!hasTime(mail, "05:30")); assert.ok(hasTime("02:00:00 PM", "14:00") && hasTime("3 to 4 pm", "15:00") && hasTime("2330 hrs", "23:30")); assert.ok(!hasTime("3 pm", "03:00"));
 
 const list = "Quiz 2 seating, 18 Nov\n80000000001 H001 ONE STUDENT 503\n80000000002 H002 TWO STUDENT\nH002\n504\n80000000003 H003 THREE 505";
@@ -39,4 +40,17 @@ const W = [" cf =Corporate Finance", " production and operations =POM", " pom =P
 assert.equal(at1("CF_CO_2026.pdf"), K[0]); assert.equal(at1("Fw: POM1 slides"), K[1], "the folder's short name becomes the name on your list"); assert.equal(at1("Negotiations workshop"), K[3]); assert.equal(at1("strategic mgmt case"), K[2]);
 assert.equal(at1("CF and SM quiz", "Corporate Finance"), "", "two courses in one place: a person decides"); assert.equal(at1("Fw: Inform", undefined, "A Teacher a.teacher@example.com"), K[0]); assert.equal(at1("Canteen menu", "Smart class", "cfo@example.com"), "");
 assert.equal(courseIn(["Corporate Finance case"], [], K), K[0], "works without the word list"); assert.equal(courseIn(["CF case"], [], []), "");
+// Sorting without Claude
+assert.equal(splitQuote("Quiz details\nDate: 18 Nov").own, "Quiz details\nDate: 18 Nov", "a date line in the mail itself is kept");
+assert.deepEqual(["8.05 and 8.25 am", "11.50am to 1.10pm", "11 to 1 pm", "12 to 1 pm", "03:40:00 PM", "1430 hrs", "doors close after 8am", "15 marks"].map(clock), ["08:05", "11:50", "11:00", "12:00", "15:40", "14:30", "", ""]);
+const got = "2026-11-17", F = (subject, body, x = {}) => factsOf({ subject, summary: "", got, ...x }, body, "H", x.today), R = (f, today = got) => f ? rankOf(f, today, got) : "info", banner = "***** THE E-MAIL BELOW IS FROM AN EXTERNAL SOURCE, PLEASE DO NOT OPEN ATTACHMENTS *****";
+const qz = F("RE: OB Quiz 2 - Seating", "Please receive the seating\nFrom: Office\nSent: Monday, 16 November 2026 10:00\nTo: All\nSubject: OB Quiz 2\nThe quiz is tomorrow.\nDate: Wednesday, 18 November 2026\nTime: 7:50 AM to 8:20 AM");
+assert.deepEqual([qz.kind, qz.due, qz.time, qz.what, R(qz), R(qz, "2026-11-19")], ["exam", "2026-11-18", "07:50", "OB Quiz 2 - Seating", "urgent", "info"], "reads the quoted date, not its 'tomorrow'");
+const ex = F("VRCM - extra class", "Extra class is scheduled on Saturday 28th November:\nDIV B – 3.40pm to 5pm\nDIV H – 11.50am to 1.10pm"); assert.deepEqual([ex.kind, ex.due, ex.time, R(ex)], ["class", "2026-11-28", "11:50", "deadline"], "only your division's time");
+const tb = t => F("Schedule for Simulation", "1 | Tue | 17-Nov-2026 | 03:40:00 PM | 604\n2 | Fri | 20-Nov-2026 | 05:15:00 PM | 403", { today: t }); assert.deepEqual([tb(got).due, tb("2026-11-18").due, tb("2026-11-18").time, tb("2026-12-01").due], ["2026-11-17", "2026-11-20", "17:15", "2026-11-17"], "a schedule rolls on to its next date");
+const fb = F("End term feedback on portal", "Last reminder, link will be deactivated by 2pm"); assert.deepEqual([fb.kind, fb.due, fb.time, R(fb)], ["admin", got, "14:00", "urgent"]);
+assert.equal(R(F("Round 1 Submission - 3 days left", banner + " Submit by 18 November 2026")), "info", "mail from outside never shouts"); assert.equal(R(F("Registrations close tomorrow | Club talk", "The deadline is tomorrow")), "info", "nor does club mail");
+assert.equal(F("Re: Corporate Project", "The deadline is 20 November 2026, 12:00 PM").due, "2026-11-20", "but its date still shows"); assert.equal(R(F("Quiz marks", "Please find your marks")), "info"); assert.equal(F("Canteen menu", "Dosa today"), null); assert.equal(F("Security: You have messages in quarantine", banner + " Held as of 18/11/2026. You must review them."), null); assert.equal(F("Your login passcode", "Use it by 18 November 2026"), null);
+const nd = F("Quiz 3 guidelines", "Read these carefully"); assert.deepEqual([R(nd), R(nd, "2026-11-21")], ["deadline", "info"], "no date: asks for three days, then stops");
+assert.equal(R(F("Civic internship", "Each student is required to meet the mentor before January 20, 2027 (Wednesday).")), "deadline");
 console.log("All checks passed");
