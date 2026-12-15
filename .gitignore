@@ -1,0 +1,4 @@
+private/
+*.pack.json
+mail-feed.json
+profile.json

@@ -1,0 +1,38 @@
+// Run: node check.mjs. Tests the mail reading between the college markers in index.html. All rows are made up.
+import fs from "node:fs"; import assert from "node:assert/strict";
+const html = fs.readFileSync(new URL("index.html", import.meta.url), "utf8"), src = html.split("/* college:start */")[1].split("/* college:end */")[0];
+const { WANT, mailText, splitQuote, forMe, divsIn, dateIn, hasTime, seat, cleanItem, fold } = new Function(src + ";return{WANT,mailText,splitQuote,forMe,divsIn,dateIn,hasTime,seat,cleanItem,fold}")();
+
+const t = mailText(`<style>p{}</style><p>Dear&nbsp;All, 5 &lt; 6</p><table><tr><td><p>1</p></td><td>Tue</td><td>15-Dec-26</td><td></td></tr><tr><td>2</td><td>Fri</td><td>18-Dec-26</td></tr></table>Bye`);
+assert.equal(t, "Dear All, 5 < 6\n1 | Tue | 15-Dec-26\n2 | Fri | 18-Dec-26\nBye");
+const q = splitQuote("Please note\nFrom: A B\nSent: Monday\nTo: MBA_DIV_A; MBA_DIV_B\nSubject: x\nQuiz on 15 Oct");
+assert.deepEqual(q, { own: "Please note", quote: "Quiz on 15 Oct" });
+
+assert.deepEqual([...divsIn("Divisions A to C and Div: G & H")].sort(), ["A", "B", "C", "G", "H"]);
+assert.deepEqual([...divsIn("The division is closed. A quiz follows")], []);
+assert.equal(forMe("Dear all\nDiv: G ( & )\n1 | 15 Dec | 504\nDiv: H ( & )\n1 | 16 Dec | 604\nDiv A quiz at 9 am in 502\nDiv G and H quiz at 10 am\nRegards", "H"), "Dear all\nDiv: H ( & )\n1 | 16 Dec | 604\nDiv G and H quiz at 10 am\nRegards");
+
+const at = "2026-10-12T05:55:00.000Z", mail = "will now be scheduled on Friday, October 16 between 8.05 and 8.25 am and the test on Friday 23rd October from 5.30pm to 6.30pm";
+assert.ok(dateIn(mail, "2026-10-16", at) && dateIn(mail, "2026-10-23", at)); assert.ok(!dateIn(mail, "2026-10-15", at)); assert.ok(!dateIn("Monday 16 October", "2026-10-16", at));
+assert.ok(dateIn("5 | Tue | 5-Jan-27 | 3:40", "2027-01-05", "2026-12-14T00:00:00Z")); assert.ok(dateIn("on 15th, 16th and 17th October", "2026-10-15", at)); assert.ok(dateIn("16/10/2026", "2026-10-16", at)); assert.ok(dateIn("class tomorrow", "2026-10-13", at));
+assert.ok(!dateIn("16 October 2026", "2027-10-16", at), "too far away");
+assert.ok(hasTime(mail, "08:05") && hasTime(mail, "08:25") && hasTime(mail, "17:30")); assert.ok(!hasTime(mail, "05:30")); assert.ok(hasTime("02:00:00 PM", "14:00") && hasTime("3 to 4 pm", "15:00") && hasTime("2330 hrs", "23:30")); assert.ok(!hasTime("3 pm", "03:00"));
+
+const list = "Quiz 2 seating, 18 Nov\n80000000001 H001 ONE STUDENT 503\n80000000002 H002 TWO STUDENT\nH002\n504\n80000000003 H003 THREE 505";
+assert.equal(seat(list, { sap: "80000000001" }), "503"); assert.equal(seat(list, { roll: "H002" }), "504"); assert.equal(seat(list, { roll: "H009" }), "");
+
+const m = { from: "Office", link: "https://example.com/1", at }, C = ["Operations Management"];
+const a = cleanItem({ type: "quiz", course: "operations management", label: "Quiz 1", title: "Quiz 1", date: "2026-10-16", start: "8:05", end: "09:99", room: "504", max: "15" }, m, mail + " Room 504", C);
+assert.equal(a.key, "operations management|quiz|quiz 1"); assert.equal(a.course, C[0]); assert.equal(a.start, "08:05"); assert.equal(a.max, 15); assert.equal(a.check, "");
+assert.match(cleanItem({ type: "quiz", course: C[0], label: "Quiz 1", date: "2026-10-19" }, m, mail, C).check, /isn't written/); assert.equal(cleanItem({ type: "party" }, m, mail, C), null);
+
+const later = { ...a, date: "2026-10-20", start: "", end: "", room: "", max: null, title: "Quiz 1 moved", at: "2026-10-14T00:00:00Z" };
+const f = fold([a], [later]); assert.equal(f.length, 1); assert.equal(f[0].date, "2026-10-20"); assert.equal(f[0].room, "", "a moved quiz forgets its old room"); assert.equal(f[0].max, 15);
+assert.deepEqual(fold([later], [a])[0].date, "2026-10-20", "an older mail read later changes nothing"); assert.equal(fold([a], [{ ...a, off: true, at: later.at }]).length, 0);
+const cls = (date, start) => ({ key: `cap|class|${date}|${start}`, type: "class", course: "Cap", date, start, at });
+assert.equal(fold([cls("2027-01-16", "11:50")], [cls("2027-01-16", "14:00")]).length, 2, "two sessions in a day stay apart");
+assert.deepEqual(fold([cls("2027-01-16", "11:50")], [{ ...cls("2027-01-16", ""), key: "cap|cancelled|x", type: "cancelled", at: later.at }]).map(x => x.type), ["cancelled"]);
+const due = (k, start) => ({ key: "cap|deadline|" + k, type: "deadline", course: "Cap", title: k, date: "2027-01-15", start, at }); assert.equal(fold([due("round 7", "23:30")], [due("round 8", "13:10"), due("assignment 7", "")]).length, 3);
+const L = { link: "https://example.com/9" }; assert.equal(fold([{ ...due("round 8", "13:10"), ...L }], [{ ...due("capstone round 8", "13:10"), ...L }]).length, 1, "same mail read twice"); assert.equal(fold([], [{ ...due("assignment 1", "23:59"), ...L }, { ...due("assignment 2", "23:59"), ...L }]).length, 2);
+assert.ok(WANT.test("OB 2 Quiz 2 - Seating Arrangment") && WANT.test("VRCM - extra class") && !WANT.test("Canteen menu"));
+console.log("All checks passed");
