@@ -218,7 +218,7 @@ h2{margin:0;font-size:calc(16px*var(--tz));font-weight:700}
 .gb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.gb button{min-height:60px;padding:8px 14px;border-radius:16px;text-align:left;background:var(--chip);line-height:1.3}.gb b,.gb small{display:block}.gb small{font-weight:500;font-size:calc(12px*var(--tz));color:var(--mute);margin-top:2px}.gb button:hover:enabled{border-color:var(--ink)}
 .setup{max-width:640px;margin:0 auto;gap:16px}.setup h2{margin:0;font-size:calc(24px*var(--tz));letter-spacing:-.02em;outline:0}.setup p{margin:0}.setup ol,.setup ul{margin:0;padding-left:22px;display:grid;gap:8px}.setup .srow{grid-template-columns:minmax(0,1fr)}.setup details{border:1px solid var(--line);border-radius:14px;padding:12px 14px}.setup summary{cursor:pointer;font-weight:600;min-height:24px}.setup details>*+*{margin-top:10px}
 .setup input[type=url]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--chip);color:var(--ink);font:inherit;font-size:calc(16px*var(--tz))}.setup .suF{justify-content:flex-end;border-top:1px solid var(--line);padding-top:16px}.setup .suF #suBack{margin-right:auto}.setup button.dark,.setup a.btn{min-height:44px}
-a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn.dark{background:var(--ink);color:var(--card);border-color:var(--ink)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn.ib{justify-content:center;padding:0;font-size:calc(18px*var(--tz))}.lk summary{cursor:pointer;font-weight:600;padding:12px 0}.txt b a{color:inherit;text-underline-offset:3px}a.btn.dark{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .solo :is(.side,.acts,#status,.range,#dashView){display:none}.solo .app{display:block;padding-top:min(8vh,64px)}.solo header{max-width:672px}
 @media(max-width:1080px){#gather{grid-template-columns:minmax(0,1fr)}.gb{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"ask ask" "unread week" "sched week" "sched note" "trend note" "files files" "rules rules" "prog prog"}}
 @media(max-width:900px){.rules{grid-template-columns:minmax(0,1fr)}}
@@ -361,6 +361,15 @@ const mailText=h=>{
     .replace(/<t([dh])\b[^>]*>((?:(?!<t[dh]\b).)*?)<\/t\1>/gi,(_,k,c)=>tidy(c)+" | ").replace(/<\/(tr|p|div|li|h\d|ul|ol|table)\s*>|<br\b[^>]*>/gi,"\n").replace(/<[^>]*>/g,"")
     .replace(/&(#x?[\da-f]+|\w+);/gi,(m,e)=>e[0]==="#"?String.fromCodePoint(Math.min(0x10ffff,(/^#x/i.test(e)?parseInt(e.slice(2),16):+e.slice(1))||32)):ENT[e.toLowerCase()]??m)
     .split("\n").map(l=>l.replace(/[\s\u00a0\u200b]+/g," ").replace(/( \|)+ ?$/,"").trim()).filter(Boolean).join("\n")};
+// Files a mail only links to, named by the words on the link. A second copy called "Name 1.pdf" is left out.
+const SHARE=/^https:\/\/([\w-]+\.sharepoint\.com|1drv\.ms|onedrive\.live\.com|drive\.google\.com|docs\.google\.com\/(?:document|spreadsheets|presentation)|(?:www\.)?dropbox\.com|hbsp\.harvard\.edu)\//i;
+const linksIn=h=>{const out=new Map;
+  for(const[,u,t]of String(h??"").matchAll(/<a\b[^>]*?\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)){
+    let link=u.replace(/&amp;/gi,"&").trim();const host=SHARE.exec(link)?.[1];if(!host)continue;
+    if(/^https:\/\/[^/]+\/:\w:\//.test(link))link=link.split("?")[0]; // OneDrive adds tracking here, with your address in it
+    const text=mailText(t).replace(/\s+/g," ").trim(),name=!text||/^https?:/i.test(text)?`Shared link, ${host.split("/")[0]}`:text.slice(0,200),k=name===text?low(name).replace(/ 1(?=\.\w+$)/,""):link;
+    if(!out.has(k))out.set(k,{name,link})}
+  return[...out.values()]};
 // Which course is this? Uses the same words as the Power Automate flows. They come from the private profile, as " cf =Corporate Finance".
 const plain=s=>` ${low(s).replace(/&/g," and ").replace(/mgmt/g,"management").replace(/[^a-z]+/g," ").trim()} `;
 // The first text that names a course decides. If it names two, nothing is picked, so a person does it.
@@ -535,9 +544,10 @@ function computeEff(){eff={};const own=DEMO?{}:ruled();
     if(e||c)eff[m.id]={level:"info",why:"",kind:"other",...e,course:c||null}}
   byId=Object.fromEntries(all.map(m=>[m.id,m]));mails=all.filter(m=>!eff[m.id]?.hide)}
 const E=m=>eff[m.id];
-const fileCourse=(m,a)=>courseAt(a?.name)||E(m)?.course||""; // one mail can carry files for several courses
+const fileCourse=(m,a)=>a?.link&&E(m)?.course||courseAt(a?.name)||E(m)?.course||""; // one mail can carry files for several courses
 const isAct=m=>["urgent","deadline"].includes(E(m)?.level);
-const fileList=()=>Object.entries(atts).flatMap(([id,a])=>{const m=byId[id];return m&&!E(m)?.hide?a.map(x=>({...x,id,m})):[]}).sort((a,b)=>b.m.receivedDateTime.localeCompare(a.m.receivedDateTime));
+const linkMemo=new WeakMap,linksOf=id=>{const f=full[id];if(f?.body?.contentType!=="html")return[];if(!linkMemo.has(f))linkMemo.set(f,linksIn(f.body.content).map(x=>({...x,uri:x.link})));return linkMemo.get(f)};
+const fileList=()=>[...new Set([...Object.keys(atts),...Object.keys(full)])].flatMap(id=>{const m=byId[id];return m&&!E(m)?.hide?[...atts[id]||[],...linksOf(id)].map(x=>({...x,id,m})):[]}).sort((a,b)=>b.m.receivedDateTime.localeCompare(a.m.receivedDateTime));
 function waitMsg(empty){return loaded||DEMO||all.length?empty:"Getting your mail…"}
 
 function rSched(){
@@ -642,10 +652,10 @@ function rFiles(){
   const every=fileList(),none=every.filter(f=>!fileCourse(f.m,f)),list=noCourse?none:every,per=5,pages=Math.max(1,Math.ceil(list.length/per)),nb=$("#fNone");fp=Math.min(fp,pages-1);
   nb.textContent=`No course (${none.length})`;nb.hidden=!none.length&&!noCourse;nb.setAttribute("aria-pressed",String(noCourse));
   $("#fPrev").disabled=fp<=0;$("#fNext").disabled=fp>=pages-1;
-  $("#files").innerHTML=list.length?list.slice(fp*per,fp*per+per).map(f=>{const e=ext(f.name);const st=saved.has(f.uri)?"Saved":waiting(f.uri)?"Queued":when(f.m.receivedDateTime);
+  $("#files").innerHTML=list.length?list.slice(fp*per,fp*per+per).map(f=>{const e=ext(f.name);const st=saved.has(f.uri)?"Saved":waiting(f.uri)?"Queued":when(f.m.receivedDateTime),to=straight(f);
     return `<li class="row frow"><span class="ft ${e}">${e==="etc"?"FILE":e.toUpperCase()}</span>
-    <span class="txt"><b>${esc(f.name)}</b><small>${esc(st)}, ${esc(fileCourse(f.m,f)||f.m.senderName||f.m.sender)}, ${esc(kb(f.size||0))}</small></span>
-    <button class="ib" data-save="${esc(f.uri)}" title="Save to a folder" aria-label="Save ${esc(f.name)} to a folder">${SAVI}</button><button class="ib" data-open="${esc(f.id)}" data-uri="${esc(f.uri)}" title="See in mail" aria-label="See ${esc(f.name)} in its mail">${MAILI}</button></li>`}).join("")
+    <span class="txt"><b>${to?`<a href="${esc(to)}" target="_blank" rel="noopener" title="Open the file">${esc(f.name)}</a>`:esc(f.name)}</b><small>${esc(st)}, ${esc(fileCourse(f.m,f)||f.m.senderName||f.m.sender)}, ${f.link?"link":esc(kb(f.size||0))}</small></span>
+    ${f.link?`<a class="btn ib" href="${esc(to)}" target="_blank" rel="noopener" title="Open the file" aria-label="Open ${esc(f.name)}">↗</a>`:`<button class="ib" data-save="${esc(f.uri)}" title="Save to a folder" aria-label="Save ${esc(f.name)} to a folder">${SAVI}</button>`}<button class="ib" data-open="${esc(f.id)}" data-uri="${esc(f.uri)}" title="See in mail" aria-label="See ${esc(f.name)} in its mail">${MAILI}</button></li>`}).join("")
     :blank(loadingAtts?"think":"sleep",loadingAtts?"Checking attachments…":noCourse?"Every file here has a course.":"No files in this period.");
   $("#filesFoot").textContent=list.length?`${list.length} file${pl(list.length)} from ${new Set(list.map(f=>f.id)).size} mail${pl(new Set(list.map(f=>f.id)).size)}, ${rangeLabel()}${loadingAtts?", still checking…":""}`:"";
 }
@@ -665,7 +675,7 @@ function rTrend(){
 }
 function rProg(){
   if(view!=="dash")return;
-  const acts=mails.filter(m=>E(m)?.action),d=acts.filter(m=>done.has(m.id)).length,fl=fileList(),s=fl.filter(f=>saved.has(f.uri)).length;
+  const acts=mails.filter(m=>E(m)?.action),d=acts.filter(m=>done.has(m.id)).length,fl=fileList().filter(f=>!f.link),s=fl.filter(f=>saved.has(f.uri)).length;
   const row=(label,k,of)=>{const p=of?Math.round(k/of*100):0;return `<div class="prow"><span>${esc(label)}, ${k} of ${of}</span><b>${p}%</b><div class="pbar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(label)}"><i style="width:${p}%"></i></div></div>`};
   $("#prog").innerHTML=row("To-dos done",d,acts.length)+row("Files saved to your folder",s,fl.length);
 }
@@ -825,8 +835,10 @@ async function loadAtts(){
     await Promise.all([work(),work()]);loadingAtts=false}
   // A preview often stops before the date, so mail that asks for you is read in full. Outlook does this, not Claude.
   const dig=mails.filter(m=>!full[m.id]&&!tri[m.id]&&auto.get(m.id)?.f&&!auto.get(m.id).f.due&&auto.get(m.id).f.kind!=="event"&&Date.now()-new Date(m.receivedDateTime)<21*DAY).slice(0,20);
+  // Course mail with nothing attached may still link to its files.
+  dig.push(...mails.filter(m=>!m.hasAttachments&&!full[m.id]&&!dig.includes(m)&&E(m)?.course).slice(0,20));
   for(let i=0;i<dig.length;i+=2)await Promise.all(dig.slice(i,i+2).map(m=>fetchAtts(m,true)));
-  if(need.length||dig.length)render();
+  await findCopies();if(need.length||dig.length){render();if(!sharing)share()}
   runSaveRules();
 }
 function logLine(t){log.push(t);rRules()}
@@ -860,6 +872,14 @@ const odPath=p=>{const r=cfg.root.replace(/\\+$/,"");return cfg.odOn&&cfg.odRoot
 const odUrl=od=>{const r=cfg.odRoot.replace(/\\+$/,"");if(!od||!od.toLowerCase().startsWith(r.toLowerCase()+"\\"))return"";return cfg.odWeb.split("/").map((x,i)=>i<3?x:encodeURIComponent(x)).join("/")+od.slice(r.length).split("\\").map(encodeURIComponent).join("/")+"?web=1"};
 let odFiles=get("odFiles")||{};
 const odLink=url=>AND?`intent://${url.slice(8)}#Intent;scheme=https;action=android.intent.action.VIEW;package=com.microsoft.skydrive;S.browser_fallback_url=${encodeURIComponent(url)};end`:url;
+// The file itself when there is an address for it: the mail's own link, or the copy in your OneDrive.
+const straight=f=>f.link||(/^https:\/\//.test(odFiles[f.uri]||"")?odLink(odFiles[f.uri]):"");
+const putOd=(id,x,url,at)=>{odFiles[x.uri]=url;put("odFiles",odFiles);rulesCol?.doc("f-"+id).set({kind:"file",uri:x.uri,name:x.name,od:url,at}).catch(()=>{})};
+// Power Automate saves files without telling this page, so look in the course folder, where the PC can.
+async function findCopies(){
+  if(!desktop?.fs||!cfg.odRoot||!cfg.odWeb)return;const todo=fileList().filter(f=>!f.link&&!odFiles[f.uri]&&fileCourse(f.m,f)),dirs=todo.length?await saveDirs():[];
+  for(const f of todo){const d=folderFor(dirs,f.m,f),od=d&&odPath(dirFor(d)+"\\"+f.name.replace(/["*:<>?/\\|#%]/g,"_").trim());
+    if(od&&await desktop.fs.exists(od).catch(()=>false)){const url=odUrl(od);if(url)putOd(crypto.randomUUID(),f,url,new Date().toISOString())}}}
 const odBtn=(uri,cls="")=>/^https:\/\//.test(odFiles[uri]||"")?`<a class="btn ${cls}" href="${esc(odLink(odFiles[uri]))}" target="_blank" rel="noopener" aria-label="Open in OneDrive">OneDrive ↗</a>`:"";
 const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Kolkata";
 const local=d=>`${ymd(d)}T${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}:00`;
@@ -989,8 +1009,8 @@ async function share(ask){const ai=ask||cfg.auto;
       try{feed.items=fold(feed.items,await readForDates(m))}
       catch(e){if(e?.code&&e.code!=="tool_error"){shareErr=errText(e);break}miss[m.id]=(miss[m.id]||0)+1;put("miss",miss);if(miss[m.id]<3)continue}
       fed.add(m.id);put("fed",[...fed].slice(-2000));put("feed",feed);rShare()}
-    const got=all.flatMap(m=>(atts[m.id]||[]).map(a=>({name:a.name.replace(/^.* shared "(.*)" with you$/,"$1"),course:fileCourse(m,a),link:full[m.id]?.webLink||m.webLink||"",at:m.receivedDateTime,from:m.senderName||""}))).filter(x=>x.course&&/^https:\/\//.test(x.link)),old=isoAdd(ymd(new Date()),-150);
-    feed.files=[...new Map([...feed.files,...got].map(x=>[x.link+x.name,x])).values()].sort((a,b)=>String(b.at).localeCompare(a.at)).slice(0,300);feed.items=feed.items.filter(i=>!i.date||i.date>old);
+    const got=all.flatMap(m=>[...atts[m.id]||[],...linksOf(m.id)].map(a=>({name:a.name.replace(/^.* shared "(.*)" with you$/,"$1"),course:fileCourse(m,a),link:straight(a)||full[m.id]?.webLink||m.webLink||"",at:m.receivedDateTime,from:m.senderName||""}))).filter(x=>x.course&&/^https:\/\//.test(x.link)),old=isoAdd(ymd(new Date()),-150);
+    feed.files=[...new Map([...feed.files,...got].map(x=>[x.at+(x.name.startsWith("Shared link, ")?x.link:x.name),x])).values()].sort((a,b)=>String(b.at).localeCompare(a.at)).slice(0,300);feed.items=feed.items.filter(i=>!i.date||i.date>old);
     if(sig()!==before)feed.at=new Date().toISOString();put("feed",feed);
     if(disk&&feed.at&&feed.at!==onDisk){await desktop.fs.mkdir(dir,{recursive:true});await desktop.fs.writeFile(file,feedJson(),"utf8")}
   }catch(e){shareErr=`Couldn't share with College: ${e?.code?errText(e):e?.message||e}`}
@@ -1171,7 +1191,7 @@ async function open(id,focusUri){
    <p class="meta">${esc(f.sender?.name)} &lt;${esc(f.sender?.address)}&gt;, ${esc(new Date(f.receivedDateTime).toLocaleString())}</p>
    ${t?.why?`<p class="note">${esc(t.why)}</p>`:""}<p class="crow" style="margin:0 0 16px"><button class="dark" data-ask="once" data-id="${esc(id)}">Do something with it</button><button data-ask="rule" data-id="${esc(id)}">Make a rule from it</button>${link}</p><div id="askSlot" hidden></div>
    <div id="atts">${list.map((a,i)=>{const e=ext(a.name);return `<div class="att${a.uri===focusUri?" focus":""}" data-i="${i}"><span class="ft ${e}">${e==="etc"?"FILE":e.toUpperCase()}</span><div class="txt"><b>${esc(a.name)}</b><small>${esc(kb(a.size||0))}${saved.has(a.uri)?", saved":waiting(a.uri)?", queued to save":""}</small></div>
-   <div class="acts">${odBtn(a.uri,desktop?.shell?"":"dark")}${savedPath(a.uri)&&desktop?.shell?`<button data-act="openf" class="dark">Open</button>`:/^https:\/\//.test(f.webLink||"")?`<a class="btn" href="${esc(f.webLink)}" target="_blank" rel="noopener">View in Outlook</a>`:""}<button data-act="sum">Summarize</button><button data-act="save"${savedPath(a.uri)?"":` class="dark"`}>Save</button></div><p class="out"></p><div class="row2"></div></div>`}).join("")}</div>
+   <div class="acts">${odBtn(a.uri,desktop?.shell?"":"dark")}${savedPath(a.uri)&&desktop?.shell?`<button data-act="openf" class="dark">Open</button>`:/^https:\/\//.test(f.webLink||"")?`<a class="btn" href="${esc(f.webLink)}" target="_blank" rel="noopener">View in Outlook</a>`:""}<button data-act="sum">Summarize</button><button data-act="save"${savedPath(a.uri)?"":` class="dark"`}>Save</button></div><p class="out"></p><div class="row2"></div></div>`}).join("")}${(l=>l.length?`<details class="lk"${l.length<6?" open":""}><summary>${l.length} linked ${l.length===1?"file":"files"}</summary>${l.map(a=>{const e=ext(a.name);return `<div class="att"><span class="ft ${e}">${e==="etc"?"FILE":e.toUpperCase()}</span><div class="txt"><b>${esc(a.name)}</b><small>Linked in this mail</small></div><div class="acts"><a class="btn dark" href="${esc(a.link)}" target="_blank" rel="noopener" aria-label="Open ${esc(a.name)}">Open ↗</a></div></div>`}).join("")}</details>`:"")(linksOf(id))}</div>
    <div id="bodywrap"><div id="mailbody"></div></div>`;
   $("#atts").onclick=e=>{const btn=e.target.closest("button[data-act]");if(!btn)return;const box=btn.closest(".att"),a=list[+box.dataset.i];
     ({sum:()=>summarize(a,box,btn),save:()=>askSave(a,m,box),openf:()=>desktop.shell.openPath(savedPath(a.uri)).catch(e=>{box.querySelector(".out").textContent=`Couldn't open it: ${e?.message||e}`})})[btn.dataset.act]?.()};
@@ -1254,7 +1274,7 @@ async function readQ(){
   for(const x of lines(q))x.op==="save"?reqs.push(x):x.op==="cancel"?cancels.add(x.id):x.op==="remove"?gone.add(x.id):x.op==="expedite"&&fast.add(x.id);
   for(const x of lines(r)){if(typeof x.at==="string")x.at=x.at.replace(/T(\d\d)\.(\d\d)\.(\d\d)/,"T$1:$2:$3");qres[x.id]=x}
   const ok=reqs.filter(x=>qres[x.id]?.ok);ok.forEach(x=>saved.add(x.uri));keep();
-  for(const x of ok){if(odFiles[x.uri])continue;let od=qres[x.id].od;if(!od){const c=odPath(qres[x.id].path||x.path);if(c&&await desktop.fs.exists(c).catch(()=>false))od=c}const url=odUrl(od);if(url&&odFiles[x.uri]!==url){odFiles[x.uri]=url;put("odFiles",odFiles);rulesCol?.doc("f-"+x.id).set({kind:"file",uri:x.uri,name:x.name,od:url,at:qres[x.id].at||""}).catch(()=>{})}}
+  for(const x of ok){if(odFiles[x.uri])continue;let od=qres[x.id].od;if(!od){const c=odPath(qres[x.id].path||x.path);if(c&&await desktop.fs.exists(c).catch(()=>false))od=c}const url=odUrl(od);if(url)putOd(x.id,x,url,qres[x.id].at||"")}
   const fresh=seenRes?ok.filter(x=>!seenRes.has(x.id)):[];seenRes=new Set(Object.keys(qres));
   if(fresh.length)ping(`Saved ${fresh.length} file${pl(fresh.length)}: ${fresh.map(x=>x.name).join(", ")}`);
   rQueue();rFiles();rProg();

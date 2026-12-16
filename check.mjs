@@ -1,7 +1,7 @@
 // Run: node check.mjs. Tests the mail reading between the college markers in index.html. All rows are made up.
 import fs from "node:fs"; import assert from "node:assert/strict";
 const html = fs.readFileSync(new URL("index.html", import.meta.url), "utf8"), src = html.split("/* college:start */")[1].split("/* college:end */")[0];
-const { WANT, mailText, splitQuote, forMe, divsIn, dateIn, hasTime, seat, cleanItem, fold, courseIn, clock, factsOf, rankOf } = new Function(src + ";return{WANT,mailText,splitQuote,forMe,divsIn,dateIn,hasTime,seat,cleanItem,fold,courseIn,clock,factsOf,rankOf}")();
+const { WANT, mailText, splitQuote, forMe, divsIn, dateIn, hasTime, seat, cleanItem, fold, courseIn, clock, factsOf, rankOf, linksIn } = new Function(src + ";return{WANT,mailText,splitQuote,forMe,divsIn,dateIn,hasTime,seat,cleanItem,fold,courseIn,clock,factsOf,rankOf,linksIn}")();
 
 const t = mailText(`<style>p{}</style><p>Dear&nbsp;All, 5 &lt; 6</p><table><tr><td><p>1</p></td><td>Tue</td><td>15-Dec-26</td><td></td></tr><tr><td>2</td><td>Fri</td><td>18-Dec-26</td></tr></table>Bye`);
 assert.equal(t, "Dear All, 5 < 6\n1 | Tue | 15-Dec-26\n2 | Fri | 18-Dec-26\nBye");
@@ -40,6 +40,12 @@ const W = [" cf =Corporate Finance", " production and operations =POM", " pom =P
 assert.equal(at1("CF_CO_2026.pdf"), K[0]); assert.equal(at1("Fw: POM1 slides"), K[1], "the folder's short name becomes the name on your list"); assert.equal(at1("Negotiations workshop"), K[3]); assert.equal(at1("strategic mgmt case"), K[2]);
 assert.equal(at1("CF and SM quiz", "Corporate Finance"), "", "two courses in one place: a person decides"); assert.equal(at1("Fw: Inform", undefined, "A Teacher a.teacher@example.com"), K[0]); assert.equal(at1("Canteen menu", "Smart class", "cfo@example.com"), "");
 assert.equal(courseIn(["Corporate Finance case"], [], K), K[0], "works without the word list"); assert.equal(courseIn(["CF case"], [], []), "");
+// Files that are only linked
+const od = "https://college-my.sharepoint.com/:b:/g/personal/a_b/", A = (u, t) => `<b><a class="x" href="${u}">${t}</a></b>`;
+assert.deepEqual(linksIn(A(od + "T1?xsdata=me&amp;sdata=1", "Session_1 <i>Case</i> &amp; Note.pdf") + A(od + "T2?x=1", "Session_1 Case &amp; Note 1.pdf") + A(od + "T3", "Other 1.pdf") + A(od + "T4", od + "T4") + A("https://drive.google.com/file/d/9/view?usp=a&amp;b=2", "Deck")
+  + A("https://docs.google.com/forms/d/1", "Form") + A("https://example.com/a.pdf", "a.pdf") + A("http://college-my.sharepoint.com/:b:/x", "plain http") + A("https://evil.com/?https://a.sharepoint.com/", "trick.pdf") + A("https://sharepoint.com.evil.com/a", "trick2.pdf") + A("javascript:alert(1)", "x.pdf")),
+  [{ name: "Session_1 Case & Note.pdf", link: od + "T1" }, { name: "Other 1.pdf", link: od + "T3" }, { name: "Shared link, college-my.sharepoint.com", link: od + "T4" }, { name: "Deck", link: "https://drive.google.com/file/d/9/view?usp=a&b=2" }], "tracking and repeats go, other sites are ignored");
+assert.deepEqual(linksIn(null), []);
 // Sorting without Claude
 assert.equal(splitQuote("Quiz details\nDate: 18 Nov").own, "Quiz details\nDate: 18 Nov", "a date line in the mail itself is kept");
 assert.deepEqual(["8.05 and 8.25 am", "11.50am to 1.10pm", "11 to 1 pm", "12 to 1 pm", "03:40:00 PM", "1430 hrs", "doors close after 8am", "15 marks"].map(clock), ["08:05", "11:50", "11:00", "12:00", "15:40", "14:30", "", ""]);
