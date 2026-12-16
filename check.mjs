@@ -1,7 +1,7 @@
 // Run: node check.mjs. Tests the mail reading between the college markers in index.html. All rows are made up.
 import fs from "node:fs"; import assert from "node:assert/strict";
 const html = fs.readFileSync(new URL("index.html", import.meta.url), "utf8"), src = html.split("/* college:start */")[1].split("/* college:end */")[0];
-const { WANT, mailText, splitQuote, forMe, divsIn, dateIn, hasTime, seat, cleanItem, fold, courseIn, clock, factsOf, rankOf, linksIn } = new Function(src + ";return{WANT,mailText,splitQuote,forMe,divsIn,dateIn,hasTime,seat,cleanItem,fold,courseIn,clock,factsOf,rankOf,linksIn}")();
+const { WANT, mailText, splitQuote, forMe, divsIn, dateIn, hasTime, seat, cleanItem, fold, courseIn, clock, factsOf, rankOf, linksIn, bellMails, STUDY } = new Function(src + ";return{WANT,mailText,splitQuote,forMe,divsIn,dateIn,hasTime,seat,cleanItem,fold,courseIn,clock,factsOf,rankOf,linksIn,bellMails,STUDY}")();
 
 const t = mailText(`<style>p{}</style><p>Dear&nbsp;All, 5 &lt; 6</p><table><tr><td><p>1</p></td><td>Tue</td><td>15-Dec-26</td><td></td></tr><tr><td>2</td><td>Fri</td><td>18-Dec-26</td></tr></table>Bye`);
 assert.equal(t, "Dear All, 5 < 6\n1 | Tue | 15-Dec-26\n2 | Fri | 18-Dec-26\nBye");
@@ -61,4 +61,12 @@ const nd = F("Quiz 3 guidelines", "Read these carefully"); assert.deepEqual([R(n
 assert.equal(R(F("Civic internship", "Each student is required to meet the mentor before January 20, 2027 (Wednesday).")), "deadline");
 // "./" here means the whole github.io site, which is what College uses, and browsers would then take the two for one app.
 assert.equal(JSON.parse(fs.readFileSync(new URL("manifest.webmanifest", import.meta.url), "utf8")).id, "/mail-dashboard/");
+// What College's bell is told
+assert.deepEqual(["Pre-read_Session_2.pdf", "Session_7.pptx", "Fee circular.pdf", "Placement notice"].map(STUDY), [true, true, false, false]);
+{
+  const T = "2026-12-16", r = (id, level, kind, x = {}) => ({ id, subject: "Re: " + id, from: "Office", link: "https://example.com/" + id, at, got: T, e: { level, kind, ...x.e }, ...x.r }), b = (...a) => bellMails(a, T).map(m => [m.title, m.act, m.loose]);
+  assert.deepEqual(b(r("a", "urgent", "exam"), r("b", "info", "class"), r("c", "info", "event"), r("d", "info", "other"), r("e", "info", "exam", { e: { due: "2026-12-15" } })), [["a", true, 0], ["b", false, 0]]);
+  assert.deepEqual(b(r("a", "urgent", "exam", { r: { done: true, loose: 1 } }), r("b", "info", "other", { r: { loose: 2 } }), r("c", "info", "event", { r: { loose: 2 } })), [["b", false, 2]], "done mail stays quiet; files nobody could place ask for you");
+  assert.deepEqual(b(r("Your passcode", "urgent", "other"), r("a", "info", "class", { r: { got: "2026-12-01" } }), r("x", "urgent", "exam"), r("x", "info", "exam")), [["x", true, 0]]);
+}
 console.log("All checks passed");

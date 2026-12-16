@@ -462,6 +462,12 @@ const factsOf=(m,body,div,today=m.got)=>{const raw=body||previewText(m.summary),
 // How pressing it is today. A date that has passed, or a mail without one after three days, stops asking for you.
 const rankOf=(f,today,got)=>{const left=f.due?Math.round((Date.parse(f.due)-Date.parse(today))/864e5):null,age=Math.round((Date.parse(today)-Date.parse(got))/864e5);
   return!f.act||(left===null?age>3:left<0)?"info":left===null?f.now?"urgent":"deadline":left<=2?"urgent":"deadline"};
+// What the bell in the College dashboard shows about mail: what asks for you, files nobody could place, and other course mail from this week.
+// rows: {id,subject,from,link,at,got,e (how it was sorted),done,loose (files without a course)}, newest first. In a thread only the newest is told.
+const STUDY=s=>/\b(pre ?reads?|pre ?readings?|readings?|sessions?|slides?|ppts?|case(s| stud(y|ies))?|chapters?|notes?|modules?|lectures?|course|study material)\b/i.test(String(s||"").replace(/[-_]+/g," ")); // a fee circular or placement PDF isn't course work
+const bellMails=(rows,today)=>{const seen=new Set;return rows.map(r=>{const e=r.e||{},act=!r.done&&["urgent","deadline"].includes(e.level),k=low(e.what||topicOf(r.subject))+"|"+(e.course||""),loose=!r.done&&e.kind!=="event"?r.loose||0:0,due=e.due||"";
+  if(/quarantine|pass ?code|verification code|\botp\b/i.test(r.subject||"")||r.got<isoAdd(today,-14)&&!act||!act&&!loose&&(r.done||!["exam","class","assignment","admin"].includes(e.kind)||due&&due<today)||seen.has(k))return null;
+  seen.add(k);return{id:String(r.id).slice(-120),title:topicOf(r.subject).slice(0,120),why:act?e.why||"":"",course:e.course||"",due,time:e.time||"",act,loose,from:r.from||"",link:/^https:\/\//.test(r.link||"")?r.link:"",at:r.at}}).filter(Boolean).slice(0,40)};
 /* college:end */
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`), lc=s=>String(s??"").toLowerCase();
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
@@ -967,7 +973,7 @@ ${JSON.stringify(rows)}`,{modelTier:"quick"});
 /* Sharing with the College dashboard: one small Claude call per new dated mail, checked against the mail, then written to the college folder. */
 let feed=get("feed")||{at:"",items:[],files:[]},fed=new Set(get("fed")||[]),miss=get("miss")||{},sharing=false,shareErr="";
 const FDIR="College dashboard",FFILE="mail-feed.json",DOCS=/assign|quiz|test|schedule|guideline|seat|arrang|rubric/i,WEEKC={cache:{staleTime:6048e5,gcTime:6048e5}};
-const feedJson=()=>JSON.stringify({v:1,kind:"mail",at:feed.at,who:cfg.roll,items:feed.items,files:feed.files},null,1);
+const feedJson=()=>JSON.stringify({v:1,kind:"mail",at:feed.at,who:cfg.roll,items:feed.items,files:feed.files,mails:feed.mails||[]},null,1);
 const toShare=()=>all.filter(m=>!fed.has(m.id)&&!E(m)?.hide&&(WANT.test(`${m.subject} ${m.summary||""}`)||E(m)?.due||(atts[m.id]||[]).some(a=>DOCS.test(a.name)))).sort((a,b)=>a.receivedDateTime.localeCompare(b.receivedDateTime));
 function rShare(){rGather();const n=mcp&&sample?toShare().length:0;$("#shareNow").disabled=$("#shareCopy").disabled=sharing;
   $("#shareS").textContent=DEMO?"Sample data: nothing is shared.":shareErr||(sharing==="ai"?`Reading ${n} mail${pl(n)} for dates…`:!cfg.div?"Add your division above to start.":feed.at?`${feed.items.length} dated items and ${feed.files.length} files, last updated ${when(feed.at)}.${desktop?.fs?cfg.root?"":" Set your save folder to write them there.":" In this view, use Copy for College, then Paste from Mail dashboard there."}`:mcp?"Nothing shared yet.":"Needs Outlook and Claude, which this view doesn't have.")+(n&&!sharing&&!DEMO&&!cfg.auto&&cfg.div?` ${n} mail${pl(n)} may hold new dates. The button has Claude read ${n>1?"them":"it"}.`:"")}
@@ -999,11 +1005,11 @@ ${mine}${old?`\n[Older mail quoted below it]\n${old}`:""}${files}`,{modelTier:"q
   return items}
 async function share(ask){const ai=ask||cfg.auto;
   if(sharing||DEMO||!mcp||!sample||!cfg.div){rShare();return}
-  const dir=cfg.root.replace(/\\+$/,"")+"\\"+FDIR,file=dir+"\\"+FFILE,disk=!!(desktop?.fs&&cfg.root),sig=()=>JSON.stringify([feed.items,feed.files]);
+  const dir=cfg.root.replace(/\\+$/,"")+"\\"+FDIR,file=dir+"\\"+FFILE,disk=!!(desktop?.fs&&cfg.root),sig=()=>JSON.stringify([feed.items,feed.files,feed.mails]);
   sharing=ai?"ai":"quiet";shareErr="";rShare();let onDisk="";
   try{
     if(disk){const t=await desktop.fs.readFile(file,"utf8").catch(e=>{if(/^ENOENT/.test(e?.message||""))return"";throw e});
-      if(t){let j=null;try{j=JSON.parse(t)}catch{}if(j?.kind==="mail"&&Array.isArray(j.items)){onDisk=j.at||"";if(onDisk>feed.at)feed={at:onDisk,items:fold(feed.items,j.items),files:Array.isArray(j.files)?j.files:[]}}}}
+      if(t){let j=null;try{j=JSON.parse(t)}catch{}if(j?.kind==="mail"&&Array.isArray(j.items)){onDisk=j.at||"";if(onDisk>feed.at)feed={at:onDisk,items:fold(feed.items,j.items),files:Array.isArray(j.files)?j.files:[],mails:Array.isArray(j.mails)?j.mails:[]}}}}
     const before=sig();
     for(const m of ai?toShare().slice(0,40):[]){
       try{feed.items=fold(feed.items,await readForDates(m))}
@@ -1011,6 +1017,8 @@ async function share(ask){const ai=ask||cfg.auto;
       fed.add(m.id);put("fed",[...fed].slice(-2000));put("feed",feed);rShare()}
     const got=all.flatMap(m=>[...atts[m.id]||[],...linksOf(m.id)].map(a=>({name:a.name.replace(/^.* shared "(.*)" with you$/,"$1"),course:fileCourse(m,a),link:straight(a)||full[m.id]?.webLink||m.webLink||"",at:m.receivedDateTime,from:m.senderName||""}))).filter(x=>x.course&&/^https:\/\//.test(x.link)),old=isoAdd(ymd(new Date()),-150);
     feed.files=[...new Map([...feed.files,...got].map(x=>[x.at+(x.name.startsWith("Shared link, ")?x.link:x.name),x])).values()].sort((a,b)=>String(b.at).localeCompare(a.at)).slice(0,300);feed.items=feed.items.filter(i=>!i.date||i.date>old);
+    const loose={};for(const f of fileList())if(["pdf","ppt","doc","xls"].includes(ext(f.name))&&!fileCourse(f.m,f)&&(STUDY(f.name)||STUDY(f.m.subject))&&!EXT.test(f.m.summary||""))loose[f.id]=(loose[f.id]||0)+1;
+    if(loaded&&span().today)feed.mails=bellMails([...mails].sort((a,b)=>b.receivedDateTime.localeCompare(a.receivedDateTime)).map(m=>({id:m.id,subject:m.subject,from:m.senderName||"",link:full[m.id]?.webLink||m.webLink||"",at:m.receivedDateTime,got:ymd(new Date(m.receivedDateTime)),e:E(m),done:done.has(m.id),loose:loose[m.id]})),ymd(new Date()));
     if(sig()!==before)feed.at=new Date().toISOString();put("feed",feed);
     if(disk&&feed.at&&feed.at!==onDisk){await desktop.fs.mkdir(dir,{recursive:true});await desktop.fs.writeFile(file,feedJson(),"utf8")}
   }catch(e){shareErr=`Couldn't share with College: ${e?.code?errText(e):e?.message||e}`}
