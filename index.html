@@ -79,7 +79,7 @@ h1{margin:0;font-size:clamp(calc(32px*var(--tz)),4.5vw,calc(48px*var(--tz)));lin
 .range label{display:inline-flex;align-items:center;gap:6px;font-size:calc(13px*var(--tz));font-weight:600;color:var(--mute)}
 .range input{min-height:40px;border:1px solid var(--line);border-radius:999px;padding:0 12px;background:var(--card);color:var(--ink);font:600 calc(16px*var(--tz)) var(--font,Manrope,system-ui,sans-serif)}
 .grid{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));
- grid-template-areas:"ask ask ask" "sched unread slip" "sched note slip" "imp note files" "who course files" "rules rules rules"}
+ grid-template-areas:"ask ask ask" "sched unread slip" "sched note slip" "imp note files" "who course files" "tosort tosort tosort" "rules rules rules"}
 .card{background:var(--card);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px #0000000a}
 .card.black{background:#000;color:#fff}
 .card.yellow{background:var(--yellow);color:#231a00}
@@ -125,6 +125,11 @@ h2{margin:0;font-size:calc(16px*var(--tz));font-weight:700}
 .ft{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:calc(10px*var(--tz));font-weight:800;color:#fff;background:#8a8f98}
 .ft.pdf{background:var(--red)}.ft.ppt{background:var(--orange)}.ft.doc{background:var(--blue)}.ft.xls{background:var(--green)}
 .ok{font-size:calc(12px*var(--tz));color:var(--green);font-weight:700}
+#sortList li{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px) auto auto;gap:8px;align-items:center}
+#sortList .row{min-height:56px;text-decoration:none;color:inherit}
+#sortList input{min-height:44px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:inherit;width:100%}
+#sortList .wait{grid-column:2/-1;margin:0}#sortList .linkish{background:none;border:0;padding:0 6px;min-height:32px;text-decoration:underline;color:inherit;font:inherit;cursor:pointer}
+@media(max-width:680px){#sortList li{grid-template-columns:minmax(0,1fr) auto auto}#sortList .row,#sortList input,#sortList .wait{grid-column:1/-1}}
 .hbars{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .hbars button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;text-align:left;background:none;border:0;border-radius:10px;padding:6px 8px;min-height:48px;font-weight:400}
 .hbars button:hover{background:var(--chip)}
@@ -212,11 +217,11 @@ h2{margin:0;font-size:calc(16px*var(--tz));font-weight:700}
 .setup input[type=url]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--chip);color:var(--ink);font:inherit;font-size:calc(16px*var(--tz))}.setup .suF{justify-content:flex-end;border-top:1px solid var(--line);padding-top:16px}.setup .suF #suBack{margin-right:auto}.setup button.dark,.setup a.btn{min-height:44px}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn.ib{justify-content:center;padding:0;font-size:calc(18px*var(--tz))}.lk summary{cursor:pointer;font-weight:600;padding:12px 0}.txt b a{color:inherit;text-underline-offset:3px}a.btn.dark{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .solo :is(.side,.acts,#status,.range,#dashView){display:none}.solo .app{display:block;padding-top:min(8vh,64px)}.solo header{max-width:672px}
-@media(max-width:1080px){#gather{grid-template-columns:minmax(0,1fr)}.gb{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"ask ask" "unread slip" "sched slip" "sched note" "imp note" "who course" "files files" "rules rules"}}
+@media(max-width:1080px){#gather{grid-template-columns:minmax(0,1fr)}.gb{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"ask ask" "unread slip" "sched slip" "sched note" "imp note" "who course" "tosort tosort" "files files" "rules rules"}}
 @media(max-width:900px){.rules{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;top:0;z-index:4;height:auto;flex-direction:row;justify-content:center;padding:8px;background:var(--bg);border-bottom:1px solid var(--line)}.logo{display:none}.side{justify-content:space-around}.side .setb{margin-top:0}.side button{width:auto;min-height:52px;padding:4px 10px;gap:2px;font-size:calc(11px*var(--tz))}.qb{top:0;right:0}.srow{grid-template-columns:minmax(0,1fr)}
  .mrow input{width:26px;height:26px}.mopen{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"from meta" "sub sub";gap:2px 8px}.mfrom{grid-area:from}.msub{grid-area:sub;flex-direction:column;align-items:stretch;gap:0}.msub b{max-width:100%}.mmeta{grid-area:meta}.mmeta .k:not(.k-exam){display:none}
- .grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"note" "imp" "sched" "ask" "slip" "unread" "who" "course" "files" "rules"}}
+ .grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"note" "tosort" "imp" "sched" "ask" "slip" "unread" "who" "course" "files" "rules"}}
 </style>
 </head>
 <body>
@@ -279,6 +284,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn.ib{justi
     <div class="hd"><h2>Files received</h2><div class="pager"><button id="fNone" aria-pressed="false" hidden></button><button id="fPrev" aria-label="Newer files">‹</button><button id="fNext" aria-label="Older files">›</button></div></div>
     <ul id="files" class="rows"></ul>
     <p id="filesFoot" class="foot"></p>
+  </section>
+  <section class="card" style="grid-area:tosort" id="sortCard" hidden>
+    <div class="hd"><h2>To sort</h2><span class="foot" id="sortN" style="margin:0"></span></div>
+    <p class="foot" style="margin:0 0 10px">The filing flow couldn't tell which course these are for. Pick a label or type a new one. Within 15 minutes their files move to that folder and “To sort” comes off.</p>
+    <ul id="sortList" class="rows"></ul><datalist id="labelList"></datalist>
   </section>
   <section class="card" id="rulesCard" style="grid-area:rules">
     <div class="hd"><h2>Ask Claude</h2><span id="ruleStore" class="foot" style="margin:0"></span></div>
@@ -613,6 +623,36 @@ function rFiles(){
     :blank(loadingAtts?"think":"sleep",loadingAtts?"Checking attachments…":noCourse?"Every file here has a course.":"No files in this period.");
   $("#filesFoot").textContent=list.length?`${list.length} file${pl(list.length)} from ${new Set(list.map(f=>f.id)).size} mail${pl(new Set(list.map(f=>f.id)).size)}, ${rangeLabel()}${loadingAtts?", still checking…":""}`:"";
 }
+// To sort: mails the filing flow labelled "To sort". You give each a label here; the flow "Sorted mail to OneDrive" then files it and takes "To sort" off.
+let toSort=[],sortPend=get("sortPend")||{},labelsMine=get("labelsMine")||[];
+const labelsKnown=()=>[...new Set([...(cfg.words||[]).map(w=>String(w).split("=")[1]),...labelsMine].filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+// A label becomes a OneDrive folder, so it follows OneDrive's rules for folder names.
+const badLabel=v=>v.length>60||/["*:<>?/\\|#%]/.test(v)||/^(to sort|open links)$/i.test(v)||/ category$/i.test(v)||/^[\s.]|[\s.]$/.test(v);
+async function loadSort(){
+  if(DEMO)toSort=demoAll.slice(0,0).concat([{id:"s1",subject:"Fw: Compulsory Reading for Lec 2",senderName:"A classmate",receivedDateTime:new Date(Date.now()-2*DAY).toISOString(),webLink:"#"},{id:"s2",subject:"Civic engagement internship",senderName:"Student welfare",receivedDateTime:new Date(Date.now()-5*36e5).toISOString(),webLink:"#"}]);
+  else if(mcp)try{toSort=texts(await readTool("outlook_email_search",{query:'category:"To sort"',limit:25},{cache:false})).filter(x=>x.id);for(const id in sortPend)if(!toSort.some(m=>m.id===id))delete sortPend[id];put("sortPend",sortPend)}catch{}
+  rSort()}
+function rSort(){
+  const c=$("#sortCard");c.hidden=view!=="dash"||!toSort.length;if(c.hidden)return;
+  $("#sortN").textContent=`${toSort.length} mail${pl(toSort.length)}`;
+  $("#labelList").innerHTML=labelsKnown().map(l=>`<option value="${esc(l)}">`).join("");
+  $("#sortList").innerHTML=toSort.map(m=>{const p=sortPend[m.id],s=m.subject||"(no subject)",to=/^https:\/\//.test(m.webLink||"")?` href="${esc(m.webLink)}" target="_blank" rel="noopener"`:"";
+    return `<li><a class="row"${to}><span class="txt"><b>${esc(s)}</b><small>${esc(m.senderName||m.sender||"")}, ${esc(when(m.receivedDateTime))}</small></span></a>${p?`<p class="foot wait">${p==="-"?"Taken out of To sort. Its files stay in the To sort folder.":`Labelled ${esc(p)}. Its files move within 15 minutes.`} <button class="linkish" data-sortundo="${esc(m.id)}">Undo</button></p>`
+      :`<input list="labelList" data-sortlbl="${esc(m.id)}" placeholder="Pick or type a label" aria-label="Label for: ${esc(s)}" maxlength="60"><button class="dark" data-sortgo="${esc(m.id)}">File it</button><button data-sortskip="${esc(m.id)}" title="Takes the To sort label off. Its files stay in the To sort folder.">Not a course</button>`}</li>`}).join("")}
+async function sortUndo(id){const v=sortPend[id];if(!v)return;
+  try{if(!DEMO)await mcp.callTool(SRV,"outlook_batch_modify_labels",v==="-"?{messageIds:[id],addCategories:["To sort"]}:{messageIds:[id],removeCategories:[v]},{cache:false});
+    delete sortPend[id];put("sortPend",sortPend);rSort();status("Undone. Pick again.")}
+  catch(e){status(e?.code?errText(e):e?.message||"Outlook didn't take the change.")}}
+async function sortTo(id,v){
+  v=String(v||"").replace(/\s+/g," ").trim();
+  if(v!=="-"){if(!v)return status("Pick or type a label first.");v=labelsKnown().find(l=>lc(l)===lc(v))||courseAt(v)||v;if(badLabel(v))return status('That label can\'t be a folder name. Keep it under 60 characters and leave out " * : < > ? / \\ | # %.')}
+  try{
+    if(!DEMO){if(v==="-")await mcp.callTool(SRV,"outlook_batch_modify_labels",{messageIds:[id],removeCategories:["To sort"]},{cache:false});
+      else{if(!labelsKnown().includes(v)){await mcp.callTool(SRV,"outlook_create_label",{displayName:v},{cache:false}).catch(()=>{});labelsMine=[...labelsMine,v];put("labelsMine",labelsMine)}
+        await mcp.callTool(SRV,"outlook_batch_modify_labels",{messageIds:[id],addCategories:[v]},{cache:false})}}
+    sortPend[id]=v;put("sortPend",sortPend);rSort();
+    status(v==="-"?"Taken out of To sort. Its files stay in the To sort folder.":`Labelled ${v}. The flow files it within 15 minutes, then takes off “To sort”.`);
+  }catch(e){status(e?.code?errText(e):e?.message||"Outlook didn't take the label.")}}
 // Widgets on the dashboard. Every number comes from the mail itself; only Important notes asks Claude, and only when pressed.
 const OLD=2*DAY,slipping=m=>!m.isRead&&!E(m)?.hide&&Date.now()-new Date(m.receivedDateTime)>OLD,ago=t=>{const d=Math.floor((Date.now()-new Date(t))/DAY);return d<1?"today":d===1?"1 day":d+" days"};
 function rSlip(){
@@ -756,7 +796,7 @@ function rMail(){
   rSel();mhtml=html;
 }
 let linkedUp;const linked=new Promise(r=>linkedUp=r);
-const rDash=()=>{rSched();rUnread();rNote();rFiles();rSlip();rWho();rByc();rImp()};
+const rDash=()=>{rSched();rUnread();rNote();rFiles();rSlip();rWho();rByc();rImp();rSort()};
 // Draws only the view on screen; setView draws the rest when it is opened.
 function render(){computeEff();if(view==="dash")rDash();rRules();rCompose();rMail();rQueue();rGather();rOutlook()}
 // Everything that needs a press, in one place. Each button says what is waiting.
@@ -796,7 +836,7 @@ async function load(quick){
   all=got.filter(m=>!seen.has(m.id)&&seen.add(m.id)).sort((a,b)=>b.receivedDateTime.localeCompare(a.receivedDateTime));loaded=true;
   status(`${all.length} mails, ${rangeLabel()}${fl.length>1?`, from Inbox and ${fl.length-1} rule folder${fl.length>2?"s":""}`:""}${capped?". Showing the newest 250 per folder":""}. Updated ${hm(new Date())}.`);
   if(!err)put("lastMail",{key:rangeKey(),at:Date.now(),all:all.slice(0,200).map(({recipients,namedRecipients,...m})=>m)});
-  render();await runDeleteRules();loadAtts();
+  render();await runDeleteRules();loadAtts();loadSort();
   return mails.filter(m=>!tri[m.id]);
 }
 async function fetchAtts(m,whole){
@@ -1305,7 +1345,7 @@ async function qAct(op,id){
 $("#dClose").onclick=closeDrawer;$("#scrim").onclick=closeDrawer;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#saveDlg").open&&!$("#drawer").hidden)closeDrawer()});
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-save],[data-open],[data-unref],[data-rm],[data-p],[data-ask],[data-ask-sel],[data-preset],[data-cmode],[data-view],[data-mf],[data-q],[data-set],[data-ma],[data-ma-sel],[data-cal],[data-grm],[data-go],[data-done]");if(!t)return;
+  const t=e.target.closest("[data-save],[data-open],[data-unref],[data-rm],[data-p],[data-ask],[data-ask-sel],[data-preset],[data-cmode],[data-view],[data-mf],[data-q],[data-set],[data-ma],[data-ma-sel],[data-cal],[data-grm],[data-go],[data-done],[data-sortgo],[data-sortskip],[data-sortundo]");if(!t)return;
   if(t.dataset.save){const f=fileList().find(f=>f.uri===t.dataset.save);if(f)askSave(f,f.m)}
   else if(t.dataset.open)open(t.dataset.open,t.dataset.uri);
   else if(t.dataset.unref){refs=refs.filter(r=>r.id!==t.dataset.unref);rCompose()}
@@ -1320,6 +1360,9 @@ document.addEventListener("click",e=>{
   else if(t.dataset.set)setCfg(t.dataset.set,t.dataset.v);
   else if(t.dataset.q)qAct(t.dataset.q,t.closest("[data-qid]")?.dataset.qid);
   else if(t.dataset.mf){mf=t.dataset.mf;mlimit=50;rMail()}
+  else if(t.dataset.sortgo)sortTo(t.dataset.sortgo,document.querySelector(`[data-sortlbl="${CSS.escape(t.dataset.sortgo)}"]`)?.value);
+  else if(t.dataset.sortskip)sortTo(t.dataset.sortskip,"-");
+  else if(t.dataset.sortundo)sortUndo(t.dataset.sortundo);
   else if(t.dataset.done){done.add(t.dataset.done);keep();render();status("Marked done. It won't show in Needs you first again.")}
   else if(t.dataset.go){mf=t.dataset.go;mlimit=50;$("#mq").value="";setView("mail")}
   else if(t.dataset.preset)setRange({...presets()[t.dataset.preset]});
@@ -1395,7 +1438,7 @@ function demo(){
     {id:"r2",action:"sort",summary:"Treat placement cell mails as urgent",match:{senderContains:["placement"]},set:{level:"urgent",course:null,hide:false}},
     {id:"r3",action:"sort",summary:"Hide Microsoft quarantine notices",match:{fromAddresses:["quarantine@messaging.microsoft.com"]},set:{level:null,course:null,hide:true}}];
   log=["“Delete Unstop reminders” moved 2 mails to Deleted Items."];
-  done.add("d4");saved.add("u0");saved.add("u3");sortedAt=now;demoFilter();
+  loadSort();done.add("d4");saved.add("u0");saved.add("u3");sortedAt=now;demoFilter();
   const qa=(id,i,dir,h)=>({op:"save",id,uri:"u"+i,name:F[i/3%F.length|0],size:9e4+i*21e3,path:`${cfg.root}\\${dir}\\${F[i/3%F.length|0]}`,over:false,subject:S[i%S.length][0],from:P[i%4],at:new Date(now-h*36e5).toISOString()});
   reqs=[qa("q1",6,"Corporate Finance",.2),qa("q2",9,"Operations Management",.4),qa("q3",0,"Strategic Management",3),qa("q4",3,"Operations Management",5),qa("q5",12,"Strategic Management",7)];
   wk={at:now,label:"Week ahead: 15 Dec to 21 Dec",note:"Thursday is the heavy day with Quiz 2 and the guest lecture. Start the case analysis early; it is due Wednesday next week.",items:[{date:ymd(new Date(now+2*DAY)),text:"Quiz 2, Strategic Management, 10 AM"},{date:ymd(new Date(now+4*DAY)),text:"Guest lecture on supply chains, 3:30 PM"}]};
