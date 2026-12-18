@@ -637,8 +637,8 @@ function rSort(){
   $("#sortN").textContent=`${toSort.length} mail${pl(toSort.length)}`;
   $("#labelList").innerHTML=labelsKnown().map(l=>`<option value="${esc(l)}">`).join("");
   $("#sortList").innerHTML=toSort.map(m=>{const p=sortPend[m.id],s=m.subject||"(no subject)",to=/^https:\/\//.test(m.webLink||"")?` href="${esc(m.webLink)}" target="_blank" rel="noopener"`:"";
-    return `<li><a class="row"${to}><span class="txt"><b>${esc(s)}</b><small>${esc(m.senderName||m.sender||"")}, ${esc(when(m.receivedDateTime))}</small></span></a>${p?`<p class="foot wait">${p==="-"?"Taken out of To sort. Its files stay in the To sort folder.":`Labelled ${esc(p)}. Its files move within 15 minutes.`} <button class="linkish" data-sortundo="${esc(m.id)}">Undo</button></p>`
-      :`<input list="labelList" data-sortlbl="${esc(m.id)}" placeholder="Pick or type a label" aria-label="Label for: ${esc(s)}" maxlength="60"><button class="dark" data-sortgo="${esc(m.id)}">File it</button><button data-sortskip="${esc(m.id)}" title="Takes the To sort label off. Its files stay in the To sort folder.">Not a course</button>`}</li>`}).join("")}
+    return `<li><a class="row"${to}><span class="txt"><b>${esc(s)}</b><small>${esc(m.senderName||m.sender||"")}, ${esc(when(m.receivedDateTime))}</small></span></a>${p?`<p class="foot wait">${p==="-"?"Taken out of To sort. Its files leave the To sort folder within 15 minutes.":`Labelled ${esc(p)}. Its files move within 15 minutes.`} <button class="linkish" data-sortundo="${esc(m.id)}">Undo</button></p>`
+      :`<input list="labelList" data-sortlbl="${esc(m.id)}" placeholder="Pick or type a label" aria-label="Label for: ${esc(s)}" maxlength="60"><button class="dark" data-sortgo="${esc(m.id)}">File it</button><button data-sortskip="${esc(m.id)}" title="Takes the To sort label off. Its files leave the To sort folder within 15 minutes.">Not a course</button>`}</li>`}).join("")}
 async function sortUndo(id){const v=sortPend[id];if(!v)return;
   try{if(!DEMO)await mcp.callTool(SRV,"outlook_batch_modify_labels",v==="-"?{messageIds:[id],addCategories:["To sort"]}:{messageIds:[id],removeCategories:[v]},{cache:false});
     delete sortPend[id];put("sortPend",sortPend);rSort();status("Undone. Pick again.")}
@@ -651,7 +651,7 @@ async function sortTo(id,v){
       else{if(!labelsKnown().includes(v)){await mcp.callTool(SRV,"outlook_create_label",{displayName:v},{cache:false}).catch(()=>{});labelsMine=[...labelsMine,v];put("labelsMine",labelsMine)}
         await mcp.callTool(SRV,"outlook_batch_modify_labels",{messageIds:[id],addCategories:[v]},{cache:false})}}
     sortPend[id]=v;put("sortPend",sortPend);rSort();
-    status(v==="-"?"Taken out of To sort. Its files stay in the To sort folder.":`Labelled ${v}. The flow files it within 15 minutes, then takes off “To sort”.`);
+    status(v==="-"?"Taken out of To sort. Its files leave the To sort folder within 15 minutes.":`Labelled ${v}. The flow files it within 15 minutes, then takes off “To sort”.`);
   }catch(e){status(e?.code?errText(e):e?.message||"Outlook didn't take the label.")}}
 // Widgets on the dashboard. Every number comes from the mail itself; only Important notes asks Claude, and only when pressed.
 const OLD=2*DAY,slipping=m=>!m.isRead&&!E(m)?.hide&&Date.now()-new Date(m.receivedDateTime)>OLD,ago=t=>{const d=Math.floor((Date.now()-new Date(t))/DAY);return d<1?"today":d===1?"1 day":d+" days"};
