@@ -1,7 +1,7 @@
 // Run: node check.mjs. Tests the mail reading between the college markers in index.html. All rows are made up.
 import fs from "node:fs"; import assert from "node:assert/strict";
 const html = fs.readFileSync(new URL("index.html", import.meta.url), "utf8"), src = html.split("/* college:start */")[1].split("/* college:end */")[0];
-const { WANT, mailText, splitQuote, forMe, divsIn, dateIn, hasTime, seat, cleanItem, fold, courseIn, clock, factsOf, rankOf, linksIn, bellMails, STUDY } = new Function(src + ";return{WANT,mailText,splitQuote,forMe,divsIn,dateIn,hasTime,seat,cleanItem,fold,courseIn,clock,factsOf,rankOf,linksIn,bellMails,STUDY}")();
+const { WANT, mailText, splitQuote, forMe, divsIn, dateIn, hasTime, seat, cleanItem, fold, courseIn, clock, factsOf, rankOf, linksIn, bellMails, STUDY, tallyOf } = new Function(src + ";return{WANT,mailText,splitQuote,forMe,divsIn,dateIn,hasTime,seat,cleanItem,fold,courseIn,clock,factsOf,rankOf,linksIn,bellMails,STUDY,tallyOf}")();
 
 const t = mailText(`<style>p{}</style><p>Dear&nbsp;All, 5 &lt; 6</p><table><tr><td><p>1</p></td><td>Tue</td><td>15-Dec-26</td><td></td></tr><tr><td>2</td><td>Fri</td><td>18-Dec-26</td></tr></table>Bye`);
 assert.equal(t, "Dear All, 5 < 6\n1 | Tue | 15-Dec-26\n2 | Fri | 18-Dec-26\nBye");
@@ -74,4 +74,6 @@ assert.deepEqual(["Pre-read_Session_2.pdf", "Session_7.pptx", "Fee circular.pdf"
   assert.deepEqual(b(r("a", "urgent", "exam", { r: { done: true, loose: 1 } }), r("b", "info", "other", { r: { loose: 2 } }), r("c", "info", "event", { r: { loose: 2 } })), [["b", false, 2]], "done mail stays quiet; files nobody could place ask for you");
   assert.deepEqual(b(r("Your passcode", "urgent", "other"), r("a", "info", "class", { r: { got: "2026-12-01" } }), r("x", "urgent", "exam"), r("x", "info", "exam")), [["x", true, 0]]);
 }
+const tl = tallyOf([{ s: "a", isRead: true }, { s: "b", isRead: false }, { s: "b", isRead: true }, { s: "", isRead: false }], m => m.s, m => m.s || "None");
+assert.deepEqual(tl.map(x => [x.k, x.name, x.n, x.u]), [["b", "b", 2, 1], ["a", "a", 1, 0], ["", "None", 1, 1]]);
 console.log("All checks passed");
