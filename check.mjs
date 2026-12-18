@@ -46,6 +46,11 @@ assert.deepEqual(linksIn(A(od + "T1?xsdata=me&amp;sdata=1", "Session_1 <i>Case</
   + A("https://docs.google.com/forms/d/1", "Form") + A("https://example.com/a.pdf", "a.pdf") + A("http://college-my.sharepoint.com/:b:/x", "plain http") + A("https://evil.com/?https://a.sharepoint.com/", "trick.pdf") + A("https://sharepoint.com.evil.com/a", "trick2.pdf") + A("javascript:alert(1)", "x.pdf")),
   [{ name: "Session_1 Case & Note.pdf", link: od + "T1" }, { name: "Other 1.pdf", link: od + "T3" }, { name: "Shared link, college-my.sharepoint.com", link: od + "T4" }, { name: "Deck", link: "https://drive.google.com/file/d/9/view?usp=a&b=2" }], "tracking and repeats go, other sites are ignored");
 assert.deepEqual(linksIn(null), []);
+{ const S = u => "https://apc01.safelinks.protection.outlook.com/?url=" + encodeURIComponent(u) + "&amp;data=05%7Cme%40example.com&amp;reserved=0", H = "https://hbsp.harvard.edu/tu/";
+  assert.deepEqual(linksIn("<p>Please receive the case links</p><table><tr><td><p>Alpha Widgets (A)</p></td><td><p>111111-PDF-ENG</p></td><td><p>" + A(S(H + "a1"), H + "a1") + "</p></td></tr><tr><td><p>Beta Yard, Student Spreadsheet</p></td><td><p>W2-XLS-ENG</p></td><td><p>" + A(S(H + "b2"), H + "b2") + "</p></td></tr></table>"),
+    [{ name: "Alpha Widgets (A)", link: H + "a1" }, { name: "Beta Yard, Student Spreadsheet", link: H + "b2" }], "Safe Links are unwrapped, and a bare address takes the title beside it");
+  assert.deepEqual(linksIn("<ol><li><b>Gamma Sales</b><br />Case No.: 3-PDF-ENG<br />Link: " + A(S(H + "c3"), H + "c3") + "</li></ol><p>Here is the link:</p>" + A(S(H + "d4"), H + "d4") + A(S("https://evil.com/x"), "x.pdf") + A("https://evil.com/?url=" + encodeURIComponent(H + "e5"), "e5")),
+    [{ name: "Gamma Sales", link: H + "c3" }, { name: "Shared link, hbsp.harvard.edu", link: H + "d4" }], "a lead-in line is not a name, and only Outlook itself is unwrapped"); }
 // Sorting without Claude
 assert.equal(splitQuote("Quiz details\nDate: 18 Nov").own, "Quiz details\nDate: 18 Nov", "a date line in the mail itself is kept");
 assert.deepEqual(["8.05 and 8.25 am", "11.50am to 1.10pm", "11 to 1 pm", "12 to 1 pm", "03:40:00 PM", "1430 hrs", "doors close after 8am", "15 marks"].map(clock), ["08:05", "11:50", "11:00", "12:00", "15:40", "14:30", "", ""]);

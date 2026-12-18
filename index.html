@@ -363,11 +363,14 @@ const mailText=h=>{
     .split("\n").map(l=>l.replace(/[\s\u00a0\u200b]+/g," ").replace(/( \|)+ ?$/,"").trim()).filter(Boolean).join("\n")};
 // Files a mail only links to, named by the words on the link. A second copy called "Name 1.pdf" is left out.
 const SHARE=/^https:\/\/([\w-]+\.sharepoint\.com|1drv\.ms|onedrive\.live\.com|drive\.google\.com|docs\.google\.com\/(?:document|spreadsheets|presentation)|(?:www\.)?dropbox\.com|hbsp\.harvard\.edu)\//i;
-const linksIn=h=>{const out=new Map;
-  for(const[,u,t]of String(h??"").matchAll(/<a\b[^>]*?\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)){
-    let link=u.replace(/&amp;/gi,"&").trim();const host=SHARE.exec(link)?.[1];if(!host)continue;
+// Outlook's Safe Links wrap the real address: unwrap it. A link shown as its own address is named by the line before it, such as a case title.
+const unwrap=u=>{try{const x=new URL(u);return/^[\w-]+\.safelinks\.protection\.outlook\.com$/i.test(x.hostname)&&x.searchParams.get("url")||u}catch{return u}};
+const nameNear=s=>mailText(s).split(/\n| \| /).map(l=>l.replace(/^(\d+\.|link\s*:)\s*/i,"").trim()).filter(l=>l&&!/https?:|^case no|\b(PDF|XLS)-ENG\b/i.test(l)).at(-1)||"";
+const linksIn=h=>{const out=new Map;let last=0;h=String(h??"");
+  for(const a of h.matchAll(/<a\b[^>]*?\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)){const[,u,t]=a,before=h.slice(Math.max(last,a.index-800),a.index).replace(/^[^<]*>/,"");last=a.index+a[0].length;
+    let link=unwrap(u.replace(/&amp;/gi,"&").trim());const host=SHARE.exec(link)?.[1];if(!host)continue;
     if(/^https:\/\/[^/]+\/:\w:\//.test(link))link=link.split("?")[0]; // OneDrive adds tracking here, with your address in it
-    const text=mailText(t).replace(/\s+/g," ").trim(),name=!text||/^https?:/i.test(text)?`Shared link, ${host.split("/")[0]}`:text.slice(0,200),k=name===text?low(name).replace(/ 1(?=\.\w+$)/,""):link;
+    const text=mailText(t).replace(/\s+/g," ").trim(),near=nameNear(before),name=!text||/^https?:/i.test(text)?near.length>2&&near.length<150&&!/:$/.test(near)?near:`Shared link, ${host.split("/")[0]}`:text.slice(0,200),k=name===text?low(name).replace(/ 1(?=\.\w+$)/,""):link;
     if(!out.has(k))out.set(k,{name,link})}
   return[...out.values()]};
 // Which course is this? Uses the same words as the Power Automate flows. They come from the private profile, as " cf =Corporate Finance".
