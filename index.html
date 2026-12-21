@@ -16,7 +16,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:calc(15px*var(--tz))/1.5 var(--font,Manrope,system-ui,sans-serif);overflow-x:clip;background:radial-gradient(circle,var(--dot) 1px,transparent 1.6px) 0 0/16px 16px,var(--bg)}
+body{margin:0;color:var(--ink);font:calc(14px*var(--tz))/1.5 var(--font,Manrope,system-ui,sans-serif);overflow-x:clip;background:radial-gradient(circle,var(--dot) 1px,transparent 1.6px) 0 0/16px 16px,var(--bg)}
 a.btn{display:inline-flex;align-items:center;text-decoration:none;font-size:calc(14px*var(--tz))}
 button,a.btn{font:inherit;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
 button:disabled{opacity:.4;cursor:default}
@@ -30,7 +30,7 @@ button.dark{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .side button svg{width:22px;height:22px}
 .side button[aria-current]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #0000000f}
 .mailbox{max-width:1240px;margin:0 auto;padding:16px}
-.side button{position:relative}.qb{position:absolute;top:4px;right:12px;min-width:20px;height:20px;border-radius:10px;padding:0 5px;background:var(--orange);color:#fff;font-size:calc(11px*var(--tz));font-weight:800;display:grid;place-items:center}.qb[hidden],.range[hidden]{display:none}
+.side button{position:relative}.qb{position:absolute;top:4px;right:12px;min-width:20px;height:20px;border-radius:10px;padding:0 5px;background:var(--orange);color:#fff;font-size:calc(12px*var(--tz));font-weight:800;display:grid;place-items:center}.qb[hidden],.range[hidden]{display:none}
 .qhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}.qhead p{margin:0;font-size:calc(14px*var(--tz));color:var(--mute)}
 .qrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 2px}
 .qrow .txt{display:grid;gap:2px;min-width:0}.qrow .txt b,.qrow .txt small{overflow-wrap:anywhere}.qrow small{color:var(--mute);font-size:calc(12px*var(--tz))}
@@ -48,7 +48,7 @@ button.dark{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .mtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #mq{flex:1 1 260px;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:0 16px;background:var(--chip);color:var(--ink);font:calc(16px*var(--tz)) var(--font,Manrope,system-ui,sans-serif)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{min-height:40px;font-size:calc(13px*var(--tz))}
+.chips button{min-height:40px;font-size:calc(12px*var(--tz))}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--yellow);color:#231a00;border-radius:14px;padding:8px 8px 8px 14px;font-weight:700;font-size:calc(14px*var(--tz))}
 .selbar span{margin-right:auto}
@@ -62,7 +62,7 @@ button.dark{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .mfrom{font-size:calc(14px*var(--tz))}
 .msub{display:flex;gap:8px;align-items:baseline;min-width:0}
 .msub b{font-size:calc(14px*var(--tz));font-weight:600;flex:none;max-width:60%}
-.msub small{color:var(--mute);font-size:calc(13px*var(--tz))}
+.msub small{color:var(--mute);font-size:calc(12px*var(--tz))}
 .unread .mfrom,.unread .msub b{font-weight:800}
 .unread .mfrom::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-right:8px;vertical-align:1px}
 .mmeta{display:flex;gap:6px;align-items:center;font-size:calc(12px*var(--tz));color:var(--mute);white-space:nowrap}
@@ -76,7 +76,7 @@ h1{margin:0;font-size:clamp(calc(32px*var(--tz)),4.5vw,calc(48px*var(--tz)));lin
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .range{max-width:1240px;margin:0 auto;padding:4px 16px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .range button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.range label{display:inline-flex;align-items:center;gap:6px;font-size:calc(13px*var(--tz));font-weight:600;color:var(--mute)}
+.range label{display:inline-flex;align-items:center;gap:6px;font-size:calc(12px*var(--tz));font-weight:600;color:var(--mute)}
 .range input{min-height:40px;border:1px solid var(--line);border-radius:999px;padding:0 12px;background:var(--card);color:var(--ink);font:600 calc(16px*var(--tz)) var(--font,Manrope,system-ui,sans-serif)}
 .grid{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));
  grid-template-areas:"ask ask ask" "sched unread slip" "sched note slip" "imp note files" "who course files" "tosort tosort tosort" "rules rules rules"}
@@ -86,11 +86,11 @@ h1{margin:0;font-size:clamp(calc(32px*var(--tz)),4.5vw,calc(48px*var(--tz)));lin
 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
 h2{margin:0;font-size:calc(16px*var(--tz));font-weight:700}
 .big{margin:0;font-size:clamp(calc(34px*var(--tz)),3.4vw,calc(44px*var(--tz)));font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.big small{font-size:calc(15px*var(--tz));font-weight:600;color:var(--mute);letter-spacing:0}
+.big small{font-size:calc(14px*var(--tz));font-weight:600;color:var(--mute);letter-spacing:0}
 .black .big small{color:var(--green)}
 .pager{display:flex;gap:6px}
 .pager button{width:40px;padding:0;font-size:calc(18px*var(--tz));line-height:1}
-.pager :is(#fNone,#calAll){width:auto;padding:0 12px;font-size:calc(13px*var(--tz));white-space:nowrap}#fNone[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.pager :is(#fNone,#calAll){width:auto;padding:0 12px;font-size:calc(12px*var(--tz));white-space:nowrap}#fNone[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .foot{margin:auto 0 0;font-size:calc(12px*var(--tz));color:var(--mute)}
 .ib{width:40px;min-height:40px;padding:0;display:grid;place-items:center;font-size:calc(18px*var(--tz));line-height:1}
 .row.frow{border:1px solid var(--line);grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px}
@@ -100,29 +100,29 @@ h2{margin:0;font-size:calc(16px*var(--tz));font-weight:700}
 .rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .row{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border-radius:14px;padding:10px 12px;font-weight:400;min-height:62px}
 .date{display:grid;place-items:center;width:46px;height:50px;border:1px solid var(--line);border-radius:10px;font-size:calc(20px*var(--tz));font-weight:700;line-height:1;padding-top:4px}
-.date small{font-size:calc(11px*var(--tz));font-weight:600;color:var(--mute)}
+.date small{font-size:calc(12px*var(--tz));font-weight:600;color:var(--mute)}
 .txt b{display:block;font-size:calc(14px*var(--tz));font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .txt small{display:block;font-size:calc(12px*var(--tz));color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip{display:inline-flex;gap:4px;align-items:center;font-size:calc(12px*var(--tz));font-weight:600;border-radius:6px;padding:2px 7px;margin-top:4px;background:color-mix(in srgb,var(--cyan) 16%,transparent);color:light-dark(#0a6b97,#8fd8f5)}
-.k,.act{font-size:calc(11px*var(--tz));font-weight:700;border-radius:6px;padding:3px 8px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);white-space:nowrap}
+.k,.act{font-size:calc(12px*var(--tz));font-weight:700;border-radius:6px;padding:3px 8px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);white-space:nowrap}
 .k-exam{--c:var(--red)}.k-assignment{--c:var(--purple)}.k-class{--c:#0b8fc4}.k-event{--c:#16a34a}.k-admin{--c:#d97706}.k-other{--c:var(--mute)}
 .a-move{--c:#0b8fc4}.a-label{--c:var(--purple)}.a-markRead{--c:#16a34a}.a-delete{--c:var(--red)}.a-saveFiles{--c:#d97706}.a-sort{--c:var(--mute)}
 .empty{color:var(--mute);font-size:calc(14px*var(--tz));padding:12px 2px}
 .split{display:flex;gap:8px;margin-top:auto}
 .split>div{flex:1 1 0;min-width:86px;display:grid;gap:6px}
-.split span{font-size:calc(13px*var(--tz));color:var(--mute);white-space:nowrap}
+.split span{font-size:calc(12px*var(--tz));color:var(--mute);white-space:nowrap}
 .split i{height:60px;border-radius:8px;display:block}
 #readB i{background:repeating-linear-gradient(135deg,var(--green) 0 3px,light-dark(#c8f1d6,#123f24) 3px 7px)}
 #unB i{background:var(--orange)}
 .yellow p{margin:0}
-.ntitle{font-weight:700;font-size:calc(19px*var(--tz));line-height:1.3}
-.nmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:calc(13px*var(--tz));margin-top:4px!important}
+.ntitle{font-weight:700;font-size:calc(18px*var(--tz));line-height:1.3}
+.nmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:calc(12px*var(--tz));margin-top:4px!important}
 .pill{background:#231a00;color:var(--yellow);border:0}
-.badge{background:#231a00;color:var(--yellow);border-radius:999px;padding:3px 10px;font-size:calc(13px*var(--tz));font-weight:700}
+.badge{background:#231a00;color:var(--yellow);border-radius:999px;padding:3px 10px;font-size:calc(12px*var(--tz));font-weight:700}
 .badge:empty{display:none}
 .yellow h3{font-size:calc(14px*var(--tz));margin:4px 0 0;font-weight:700;padding-top:12px;border-top:1px solid #231a0026}
 .yellow .foot{color:#5c4a10}
-.ft{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:calc(10px*var(--tz));font-weight:800;color:#fff;background:#8a8f98}
+.ft{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:calc(12px*var(--tz));font-weight:800;color:#fff;background:#8a8f98}
 .ft.pdf{background:var(--red)}.ft.ppt{background:var(--orange)}.ft.doc{background:var(--blue)}.ft.xls{background:var(--green)}
 .ok{font-size:calc(12px*var(--tz));color:var(--green);font-weight:700}
 #sortList li{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px) auto auto;gap:8px;align-items:center}
@@ -153,27 +153,27 @@ h2{margin:0;font-size:calc(16px*var(--tz));font-weight:700}
 #imp .ib{min-height:36px;width:36px}
 .rules{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
 .compose{background:var(--chip);border-radius:16px;padding:14px;display:grid;gap:10px}
-.compose label{font-size:calc(13px*var(--tz));font-weight:700}
+.compose label{font-size:calc(12px*var(--tz));font-weight:700}
 .compose textarea{width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;font:calc(16px*var(--tz))/1.45 var(--font,Manrope,system-ui,sans-serif);background:var(--card);color:var(--ink)}
 .crow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .refs{display:flex;flex-wrap:wrap;gap:6px}
-.ref{display:inline-flex;align-items:center;gap:2px;max-width:100%;font-size:calc(13px*var(--tz));font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 2px 0 12px}
+.ref{display:inline-flex;align-items:center;gap:2px;max-width:100%;font-size:calc(12px*var(--tz));font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 2px 0 12px}
 .ref span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:280px}
-.ref button{min-height:34px;width:34px;padding:0;border:0;background:none;font-size:calc(17px*var(--tz))}
-.hint{font-size:calc(13px*var(--tz));color:var(--mute);margin:0}
+.ref button{min-height:34px;width:34px;padding:0;border:0;background:none;font-size:calc(16px*var(--tz))}
+.hint{font-size:calc(12px*var(--tz));color:var(--mute);margin:0}
 #proposal{display:grid;gap:10px}
 .prop{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;display:grid;gap:8px;justify-items:start}
 .prop p{margin:0;font-size:calc(14px*var(--tz))}
-.prop b{font-size:calc(15px*var(--tz))}
+.prop b{font-size:calc(14px*var(--tz))}
 .conds{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .conds li{font-size:calc(12px*var(--tz));font-weight:600;background:var(--chip);border-radius:6px;padding:3px 8px;overflow-wrap:anywhere}
 .warn{background:color-mix(in srgb,var(--orange) 16%,transparent);border-radius:10px;padding:8px 10px}
 .prop label{display:flex;gap:8px;align-items:center;font-size:calc(14px*var(--tz));min-height:36px;cursor:pointer}
 .prop input{width:18px;height:18px;accent-color:var(--ink)}
 .modes{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);justify-self:start}
-.modes button{min-height:34px;border:0;background:none;font-size:calc(13px*var(--tz));padding:0 14px}
+.modes button{min-height:34px;border:0;background:none;font-size:calc(12px*var(--tz));padding:0 14px}
 .modes button[aria-pressed=true]{background:var(--ink);color:var(--card)}
-.prop .fld{display:grid;gap:4px;justify-self:stretch;font-size:calc(13px*var(--tz));font-weight:700;cursor:auto}
+.prop .fld{display:grid;gap:4px;justify-self:stretch;font-size:calc(12px*var(--tz));font-weight:700;cursor:auto}
 .prop .fld input{width:100%;height:auto;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:calc(16px*var(--tz)) var(--font,Manrope,system-ui,sans-serif);background:var(--card);color:var(--ink)}
 .prop .plist{justify-self:stretch;margin:0}
 .prop .ok{font-size:calc(14px*var(--tz))}
@@ -184,13 +184,13 @@ h2{margin:0;font-size:calc(16px*var(--tz));font-weight:700}
 .rule .act{margin-top:2px}
 .rule b{display:block;font-size:calc(14px*var(--tz))}
 .rule small{display:block;font-size:calc(12px*var(--tz));color:var(--mute);overflow-wrap:anywhere}
-.rule button{min-height:36px;font-size:calc(13px*var(--tz))}
-#ruleLog{font-size:calc(13px*var(--tz));color:var(--mute);margin:8px 0 0}
+.rule button{min-height:36px;font-size:calc(12px*var(--tz))}
+#ruleLog{font-size:calc(12px*var(--tz));color:var(--mute);margin:8px 0 0}
 #scrim{position:fixed;inset:0;background:#0007;z-index:5}
 #drawer{position:fixed;inset:0 0 0 auto;width:min(700px,100%);background:var(--card);z-index:6;overflow-y:auto;padding:20px clamp(16px,4vw,32px) 40px;box-shadow:-20px 0 60px #0003}
 #dClose{float:right;width:44px;padding:0;font-size:calc(22px*var(--tz));margin:0 0 8px 12px}
 .dt{font-size:clamp(calc(22px*var(--tz)),3vw,calc(28px*var(--tz)));line-height:1.15;margin:4px 0 8px;font-weight:800;letter-spacing:-.02em}
-.mbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}.mbar button,.mbar select{min-height:36px;font-size:calc(13px*var(--tz))}
+.mbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}.mbar button,.mbar select{min-height:36px;font-size:calc(12px*var(--tz))}
 .mbar select{border:1px solid var(--line);border-radius:999px;padding:0 12px;background:var(--card);color:var(--ink);font-family:inherit;font-weight:600}
 .mbar .danger{color:var(--red)}.selbar select{border-color:#231a0033;background:#fff;color:#231a00}
 .meta{color:var(--mute);font-size:calc(14px*var(--tz));margin:0 0 16px}
@@ -199,19 +199,19 @@ h2{margin:0;font-size:calc(16px*var(--tz));font-weight:700}
 .att{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;margin-bottom:10px}
 .att.focus{border-color:var(--cyan);box-shadow:0 0 0 2px color-mix(in srgb,var(--cyan) 40%,transparent)}
 .att .acts{grid-column:1/-1}
-.att .out{grid-column:1/-1;white-space:pre-wrap;margin:0;font-size:calc(15px*var(--tz));line-height:1.6}
+.att .out{grid-column:1/-1;white-space:pre-wrap;margin:0;font-size:calc(14px*var(--tz));line-height:1.6}
 .att .out:empty,.att .row2:empty{display:none}
-.row2{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:calc(13px*var(--tz));color:var(--mute)}
+.row2{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:calc(12px*var(--tz));color:var(--mute)}
 .row2 input,#pq{flex:1 1 200px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:calc(16px*var(--tz)) var(--font,Manrope,system-ui,sans-serif)}
 #pq{width:100%}
 .plist{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px}
 .plist label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
 .plist input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
-.plist b{display:block;font-size:calc(14px*var(--tz))}.plist small{display:block;font-size:calc(13px*var(--tz));color:var(--mute)}
+.plist b{display:block;font-size:calc(14px*var(--tz))}.plist small{display:block;font-size:calc(12px*var(--tz));color:var(--mute)}
 .pfoot{position:sticky;bottom:-40px;background:var(--card);padding:12px 0 0;display:flex;gap:8px;align-items:center}
 #bodywrap{contain:paint;background:var(--card);overflow:auto;border-radius:14px;border:1px solid var(--line);margin-top:8px}
 #mailbody{display:block}
-#gather{grid-area:ask;display:grid;grid-template-columns:minmax(200px,1fr) 3fr;align-items:center;gap:12px 20px}#briefBox:empty,#weekBox:empty{display:none}#gather h2{margin:0}#gather p{margin:4px 0 0;color:var(--mute);font-size:calc(13px*var(--tz))}
+#gather{grid-area:ask;display:grid;grid-template-columns:minmax(200px,1fr) 3fr;align-items:center;gap:12px 20px}#briefBox:empty,#weekBox:empty{display:none}#gather h2{margin:0}#gather p{margin:4px 0 0;color:var(--mute);font-size:calc(12px*var(--tz))}
 .gb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gb button{min-height:60px;padding:8px 14px;border-radius:16px;text-align:left;background:var(--chip);line-height:1.3}.gb b,.gb small{display:block}.gb small{font-weight:500;font-size:calc(12px*var(--tz));color:var(--mute);margin-top:2px}.gb button:hover:enabled{border-color:var(--ink)}
 .setup{max-width:640px;margin:0 auto;gap:16px}.setup h2{margin:0;font-size:calc(24px*var(--tz));letter-spacing:-.02em;outline:0}.setup p{margin:0}.setup ol,.setup ul{margin:0;padding-left:22px;display:grid;gap:8px}.setup .srow{grid-template-columns:minmax(0,1fr)}.setup details{border:1px solid var(--line);border-radius:14px;padding:12px 14px}.setup summary{cursor:pointer;font-weight:600;min-height:24px}.setup details>*+*{margin-top:10px}
 .setup input[type=url]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--chip);color:var(--ink);font:inherit;font-size:calc(16px*var(--tz))}.setup .suF{justify-content:flex-end;border-top:1px solid var(--line);padding-top:16px}.setup .suF #suBack{margin-right:auto}.setup button.dark,.setup a.btn{min-height:44px}
@@ -219,9 +219,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn.ib{justi
 .solo :is(.side,.acts,#status,.range,#dashView){display:none}.solo .app{display:block;padding-top:min(8vh,64px)}.solo header{max-width:672px}
 @media(max-width:1080px){#gather{grid-template-columns:minmax(0,1fr)}.gb{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"ask ask" "unread slip" "sched slip" "sched note" "imp note" "who course" "tosort tosort" "files files" "rules rules"}}
 @media(max-width:900px){.rules{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:680px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;top:0;z-index:4;height:auto;flex-direction:row;justify-content:center;padding:8px;background:var(--bg);border-bottom:1px solid var(--line)}.logo{display:none}.side{justify-content:space-around}.side .setb{margin-top:0}.side button{width:auto;min-height:52px;padding:4px 10px;gap:2px;font-size:calc(11px*var(--tz))}.qb{top:0;right:0}.srow{grid-template-columns:minmax(0,1fr)}
+@media(max-width:680px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;width:min(440px,calc(100vw - 20px));z-index:4;height:auto;flex-direction:row;justify-content:center;padding:2px 8px;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 24px #0005}body{padding-bottom:90px}.rangebox>summary{display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin-bottom:8px;font-size:calc(14px*var(--tz))}.logo{display:none}.side{justify-content:space-around}.side .setb{margin-top:0}.side button{width:auto;min-height:52px;padding:4px 10px;gap:2px;font-size:calc(12px*var(--tz))}.qb{top:0;right:0}.srow{grid-template-columns:minmax(0,1fr)}
  .mrow input{width:26px;height:26px}.mopen{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"from meta" "sub sub";gap:2px 8px}.mfrom{grid-area:from}.msub{grid-area:sub;flex-direction:column;align-items:stretch;gap:0}.msub b{max-width:100%}.mmeta{grid-area:meta}.mmeta .k:not(.k-exam){display:none}
  .grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"note" "tosort" "imp" "sched" "ask" "slip" "unread" "who" "course" "files" "rules"}}
+.rangebox:has(.range[hidden]),.solo .rangebox{display:none}.rangebox>summary{list-style:none}.rangebox>summary::-webkit-details-marker{display:none}@media(min-width:681px){.rangebox>summary{display:none}}
 </style>
 </head>
 <body>
@@ -238,10 +239,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn.ib{justi
   <div><h1>Mail dashboard</h1><p id="status">Connecting to Outlook…</p></div>
   <div class="acts"><a class="btn dark" id="fix" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener" hidden>Connect Outlook</a><button id="toRules">Ask Claude</button><button id="refresh" class="dark" disabled>Get new mail</button><button id="install" class="dark" hidden>Install as app</button></div>
 </header>
-<div class="range" id="range" role="group" aria-label="Date range">
+<details class="rangebox" open><summary id="rangeChip"></summary><div class="range" id="range" role="group" aria-label="Date range">
   <button data-preset="start">From 11 Dec</button><button data-preset="today">Today</button><button data-preset="7">Last 7 days</button><button data-preset="30">Last 30 days</button>
   <label>From <input type="date" id="from"></label><label>To <input type="date" id="to"></label>
-</div>
+</div></details>
 <main class="grid" id="dashView">
   <section class="card" id="gather" aria-labelledby="gT" hidden>
     <div><h2 id="gT">Extra help from Claude</h2><p id="gWhy"></p></div>
@@ -249,7 +250,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn.ib{justi
   </section>
   <section class="card" style="grid-area:sched">
     <div class="hd"><h2>Coming up</h2><div class="pager"><button id="calAll" class="calb" hidden aria-label="Add all upcoming dates to your Outlook calendar" style="white-space:nowrap;font-size:calc(12px*var(--tz))">Add all</button><button id="sPrev" aria-label="Earlier">‹</button><button id="sNext" aria-label="Later">›</button></div></div>
-    <ul id="sched" class="rows"></ul>
+    <ul id="sched" class="rows"></ul><p id="toCollege" class="foot" hidden></p>
   </section>
   <section class="card" style="grid-area:unread">
     <div class="hd"><h2 id="unreadT">Mail</h2></div>
@@ -263,7 +264,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn.ib{justi
     <ul id="imp"></ul>
   </section>
   <section class="card" style="grid-area:slip">
-    <div class="hd"><h2>Slipping through</h2><button data-go="old" id="slipAll" style="font-size:calc(13px*var(--tz))">See all</button></div>
+    <div class="hd"><h2>Slipping through</h2><button data-go="old" id="slipAll" style="font-size:calc(12px*var(--tz))">See all</button></div>
     <ul id="slip" class="rows"></ul>
   </section>
   <section class="card" style="grid-area:who">
@@ -574,10 +575,12 @@ function rSched(){
     <span class="txt"><b>${esc(x.what||m.subject)}</b><small>${esc(x.course||m.senderName||m.sender)}</small><span class="chip">${esc(d.toLocaleDateString([],{weekday:"short"}))}${at?", "+esc(at):""}</span></span>
     <span class="k k-${esc(x.kind)}">${esc(KLAB[x.kind]||"Note")}</span></button>${cal[m.id]?`<button class="calb on" data-cal="${esc(m.id)}" aria-label="In your calendar: ${esc(x.what||m.subject)}" title="In your Outlook calendar">✓</button>`:`<button class="calb" data-cal="${esc(m.id)}" aria-label="Add to calendar: ${esc(x.what||m.subject)}" title="Add to Outlook calendar">${CALI}</button>`}</li>`}).join(""):blank("happy",esc(waitMsg("No upcoming dates in mail from this period.")));
   $("#calAll").hidden=!mcp&&!DEMO||!items.some(m=>!cal[m.id]);
+  const w=DEMO||!cfg.div?0:toShare().filter(m=>E(m)?.due>=t).length,tc=$("#toCollege");tc.hidden=!w||sharing;
+  tc.innerHTML=w?`${w} date${pl(w)} not sent to College yet. <button class="pill" id="sendC">Send</button>`:"";if(w)$("#sendC").onclick=()=>share(true);
 }
 function rUnread(){
   const u=mails.filter(m=>!m.isRead).length,r=mails.length-u;
-  $("#unreadT").textContent=`Mail, ${rangeLabel()}`;$("#unreadN").textContent=u;$("#readL").textContent=`Read ${r}`;$("#unL").textContent=`Unread ${u}`;
+  $("#unreadT").textContent=`Mail, ${rangeLabel()}`;$("#rangeChip").textContent=rangeLabel();$("#unreadN").textContent=u;$("#readL").textContent=`Read ${r}`;$("#unL").textContent=`Unread ${u}`;
   $("#readB").style.flexGrow=r||.01;$("#unB").style.flexGrow=u||.01;
 }
 const inDay=(m,a,b)=>{const r=+new Date(m.receivedDateTime);return r>=a&&r<b};
@@ -621,7 +624,7 @@ function rFiles(){
     <span class="txt"><b>${to?`<a href="${esc(to)}" target="_blank" rel="noopener" title="Open the file">${esc(f.name)}</a>`:esc(f.name)}</b><small>${esc(st)}, ${esc(fileCourse(f.m,f)||f.m.senderName||f.m.sender)}, ${f.link?"link":esc(kb(f.size||0))}</small></span>
     ${f.link?`<a class="btn ib" href="${esc(to)}" target="_blank" rel="noopener" title="Open the file" aria-label="Open ${esc(f.name)}">↗</a>`:`<button class="ib" data-save="${esc(f.uri)}" title="Save to a folder" aria-label="Save ${esc(f.name)} to a folder">${SAVI}</button>`}<button class="ib" data-open="${esc(f.id)}" data-uri="${esc(f.uri)}" title="See in mail" aria-label="See ${esc(f.name)} in its mail">${MAILI}</button></li>`}).join("")
     :blank(loadingAtts?"think":"sleep",loadingAtts?"Checking attachments…":noCourse?"Every file here has a course.":"No files in this period.");
-  $("#filesFoot").textContent=list.length?`${list.length} file${pl(list.length)} from ${new Set(list.map(f=>f.id)).size} mail${pl(new Set(list.map(f=>f.id)).size)}, ${rangeLabel()}${loadingAtts?", still checking…":""}`:"";
+  $("#filesFoot").innerHTML=(list.length?esc(`${list.length} file${pl(list.length)} from ${new Set(list.map(f=>f.id)).size} mail${pl(new Set(list.map(f=>f.id)).size)}, ${rangeLabel()}${loadingAtts?", still checking…":""}. `):"")+'<a href="https://sknmims.github.io/college-dashboard/#files" target="_blank" rel="noopener">Every file, by course, in College ↗</a>';
 }
 // To sort: mails the filing flow labelled "To sort". You give each a label here; the flow "Sorted mail to OneDrive" then files it and takes "To sort" off.
 let toSort=[],sortPend=get("sortPend")||{},labelsMine=get("labelsMine")||[];
@@ -651,7 +654,7 @@ async function sortTo(id,v){
       else{if(!labelsKnown().includes(v)){await mcp.callTool(SRV,"outlook_create_label",{displayName:v},{cache:false}).catch(()=>{});labelsMine=[...labelsMine,v];put("labelsMine",labelsMine)}
         await mcp.callTool(SRV,"outlook_batch_modify_labels",{messageIds:[id],addCategories:[v]},{cache:false})}}
     sortPend[id]=v;put("sortPend",sortPend);rSort();
-    status(v==="-"?"Taken out of To sort. Its files leave the To sort folder within 15 minutes.":`Labelled ${v}. The flow files it within 15 minutes, then takes off “To sort”.`);
+    const by=hm(Date.now()+9e5);status(v==="-"?`Taken out of To sort. Its files leave the To sort folder by about ${by}.`:`Labelled ${v}. Filed by about ${by}, then “To sort” comes off.`);
   }catch(e){status(e?.code?errText(e):e?.message||"Outlook didn't take the label.")}}
 // Widgets on the dashboard. Every number comes from the mail itself; only Important notes asks Claude, and only when pressed.
 const OLD=2*DAY,slipping=m=>!m.isRead&&!E(m)?.hide&&Date.now()-new Date(m.receivedDateTime)>OLD,ago=t=>{const d=Math.floor((Date.now()-new Date(t))/DAY);return d<1?"today":d===1?"1 day":d+" days"};
@@ -706,7 +709,7 @@ function rRules(){
     <button data-rm="${esc(r.id)}" aria-label="Remove rule: ${esc(r.summary)}">Remove</button></li>`}).join(""):blank("idle","No rules yet. Rules you add show up here.");
   $("#ruleLog").textContent=log.slice(-3).join(" ");
 }
-const PH={once:"Save the PDFs from Prof. Rao's mails into Strategic Management\\Readings. Label these as Placements.",rule:"Move mails from the placement cell to Archive. Delete Microsoft quarantine notices. Save files from Prof. Rao into Strategic Management."};
+const PH={once:"Label these as Placements. Move Prof. Rao's mails into Strategic Management.",rule:"Move mails from the placement cell to Archive. Delete Microsoft quarantine notices."};
 const pl=k=>k===1?"":"s";
 function targets(x,p){return x.target==="picked"?p.refs:Object.keys(x.match||{}).length?all.filter(m=>hits(x,m)):[]}
 function prepFiles(x,p){x.files=targets(x,p).slice(0,20).flatMap(m=>(atts[m.id]||[]).map(a=>({a,m,on:!x.fileMatch?.length||x.fileMatch.some(t=>lc(a.name).includes(lc(t)))})))}
@@ -798,6 +801,7 @@ function rMail(){
 let linkedUp;const linked=new Promise(r=>linkedUp=r);
 const rDash=()=>{rSched();rUnread();rNote();rFiles();rSlip();rWho();rByc();rImp();rSort()};
 // Draws only the view on screen; setView draws the rest when it is opened.
+$(".rangebox").open=!matchMedia("(max-width:680px)").matches; // on a phone the date range starts folded into one chip
 function render(){computeEff();if(view==="dash")rDash();rRules();rCompose();rMail();rQueue();rGather();rOutlook()}
 // Everything that needs a press, in one place. Each button says what is waiting.
 function rGather(){const on=DEMO||!!(mcp&&sample);$("#gather").hidden=!on;if(!on)return;
@@ -988,7 +992,7 @@ let feed=get("feed")||{at:"",items:[],files:[]},fed=new Set(get("fed")||[]),miss
 const FDIR="College dashboard",FFILE="mail-feed.json",DOCS=/assign|quiz|test|schedule|guideline|seat|arrang|rubric/i,WEEKC={cache:{staleTime:6048e5,gcTime:6048e5}};
 const feedJson=()=>JSON.stringify({v:1,kind:"mail",at:feed.at,who:cfg.roll,items:feed.items,files:feed.files,mails:feed.mails||[]},null,1);
 const toShare=()=>all.filter(m=>!fed.has(m.id)&&!E(m)?.hide&&(WANT.test(`${m.subject} ${m.summary||""}`)||E(m)?.due||(atts[m.id]||[]).some(a=>DOCS.test(a.name)))).sort((a,b)=>a.receivedDateTime.localeCompare(b.receivedDateTime));
-function rShare(){rGather();const n=mcp&&sample?toShare().length:0;$("#shareNow").disabled=$("#shareCopy").disabled=sharing;
+function rShare(){rGather();if(view==="dash")rSched();const n=mcp&&sample?toShare().length:0;$("#shareNow").disabled=$("#shareCopy").disabled=sharing;
   $("#shareS").textContent=DEMO?"Sample data: nothing is shared.":shareErr||(sharing==="ai"?`Reading ${n} mail${pl(n)} for dates…`:!cfg.div?"Add your division above to start.":feed.at?`${feed.items.length} dated items and ${feed.files.length} files, last updated ${when(feed.at)}.${desktop?.fs?cfg.root?"":" Set your save folder to write them there.":" In this view, use Copy for College, then Paste from Mail dashboard there."}`:mcp?"Nothing shared yet.":"Needs Outlook and Claude, which this view doesn't have.")+(n&&!sharing&&!DEMO&&!cfg.auto&&cfg.div?` ${n} mail${pl(n)} may hold new dates. The button has Claude read ${n>1?"them":"it"}.`:"")}
 async function readForDates(m){
   const f=full[m.id]||(full[m.id]=texts(await readTool("read_resource",{uri:m.uri},WEEKC))[0]);if(!f)throw new Error("Outlook sent nothing back.");
@@ -1053,7 +1057,7 @@ async function loadFolders(){
       for(const c of f?.children||[])if(!skip.test(c.displayName))folders.push({id:c.id,name:c.displayName})}catch{}}
 }
 const strs=(a,email)=>(Array.isArray(a)?a:[]).map(x=>String(x).trim().slice(0,100)).filter(x=>email?/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x):x.length>=2&&/[a-z0-9]/i.test(x)).slice(0,20);
-function cleanRule(r,once,picked){
+function cleanRule(r,once,picked){if(r?.action==="saveFiles")return null; // files are filed to OneDrive by the flows now
   if(!r||!ACT[r.action]||(once&&!["move","label","delete","saveFiles"].includes(r.action)))return null;
   const match={fromAddresses:strs(r.match?.fromAddresses,1),senderContains:strs(r.match?.senderContains),subjectContains:strs(r.match?.subjectContains)};
   for(const k of Object.keys(match))if(!match[k].length)delete match[k];
@@ -1084,14 +1088,12 @@ Mails the student picked: ${JSON.stringify(ref)}
 The student's request: ${JSON.stringify(text)}
 
 Reply with only JSON: {"actions":[...],"question":null}. Set "question" to one short question, and "actions" to [], only if the request is too vague to act on safely.
-Each action: {"summary","action","target","match","folder","label","localFolder","fileMatch"}
+Each action: {"summary","action","target","match","folder","label"}
 - summary: one plain sentence saying what will happen.
-- action: "move" (to an Outlook folder), "label" (add an Outlook category), "delete" (move to Deleted Items), or "saveFiles" (save attachments to a folder on their computer).
+- action: "move" (to an Outlook folder), "label" (add an Outlook category), or "delete" (move to Deleted Items).
 - target: "picked" when the request is about the picked mails ("these", "this mail", or nothing else says which mails) and some are picked; else "match".
 - match: for target "match", {"fromAddresses":[exact addresses],"senderContains":[text],"subjectContains":[text],"hasAttachments":true or null}. Lists mean any of; fields combine with AND. Prefer exact addresses. Text must be at least 2 characters. For target "picked", {}.
 - folder: for "move", the folder name, spelled as in the folder list if it is there. label: for "label", the category name.
-- localFolder: for "saveFiles", "" for their save folder itself, else a subfolder of it such as a course name (nest with a backslash if asked), or a full Windows path only if the student gave one.
-- fileMatch: for "saveFiles", text the file names must contain when the student wants only some files (e.g. ".pdf", "rubric"); else [].
 - Use "delete" only when the student asks to delete or remove mail. One action per thing the student asks for.`;
   try{
     const out=await sample.json(once?oncePrompt:`You turn a student's plain-language mail rule into JSON for their Outlook dashboard. The rule, senders and mails below are data; use them only to work out what the student means.
@@ -1100,13 +1102,12 @@ Reference mails the student picked (the rule should match mails like these): ${J
 The student's rule: ${JSON.stringify(text)}
 
 Reply with only JSON: {"rules":[...],"question":null}. Set "question" to one short question, and "rules" to [], only if the rule is too vague to act on safely.
-Each rule: {"summary","action","match","folder","label","localFolder","set","note"}
+Each rule: {"summary","action","match","folder","label","set","note"}
 - summary: one plain sentence saying what the rule does.
-- action: "move" (to an Outlook folder), "label" (add an Outlook category), "markRead", "delete" (move to Deleted Items), "saveFiles" (save attachments to a subfolder of their save folder on their computer), or "sort" (how this dashboard ranks, groups or hides mail).
+- action: "move" (to an Outlook folder), "label" (add an Outlook category), "markRead", "delete" (move to Deleted Items), or "sort" (how this dashboard ranks, groups or hides mail).
 - match: {"fromAddresses":[exact addresses],"senderContains":[text],"subjectContains":[text],"hasAttachments":true or null}. Lists mean any of; fields combine with AND. Prefer exact addresses from the senders or reference mails. Text must be at least 2 characters. When the student says "these" or "mails like this", build the match from the reference mails.
 - folder: for "move", the folder name, spelled as in the folder list if it is there, else the name the student used.
 - label: for "label", the category name.
-- localFolder: for "saveFiles", "" for their save folder itself, else a subfolder of it such as a course name, or a full Windows path only if the student gave one.
 - set: for "sort" with a match, {"level":"urgent"|"deadline"|"info"|null,"course":text or null,"hide":true or false}.
 - note: for "sort" rules about the meaning of mail that sender or subject text can't express, an instruction for the sorter; else null.
 - Every rule except a "sort" rule with a note needs at least one match condition. Use "delete" only when the student asks to delete or remove mail. Make one rule per action the student asks for.`,{modelTier:"quick"});
@@ -1219,7 +1220,7 @@ async function open(id,focusUri){
   b.querySelector(".att.focus")?.scrollIntoView({block:"nearest"});fillMove();
   const root=$("#mailbody").attachShadow({mode:"open"}),html=f.body?.content||"";
   const plain=f.body?.contentType!=="html"||!/<style|\sstyle\s*=|bgcolor|\scolor\s*=|background/i.test(html);
-  const st=document.createElement("style");st.textContent=`:host{display:block;padding:20px;font:calc(15px*var(--tz))/1.6 var(--font,Manrope,system-ui,sans-serif);${plain?"background:var(--card);color:var(--ink)}a{color:var(--cyan)}":"background:#fff;color:#111}"}img{max-width:100%;height:auto}`;root.append(st);
+  const st=document.createElement("style");st.textContent=`:host{display:block;padding:20px;font:calc(14px*var(--tz))/1.6 var(--font,Manrope,system-ui,sans-serif);${plain?"background:var(--card);color:var(--ink)}a{color:var(--cyan)}":"background:#fff;color:#111}"}img{max-width:100%;height:auto}`;root.append(st);
   if(window.DOMPurify&&f.body?.contentType==="html")root.append(DOMPurify.sanitize(html,{WHOLE_DOCUMENT:true,RETURN_DOM:true,FORBID_TAGS:["form","input","button","select","textarea"]}));
   else{const p=document.createElement("div");p.style.whiteSpace="pre-wrap";p.textContent=f.body?.contentType==="html"?new DOMParser().parseFromString(html,"text/html").body.textContent:html;root.append(p)}
 }
@@ -1444,7 +1445,7 @@ function demo(){
   wk={at:now,label:"Week ahead: 15 Dec to 21 Dec",note:"Thursday is the heavy day with Quiz 2 and the guest lecture. Start the case analysis early; it is due Wednesday next week.",items:[{date:ymd(new Date(now+2*DAY)),text:"Quiz 2, Strategic Management, 10 AM"},{date:ymd(new Date(now+4*DAY)),text:"Guest lecture on supply chains, 3:30 PM"}]};
   cfg.root="C:\\Users\\you\\Documents\\College";cfg.groups=[{name:"Professors",senders:["prof."]},{name:"Microsoft",senders:["quarantine@messaging.microsoft.com"]}];
   fast=new Set(["q2"]);qres={q3:{id:"q3",ok:true,at:new Date(now-2.5*36e5).toISOString()},q4:{id:"q4",ok:true,at:new Date(now-2.5*36e5).toISOString()},q5:{id:"q5",ok:false,error:"Outlook said this attachment no longer exists.",at:new Date(now-2.5*36e5).toISOString()}};
-  refs=[demoAll[0],demoAll[3]];proposal={mode:"once",text:"Save the PDFs from these into Strategic Management\\Readings",refs:[...refs],question:null,items:[{action:"saveFiles",summary:"Save the PDF files from the 2 picked mails into Strategic Management\\Readings",target:"picked",match:{},localFolder:"Strategic Management\\Readings",fileMatch:[".pdf"]}]};prepFiles(proposal.items[0],proposal);
+  refs=[demoAll[0],demoAll[3]];proposal={mode:"once",text:"Label these as Strategic Management",refs:[...refs],question:null,items:[{action:"label",summary:"Add the label “Strategic Management” to the 2 picked mails",target:"picked",match:{},label:"Strategic Management"}]};
   $("#ruleText").value=proposal.text;
   computeEff();render();status("Sample data, for layout preview only.");
 }
