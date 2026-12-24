@@ -45,6 +45,14 @@ button.dark{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .srow{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:8px 16px;align-items:center;padding:14px 2px;border-bottom:1px solid var(--line)}.srow:last-child{border:0}
 .srow b{display:block}.srow small{color:var(--mute);font-size:calc(12px*var(--tz))}.sel{min-height:40px;border:1px solid var(--line);border-radius:999px;padding:0 12px;background:var(--chip);color:var(--ink);font:inherit}
 .me input{flex:1 1 150px;min-width:0}.srow textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--chip);color:var(--ink);font:inherit;resize:vertical}#shareS{display:block;margin-top:4px;color:var(--ink)}.srow input{min-height:40px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--chip);color:var(--ink);font:inherit}#qHelp[hidden]{display:none}
+.lbs{display:flex;gap:4px;flex:0 1 auto;min-width:0;overflow:hidden}.msub small{flex:1 1 0;min-width:0}.lb{min-width:0;--c:hsl(var(--h) 65% 50%);display:inline-flex;align-items:center;gap:5px;max-width:170px;font-size:calc(12px*var(--tz));font-weight:600;border-radius:6px;padding:2px 7px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--ink)}
+.lb::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}.lb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#dBody .lbs{flex-wrap:wrap;margin:0 0 12px}
+#fltB{min-height:44px;display:inline-flex;align-items:center;gap:6px}#fltB[data-on]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.fbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:calc(12px*var(--tz));color:var(--mute)}.fbar[hidden]{display:none}.fbar button{min-height:36px;font-size:calc(12px*var(--tz))}
+#fltDlg{max-height:calc(100dvh - 32px);overflow:auto;padding-bottom:0!important}#fltDlg h3{font-size:calc(14px*var(--tz));margin:14px 0 8px}#fltDlg .chips .lb{background:none;padding:0;max-width:220px;color:inherit}#fltDlg .chips small{opacity:.75}
+#fltDlg .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin-top:16px}#fltDlg .find{display:flex;gap:8px;margin-top:10px}#fltDlg .find input{flex:1;min-width:0}#fltDlg .find button{white-space:nowrap}
+#fltDlg .acts{position:sticky;bottom:0;background:var(--card);margin:0 -22px;padding:12px 22px;border-top:1px solid var(--line)}
+@media(max-width:680px){#mq{flex-basis:150px!important}.mtools .chips{flex-basis:100%}.lbs{flex-wrap:wrap;margin-top:4px}}
 .mtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #mq{flex:1 1 260px;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:0 16px;background:var(--chip);color:var(--ink);font:calc(16px*var(--tz)) var(--font,Manrope,system-ui,sans-serif)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -94,9 +102,9 @@ h2{margin:0;font-size:calc(16px*var(--tz));font-weight:700}
 .foot{margin:auto 0 0;font-size:calc(12px*var(--tz));color:var(--mute)}
 .ib{width:40px;min-height:40px;padding:0;display:grid;place-items:center;font-size:calc(18px*var(--tz));line-height:1}
 .row.frow{border:1px solid var(--line);grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px}
-#saveDlg{width:min(460px,calc(100vw - 32px));border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card);color:var(--ink)}#saveDlg::backdrop{background:#0007}
-#saveDlg h2{margin:0 0 4px}#saveDlg p{margin:0 0 12px;overflow-wrap:anywhere}#saveDlg p:empty{display:none}#saveDlg .fld{display:grid;gap:6px;margin-bottom:12px}#saveDlg .acts{justify-content:flex-end}
-#saveDlg select,#saveDlg input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:calc(16px*var(--tz))}
+:is(#saveDlg,#fltDlg){width:min(460px,calc(100vw - 32px));border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card);color:var(--ink)}:is(#saveDlg,#fltDlg)::backdrop{background:#0007}
+:is(#saveDlg,#fltDlg) h2{margin:0 0 4px}:is(#saveDlg,#fltDlg) p{margin:0 0 12px;overflow-wrap:anywhere}:is(#saveDlg,#fltDlg) p:empty{display:none}:is(#saveDlg,#fltDlg) .fld{display:grid;gap:6px;margin-bottom:12px}:is(#saveDlg,#fltDlg) .acts{justify-content:flex-end}
+:is(#saveDlg,#fltDlg) select,:is(#saveDlg,#fltDlg) input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:calc(16px*var(--tz))}
 .rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .row{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border-radius:14px;padding:10px 12px;font-weight:400;min-height:62px}
 .date{display:grid;place-items:center;width:46px;height:50px;border:1px solid var(--line);border-radius:10px;font-size:calc(20px*var(--tz));font-weight:700;line-height:1;padding-top:4px}
@@ -316,9 +324,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn.ib{justi
 </main>
 <section id="mailView" class="mailbox" hidden>
   <div class="card">
-    <div class="mtools"><input type="search" id="mq" placeholder="Search sender, subject or text" aria-label="Search mail">
+    <div class="mtools"><input type="search" id="mq" placeholder="Search sender, subject, text or label" aria-label="Search mail"><button id="fltB" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filter</span></button>
       <div class="chips" role="group" aria-label="Filter mail"><button data-mf="all">All</button><button data-mf="unread">Unread</button><button data-mf="act">Needs action</button><button data-mf="files">With files</button><span id="gchips" style="display:contents"></span></div></div>
     <div class="selbar" id="selbar" hidden><span id="selN"></span><button data-ask-sel="ask" class="dark">Ask Claude</button><button data-ma-sel="read" class="ib" title="Mark read" aria-label="Mark read"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z"/><path d="M3 10l9 6 9-6"/></svg></button><button data-ma-sel="unread" class="ib" title="Mark unread" aria-label="Mark unread"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="13" rx="2"/><path d="M3 8l7 5 7-5"/><circle cx="19.5" cy="5.5" r="2.5" fill="currentColor" stroke="none"/></svg></button><button data-ma-sel="archive" class="ib" title="Archive" aria-label="Archive"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg></button><button data-ma-sel="spam" class="ib" title="Spam" aria-label="Spam"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg></button><button data-ma-sel="delete" class="ib danger" title="Delete" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><label class="mv" title="Move to folder"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a1 1 0 011-1h5l2 2h9a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></svg><select data-mv-sel aria-label="Move to folder"><option value="">Move to…</option></select></label><button id="selClear" class="ib" title="Clear selection" aria-label="Clear selection"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="fbar" id="fbar" hidden></div>
     <ul id="mlist" class="mlist"></ul>
     <button id="mMore" hidden>Show more</button>
   </div>
@@ -347,6 +356,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn.ib{justi
 <label class="fld" id="svX" hidden>New folder name, or a full path<input id="svI" autocomplete="off"></label>
 <p class="hint" id="svP"></p><p class="warn" id="svE" role="alert"></p>
 <div class="acts"><button type="button" id="svC">Cancel</button><button class="dark" id="svGo">Add to queue</button></div></form></dialog>
+<dialog id="fltDlg" aria-labelledby="ftT"><form>
+<h2 id="ftT">Filter mail</h2>
+<h3>Labels</h3><div class="chips" id="ftL" role="group" aria-label="Labels"></div>
+<div class="find"><input id="ftI" maxlength="100" autocomplete="off" placeholder="Another Outlook label" aria-label="Name of another Outlook label"><button>Find label</button></div><p class="hint" id="ftE" role="status"></p>
+<h3>Show only</h3><div class="chips" id="ftS" role="group" aria-label="Show only"></div>
+<div class="two" id="ftF"></div>
+<div class="acts"><button type="button" id="ftC">Clear filters</button><button type="button" class="dark" id="ftGo"></button></div></form></dialog>
 <script async id="purify" src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
 <script type="module">
 {
@@ -480,6 +496,13 @@ const bellMails=(rows,today)=>{const seen=new Set;return rows.map(r=>{const e=r.
   seen.add(k);return{id:String(r.id).slice(-120),title:topicOf(r.subject).slice(0,120),why:act?e.why||"":"",course:e.course||"",due,time:e.time||"",act,loose,from:r.from||"",link:/^https:\/\//.test(r.link||"")?r.link:"",at:r.at}}).filter(Boolean).slice(0,40)};
 // Counts mails per key with how many are unread, biggest first. Used by the dashboard's sender and course bars.
 const tallyOf=(ms,key,name)=>{const c=new Map;for(const m of ms){const k=key(m),x=c.get(k)||{k,name:name(m),n:0,u:0};x.n++;if(!m.isRead)x.u++;c.set(k,x)}return[...c.values()].sort((a,b)=>b.n-a.n)};
+// Outlook finds a label by its words, so asking for "Sports" also returns mail labelled "Winter Sports". When one name sits inside another on the same mail, only the longer one is kept.
+// ponytail: a mail that really has both shows just the longer; Outlook's search can't tell them apart, only reading each mail could.
+const labelsOf=(id,labs)=>{const has=Object.keys(labs).filter(n=>labs[n].includes(id));return has.filter(n=>!has.some(o=>o!==n&&(" "+low(o)+" ").includes(" "+low(n)+" "))).sort((a,b)=>a.localeCompare(b))};
+// The Mailbox filter. r: one mail's facts. q: search words, all of which must appear. f: labels (any of them; "" means no label), is (all of them), and one value each for the rest.
+const mailFits=(r,q,f)=>low(q).split(/\s+/).every(w=>r.text.includes(w))&&(!f.labels.length||f.labels.some(l=>l?r.labels.includes(l):!r.labels.length))&&f.is.every(k=>k==="read"?!r.unread:r[k])&&["course","kind","from","folder"].every(k=>!f[k]||r[k]===f[k])&&(!f.days||r.age<f.days);
+const upNext=(a,b)=>(!a.next-!b.next)||a.next.localeCompare(b.next);
+const MAILSORT={new:()=>0,old:(a,b)=>a.t.localeCompare(b.t),unread:(a,b)=>b.unread-a.unread,due:upNext,from:(a,b)=>a.from.localeCompare(b.from),label:(a,b)=>(!a.labels.length-!b.labels.length)||(a.labels[0]||"").localeCompare(b.labels[0]||"")};
 /* college:end */
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`), lc=s=>String(s??"").toLowerCase();
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
@@ -647,7 +670,7 @@ function rSort(){
       :`<input list="labelList" data-sortlbl="${esc(m.id)}" placeholder="Pick or type a label" aria-label="Label for: ${esc(s)}" maxlength="60"><button class="dark" data-sortgo="${esc(m.id)}">File it</button><button data-sortskip="${esc(m.id)}" title="Takes the To sort label off. Its files leave the To sort folder within 15 minutes.">Not a course</button>`}</li>`}).join("")}
 async function sortUndo(id){const v=sortPend[id];if(!v)return;
   try{if(!DEMO)await mcp.callTool(SRV,"outlook_batch_modify_labels",v==="-"?{messageIds:[id],addCategories:["To sort"]}:{messageIds:[id],removeCategories:[v]},{cache:false});
-    delete sortPend[id];put("sortPend",sortPend);rSort();status("Undone. Pick again.")}
+    if(v==="-")setLab([id],"To sort",true);else setLab([id],v,false);delete sortPend[id];put("sortPend",sortPend);rSort();status("Undone. Pick again.")}
   catch(e){status(e?.code?errText(e):e?.message||"Outlook didn't take the change.")}}
 async function sortTo(id,v){
   v=String(v||"").replace(/\s+/g," ").trim();
@@ -656,9 +679,36 @@ async function sortTo(id,v){
     if(!DEMO){if(v==="-")await mcp.callTool(SRV,"outlook_batch_modify_labels",{messageIds:[id],removeCategories:["To sort"]},{cache:false});
       else{if(!labelsKnown().includes(v)){await mcp.callTool(SRV,"outlook_create_label",{displayName:v},{cache:false}).catch(()=>{});labelsMine=[...labelsMine,v];put("labelsMine",labelsMine)}
         await mcp.callTool(SRV,"outlook_batch_modify_labels",{messageIds:[id],addCategories:[v]},{cache:false})}}
-    sortPend[id]=v;put("sortPend",sortPend);rSort();
+    if(v==="-")setLab([id],"To sort",false);else setLab([id],v,true);sortPend[id]=v;put("sortPend",sortPend);rSort();
     const by=hm(Date.now()+9e5);status(v==="-"?`Taken out of To sort. Its files leave the To sort folder by about ${by}.`:`Labelled ${v}. Filed by about ${by}, then “To sort” comes off.`);
   }catch(e){status(e?.code?errText(e):e?.message||"Outlook didn't take the label.")}}
+// Labels on mail. Outlook's mail list leaves them out, so each known label is looked up by name (a plain search, no Claude) and kept as label -> mail ids.
+const FLAG="\u2691",LABGAP=6e5;let labs=get("labs")||{},flags=new Set(get("flags")||[]),labTyped=get("labTyped")||[],labAt={},labEdits=[],labBusy=0,labErr=false,labOf=new Map;
+const ixLabs=()=>{labOf=new Map([...new Set(Object.values(labs).flat())].map(id=>[id,labelsOf(id,labs)]))};ixLabs();
+const labsOf=m=>labOf.get(m.id)||[];
+const hue=n=>[...lc(n)].reduce((h,c)=>(h*34+c.charCodeAt(0))%360,7);
+const lbHtml=n=>`<span class="lb" style="--h:${hue(n)}" title="Outlook label: ${esc(n)}"><span>${esc(n)}</span></span>`;
+// Names come from the courses, To sort, rules, labels typed here, and any mail that was read in full.
+const labNames=()=>{const seen=new Set;return["To sort","Open links",...labelsKnown(),...labTyped,...rules.filter(r=>r.action==="label").map(r=>r.label),...Object.keys(labs),...Object.values(full).flatMap(f=>f?.categories||[])]
+  .map(n=>String(n||"").trim()).filter(n=>n&&!n.includes('"')&&!seen.has(lc(n))&&seen.add(lc(n))).slice(0,40)};
+const putLabs=()=>{put("labs",labs);put("flags",[...flags]);ixLabs();rMail();if($("#fltDlg").open)rFltLabels()};
+function markLab(n,ids,on){const k=Object.keys(labs).find(x=>lc(x)===lc(n))||n,s=new Set(labs[k]||[]);for(const id of ids)on?s.add(id):s.delete(id);if(s.size)labs[k]=[...s];else delete labs[k]}
+// A label changed here shows at once. Outlook's search can lag behind, so the change is laid over lookups for half an hour.
+function setLab(ids,n,on){labEdits=labEdits.filter(e=>Date.now()-e.at<18e5);labEdits.push({ids,n,on,at:Date.now()});markLab(n,ids,on);putLabs()}
+async function loadLabels(force){
+  if(DEMO||!mcp)return;if(force)labAt={};
+  const key=rangeKey(),{f,t}=span(),due=[FLAG,...labNames()].filter(n=>!(labAt[n]?.key===key&&Date.now()-labAt[n].at<LABGAP));if(!due.length)return;
+  const dates={afterDateTime:f.toISOString(),...(range.to&&{beforeDateTime:new Date(+t+DAY).toISOString()})};let i=0;
+  for(const n of due)labAt[n]={key,at:Date.now()};
+  labBusy++;labErr=false;
+  const work=async()=>{while(i<due.length){const n=due[i++],ids=[];
+    try{for(let off=0,p=0;p<10;p++){
+        const items=texts(await readTool("outlook_email_search",{...(n===FLAG?{flagStatus:"flagged"}:{query:`category:"${n}"`}),...dates,limit:25,offset:off},{cache:false})),page=items.filter(x=>x.id),tail=items.find(x=>"moreResults" in x||"nextOffset" in x);
+        ids.push(...page.map(x=>x.id));if(!tail?.moreResults||!page.length)break;off=tail.nextOffset??off+page.length}
+      if(key!==rangeKey())return;
+      if(n===FLAG)flags=new Set(ids);else{markLab(n,labs[Object.keys(labs).find(x=>lc(x)===lc(n))]||[],false);markLab(n,ids,true);for(const e of labEdits)if(lc(e.n)===lc(n)&&Date.now()-e.at<18e5)markLab(n,e.ids,e.on)}}
+    catch{labErr=true;delete labAt[n]}}}; // a label that couldn't be checked keeps what was known
+  await Promise.all([work(),work(),work()]);labBusy--;putLabs()}
 // Widgets on the dashboard. Every number comes from the mail itself; only Important notes asks Claude, and only when pressed.
 const OLD=2*DAY,slipping=m=>!m.isRead&&!E(m)?.hide&&Date.now()-new Date(m.receivedDateTime)>OLD,ago=t=>{const d=Math.floor((Date.now()-new Date(t))/DAY);return d<1?"today":d===1?"1 day":d+" days"};
 function rSlip(){
@@ -779,23 +829,49 @@ function setText(k,v){cfg[k]=v;put("cfg",cfg);applyCfg();keepProfile()}
 function setCfg(k,v){const n=Number(v);cfg[k]=v==="true"?true:v==="false"?false:v!==""&&!isNaN(n)?n:v;put("cfg",cfg);applyCfg();if(PKEYS.includes(k))keepProfile()}
 function rSel(){mhtml="";$("#selbar").hidden=!sel.size;if(sel.size&&$("[data-mv-sel]").options.length<2)fillMove().then(()=>{$("[data-mv-sel]").innerHTML=moveOpts()});$("#selN").textContent=`${sel.size} selected${sel.size>=10?", the most Claude takes at once":""}`}
 let mhtml="";
+const QUICK=["unread","act","files"],IS={unread:"Unread",read:"Read",act:"Needs action",urgent:"Urgent",files:"With files",flag:"Flagged",star:"Marked important",due:"Has a date",hidden:"Hidden"};
+const SORTS={new:"Newest first",old:"Oldest first",unread:"Unread first",due:"Next date first",from:"Sender, A to Z",label:"Label, A to Z"},AGES={1:"Today",3:"Last 3 days",7:"Last 7 days",14:"Last 14 days"},PICKS={from:"Sender",course:"Course",kind:"Type",folder:"Outlook folder"};
+const noF=()=>({labels:[],is:[],course:"",kind:"",from:"",folder:"",days:0});let ff=noF(),msort="new";
+let today0,todayS;const setToday=()=>{today0=day0(new Date());todayS=ymd(today0)};
+const factsOfMail=m=>{const x=E(m)||{},labels=labsOf(m),from=m.senderName||m.sender||"",due=x.due||"";return{m,t:m.receivedDateTime,text:lc([m.senderName,m.sender,m.subject,m.summary,...labels].join(" ")),labels,from,unread:!m.isRead,act:isAct(m),urgent:x.level==="urgent",files:!!m.hasAttachments,flag:flags.has(m.id),star:m.importance==="high",due:!!due,next:due>=todayS?due:"",hidden:!!x.hide,course:x.course||"No course",kind:KLAB[x.kind]||"Not sorted",folder:m.folder||"Inbox",age:Math.round((today0-day0(m.receivedDateTime))/DAY)}};
+const pickName=(k,v)=>k==="labels"?v||"No label":k==="is"?IS[v]:k==="days"?AGES[v]:v;
+const activeF=()=>[...ff.labels.map(v=>["labels",v]),...ff.is.map(v=>["is",v]),...["from","course","kind","folder","days"].filter(k=>ff[k]).map(k=>[k,String(ff[k])])];
+function setF(k,v){mlimit=50;if(Array.isArray(ff[k]))ff[k]=ff[k].includes(v)?ff[k].filter(x=>x!==v):[...ff[k].filter(x=>k!=="is"||!(x==="read"&&v==="unread"||x==="unread"&&v==="read")),v];else ff[k]=k==="days"?+v:v;rMail()}
+function clearF(){ff=noF();mf="all";mlimit=50;rMail()}
+function quickF(v){if(v==="all")return clearF();if(QUICK.includes(v))return setF("is",v);mf=mf===v?"all":v;mlimit=50;rMail()}
+function rFltLabels(){const n={};for(const m of all)for(const l of labsOf(m).length?labsOf(m):[""])n[l]=(n[l]||0)+1;
+  const L=[...new Set([...Object.keys(n),...ff.labels])].sort((a,b)=>!a-!b||a.localeCompare(b));
+  $("#ftL").innerHTML=L.map(l=>`<button type="button" data-ft="labels" data-v="${esc(l)}" aria-pressed="${ff.labels.includes(l)}">${l?lbHtml(l):"No label"} <small>${n[l]||0}</small></button>`).join("");
+  if(!$("#ftE").dataset.say)$("#ftE").textContent=labBusy?"Checking Outlook for labels…":labErr?"Some labels couldn't be checked. Press Get new mail to try again.":""}
+function rFltState(){const n=mailHits;$("#ftGo").textContent=n?`Show ${n} mail${pl(n)}`:"No mail matches";$("#fltDlg").querySelectorAll("[data-ft]").forEach(b=>b.setAttribute("aria-pressed",String(ff[b.dataset.ft].includes(b.dataset.v))))}
+function openFlt(){
+  delete $("#ftE").dataset.say;$("#ftI").value="";rFltLabels();const R=all.map(factsOfMail),opt=(v,t,on)=>`<option value="${esc(v)}"${on?" selected":""}>${esc(t)}</option>`;
+  $("#ftS").innerHTML=Object.entries(IS).map(([k,t])=>`<button type="button" data-ft="is" data-v="${k}">${t}</button>`).join("");
+  const sel1=(k,t,list)=>`<label class="fld">${t}<select data-fs="${k}">${list}</select></label>`;
+  $("#ftF").innerHTML=sel1("sort","Sort by",Object.entries(SORTS).map(([k,t])=>opt(k,t,k===msort)).join(""))+sel1("days","Received",opt("0","Any time",!ff.days)+Object.entries(AGES).map(([k,t])=>opt(k,t,+k===ff.days)).join(""))
+    +Object.entries(PICKS).map(([k,t])=>sel1(k,t,opt("","Any",!ff[k])+[...new Set([...R.map(r=>r[k]),ff[k]])].filter(Boolean).sort((a,b)=>a.localeCompare(b)).map(v=>opt(v,v,v===ff[k])).join(""))).join("");
+  rFltState();$("#fltDlg").showModal()}
+let mailHits=0,fhtml="";
 function rMail(){
   if(view!=="mail")return;
   if(mf.startsWith("g:")&&!cfg.groups[+mf.slice(2)])mf="all";
   $("#gchips").innerHTML=cfg.groups.map((g,i)=>`<button data-mf="g:${i}">${esc(g.name)}</button>`).join("");
-  const q=lc($("#mq").value),k=mf.slice(2),f=mf.startsWith("g:")?m=>inGroup(cfg.groups[+k],m):mf.startsWith("s:")?m=>lc(m.sender||m.senderName||"")===k:mf.startsWith("c:")?m=>(E(m)?.course||"")===k:{all:()=>true,unread:m=>!m.isRead,act:isAct,files:m=>m.hasAttachments,old:slipping}[mf]||(()=>true);
+  const q=$("#mq").value.trim(),k=mf.slice(2),f=mf.startsWith("g:")?m=>inGroup(cfg.groups[+k],m):mf.startsWith("s:")?m=>lc(m.sender||m.senderName||"")===k:mf.startsWith("c:")?m=>(E(m)?.course||"")===k:mf==="old"?slipping:()=>true;
   // A filter picked on the dashboard shows as one more chip; All clears it.
   const xl=mf==="old"?"Slipping through":mf.startsWith("s:")?all.find(m=>lc(m.sender||m.senderName||"")===k)?.senderName||k:mf.startsWith("c:")?k||"No course":"";if(xl)$("#gchips").insertAdjacentHTML("beforeend",`<button data-mf="${esc(mf)}">${esc(xl)}</button>`);
-  const list=all.filter(m=>f(m)&&(!q||lc(`${m.senderName} ${m.sender} ${m.subject} ${m.summary}`).includes(q)));
-  document.querySelectorAll("[data-mf]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mf===mf)));
+  setToday();const on=activeF(),list=all.filter(f).map(factsOfMail).filter(r=>mailFits(r,q,ff)).sort(MAILSORT[msort]).map(r=>r.m);mailHits=list.length;
+  document.querySelectorAll("[data-mf]").forEach(b=>{const v=b.dataset.mf;b.setAttribute("aria-pressed",String(v==="all"?mf==="all"&&!on.length:QUICK.includes(v)?ff.is.includes(v):mf===v))});
+  const fb=$("#fltB");fb.lastElementChild.textContent=on.length?`Filter (${on.length})`:"Filter";fb.toggleAttribute("data-on",!!on.length);
+  const bar=on.length||q||mf!=="all"||msort!=="new",bh=bar?`<span role="status">${list.length} of ${all.length} mail${pl(all.length)}</span>`+on.map(([k,v])=>`<button data-fx="${k}" data-v="${esc(v)}" aria-label="Remove filter: ${esc(pickName(k,v))}">${k==="labels"&&v?lbHtml(v):esc(pickName(k,v))} ×</button>`).join("")+(msort!=="new"?`<button data-fx="sort" aria-label="Back to newest first">${SORTS[msort]} ×</button>`:"")+(on.length||mf!=="all"?`<button class="linkish" data-fx="all">Clear filters</button>`:""):"";
+  $("#fbar").hidden=!bar;if(fhtml!==bh)$("#fbar").innerHTML=fhtml=bh;if($("#fltDlg").open)rFltState();
   for(const id of sel)if(!byId[id])sel.delete(id);
-  const html=list.length?list.slice(0,mlimit).map(m=>{const x=E(m);
+  const html=list.length?list.slice(0,mlimit).map(m=>{const x=E(m),ls=labsOf(m);
     const gs=cfg.groups.filter(g=>inGroup(g,m)).map(g=>`<span class="k k-assignment">${esc(g.name)}</span>`).join("");
     const tags=gs+[x?.level==="urgent"&&`<span class="k k-exam">Urgent</span>`,x?.due&&`<span class="k k-class">Due ${esc(fmtD(new Date(x.due+"T00:00")))}</span>`,
       m.folder&&m.folder!=="Inbox"&&`<span class="k k-admin">${esc(m.folder)}</span>`,x?.hide&&`<span class="k k-other">Hidden</span>`].filter(Boolean).join("");
     return `<li class="mrow${m.isRead?"":" unread"}"><input type="checkbox" data-sel="${esc(m.id)}"${sel.has(m.id)?" checked":""} aria-label="Select: ${esc(m.subject||"(no subject)")}">
-    <button class="mopen" data-open="${esc(m.id)}"><span class="mfrom">${esc(m.senderName||m.sender)}</span><span class="msub"><b>${esc(m.subject||"(no subject)")}</b><small>${esc(String(m.summary||"").slice(0,160))}</small></span>
-    <span class="mmeta">${tags}${m.hasAttachments?CLIP:""}<time>${esc(when(m.receivedDateTime))}</time></span></button></li>`}).join("")
+    <button class="mopen" data-open="${esc(m.id)}"><span class="mfrom">${esc(m.senderName||m.sender)}</span><span class="msub"><b>${esc(m.subject||"(no subject)")}</b>${ls.length?`<span class="lbs">${ls.slice(0,3).map(lbHtml).join("")}${ls.length>3?`<span class="lb" style="--h:220"><span>+${ls.length-3}</span></span>`:""}</span>`:""}<small>${esc(String(m.summary||"").slice(0,160))}</small></span>
+    <span class="mmeta">${flags.has(m.id)?`<span role="img" aria-label="Flagged" title="Flagged in Outlook" style="color:var(--red)">${FLAG}</span>`:""}${tags}${m.hasAttachments?CLIP:""}<time>${esc(when(m.receivedDateTime))}</time></span></button></li>`}).join("")
     :blank(loaded||DEMO?"sleep":"think",loaded||DEMO?"No mail matches.":"Loading mail…");
   if(html!==mhtml)$("#mlist").innerHTML=html;
   $("#mMore").hidden=list.length<=mlimit;$("#mMore").textContent=`Show more (${Math.max(0,list.length-mlimit)} left)`;
@@ -843,7 +919,7 @@ async function load(quick){
   all=got.filter(m=>!seen.has(m.id)&&seen.add(m.id)).sort((a,b)=>b.receivedDateTime.localeCompare(a.receivedDateTime));loaded=true;
   status(`${all.length} mails, ${rangeLabel()}${fl.length>1?`, from Inbox and ${fl.length-1} rule folder${fl.length>2?"s":""}`:""}${capped?". Showing the newest 250 per folder":""}. Updated ${hm(new Date())}.`);
   if(!err)put("lastMail",{key:rangeKey(),at:Date.now(),all:all.slice(0,200).map(({recipients,namedRecipients,...m})=>m)});
-  render();await runDeleteRules();loadAtts();loadSort();
+  render();await runDeleteRules();loadLabels(!quick);loadAtts().then(()=>loadLabels());loadSort();
   return mails.filter(m=>!tri[m.id]);
 }
 async function fetchAtts(m,whole){
@@ -872,7 +948,7 @@ function drop(ids){const s=new Set(ids);all=all.filter(m=>!s.has(m.id));render()
 async function trash(ms){let n=0;for(let i=0;i<ms.length;i+=50){const ids=ms.slice(i,i+50).map(m=>m.id);
   await mcp.callTool(SRV,"outlook_batch_delete_messages",{messageIds:ids},{cache:false});n+=ids.length;drop(ids)}return n}
 async function fileMails(ms,payload){let n=0;for(let i=0;i<ms.length;i+=5){const ids=ms.slice(i,i+5).map(m=>m.id);
-  await mcp.callTool(SRV,"outlook_batch_modify_labels",{messageIds:ids,...payload},{cache:false});n+=ids.length;await pause(300)}return n}
+  await mcp.callTool(SRV,"outlook_batch_modify_labels",{messageIds:ids,...payload},{cache:false});n+=ids.length;for(const l of payload.addCategories||[])setLab(ids,l,true);await pause(300)}return n}
 const SAVI=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></svg>`;
 const MAILI=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>`;
 const CALI=`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>`;
@@ -1260,7 +1336,7 @@ async function open(id,focusUri){
     link=(app?`<button class="btn" data-olk aria-label="Copy the subject and open the Outlook app">Outlook app</button>`:"")+(web?`<a class="btn" href="${esc(web)}" target="_blank" rel="noopener">Open in Outlook ↗</a>`:"");
   b.innerHTML=`<h2 id="dTitle" class="dt">${esc(f.subject||"(no subject)")}</h2>
    <div class="mbar" role="group" aria-label="Mail actions"><button data-ma="archive" class="ib" title="Archive" aria-label="Archive"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg></button><button data-ma="unread" class="ib" title="Mark unread" aria-label="Mark unread"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="13" rx="2"/><path d="M3 8l7 5 7-5"/><circle cx="19.5" cy="5.5" r="2.5" fill="currentColor" stroke="none"/></svg></button><button data-ma="spam" class="ib" title="Spam" aria-label="Spam"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg></button><button data-ma="delete" class="ib danger" title="Delete" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><label class="mv" title="Move to folder"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a1 1 0 011-1h5l2 2h9a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></svg><select data-mv aria-label="Move to folder">${moveOpts()}</select></label>${cfg.groups.length?`<select data-grp aria-label="Add sender to a group"><option value="">Add sender to group…</option>${cfg.groups.map((g,i)=>`<option value="${i}">${esc(g.name)}</option>`).join("")}</select>`:""}</div>
-   <p class="meta">${esc(f.sender?.name)} &lt;${esc(f.sender?.address)}&gt;, ${esc(new Date(f.receivedDateTime).toLocaleString())}</p>
+   <p class="meta">${esc(f.sender?.name)} &lt;${esc(f.sender?.address)}&gt;, ${esc(new Date(f.receivedDateTime).toLocaleString())}</p>${labsOf(m).length?`<div class="lbs">${labsOf(m).map(lbHtml).join("")}</div>`:""}
    ${t?.why?`<p class="note">${esc(t.why)}</p>`:""}<p class="crow" style="margin:0 0 16px"><button class="dark" data-reply="${esc(id)}">Draft a reply</button><button data-ask="ask" data-id="${esc(id)}">Ask Claude</button>${link}</p><div id="askSlot" hidden></div>
    <div id="atts">${list.map((a,i)=>{const e=ext(a.name);return `<div class="att${a.uri===focusUri?" focus":""}" data-i="${i}"><span class="ft ${e}">${e==="etc"?"FILE":e.toUpperCase()}</span><div class="txt"><b>${esc(a.name)}</b><small>${esc(kb(a.size||0))}${saved.has(a.uri)?", saved":waiting(a.uri)?", queued to save":""}</small></div>
    <div class="acts">${odBtn(a.uri,desktop?.shell?"":"dark")}${savedPath(a.uri)&&desktop?.shell?`<button data-act="openf" class="dark">Open</button>`:/^https:\/\//.test(f.webLink||"")?`<a class="btn" href="${esc(f.webLink)}" target="_blank" rel="noopener">View in Outlook</a>`:""}<button data-act="sum">Summarize</button><button data-act="save"${savedPath(a.uri)?"":` class="dark"`}>Save</button></div><p class="out"></p><div class="row2"></div></div>`}).join("")}${(l=>l.length?`<details class="lk"${l.length<6?" open":""}><summary>${l.length} linked ${l.length===1?"file":"files"}</summary>${l.map(a=>{const e=ext(a.name);return `<div class="att"><span class="ft ${e}">${e==="etc"?"FILE":e.toUpperCase()}</span><div class="txt"><b>${esc(a.name)}</b><small>Linked in this mail</small></div><div class="acts"><a class="btn dark" href="${esc(a.link)}" target="_blank" rel="noopener" aria-label="Open ${esc(a.name)}">Open ↗</a></div></div>`}).join("")}</details>`:"")(linksOf(id))}</div>
@@ -1396,7 +1472,7 @@ async function qAct(op,id){
 $("#dClose").onclick=closeDrawer;$("#scrim").onclick=closeDrawer;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#saveDlg").open&&!$("#drawer").hidden)closeDrawer()});
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-save],[data-open],[data-unref],[data-rm],[data-p],[data-reply],[data-ask],[data-ask-sel],[data-preset],[data-cmode],[data-view],[data-mf],[data-q],[data-set],[data-ma],[data-ma-sel],[data-cal],[data-grm],[data-go],[data-done],[data-sortgo],[data-sortskip],[data-sortundo]");if(!t)return;
+  const t=e.target.closest("[data-save],[data-open],[data-unref],[data-rm],[data-p],[data-reply],[data-ask],[data-ask-sel],[data-preset],[data-cmode],[data-view],[data-mf],[data-fx],[data-q],[data-set],[data-ma],[data-ma-sel],[data-cal],[data-grm],[data-go],[data-done],[data-sortgo],[data-sortskip],[data-sortundo]");if(!t)return;
   if(t.dataset.save){const f=fileList().find(f=>f.uri===t.dataset.save);if(f)askSave(f,f.m)}
   else if(t.dataset.open)open(t.dataset.open,t.dataset.uri);
   else if(t.dataset.unref){refs=refs.filter(r=>r.id!==t.dataset.unref);rCompose()}
@@ -1411,12 +1487,13 @@ document.addEventListener("click",e=>{
   else if(t.dataset.grm){cfg.groups.splice(+t.dataset.grm,1);put("cfg",cfg);if(mf.startsWith("g:"))mf="all";applyCfg();rMail()}
   else if(t.dataset.set)setCfg(t.dataset.set,t.dataset.v);
   else if(t.dataset.q)qAct(t.dataset.q,t.closest("[data-qid]")?.dataset.qid);
-  else if(t.dataset.mf){mf=t.dataset.mf;mlimit=50;rMail()}
+  else if(t.dataset.mf)quickF(t.dataset.mf);
+  else if(t.dataset.fx){const k=t.dataset.fx;if(k==="all")clearF();else if(k==="sort"){msort="new";rMail()}else setF(k,Array.isArray(ff[k])?t.dataset.v:"");$("#fltB").focus()}
   else if(t.dataset.sortgo)sortTo(t.dataset.sortgo,document.querySelector(`[data-sortlbl="${CSS.escape(t.dataset.sortgo)}"]`)?.value);
   else if(t.dataset.sortskip)sortTo(t.dataset.sortskip,"-");
   else if(t.dataset.sortundo)sortUndo(t.dataset.sortundo);
   else if(t.dataset.done){done.add(t.dataset.done);keep();render();status("Marked done. It won't show in Needs you first again.")}
-  else if(t.dataset.go){mf=t.dataset.go;mlimit=50;$("#mq").value="";setView("mail")}
+  else if(t.dataset.go){const v=t.dataset.go;ff=noF();msort="new";mf=QUICK.includes(v)?"all":v;if(mf!==v)ff.is=[v];mlimit=50;$("#mq").value="";setView("mail")}
   else if(t.dataset.preset)setRange({...presets()[t.dataset.preset]});
   else if(t.dataset.cmode){if(cmode!==t.dataset.cmode){cmode=t.dataset.cmode;proposal=null;rCompose()}}
   else if(t.dataset.p){const box=t.closest("[data-pi]"),i=box?+box.dataset.pi:-1;
@@ -1456,6 +1533,14 @@ $("#gWeek").onclick=()=>weekly(Date.now(),true);$("#gShare").onclick=()=>share(t
 $("#setReset").onclick=()=>{Object.assign(cfg,DEF,pick(cfg));put("cfg",cfg);applyCfg()};
 $("#qq").oninput=()=>rQueue();
 $("#mq").oninput=()=>{mlimit=50;rMail()};
+$("#fltB").onclick=openFlt;$("#ftGo").onclick=()=>$("#fltDlg").close();
+$("#ftC").onclick=()=>{clearF();msort="new";rMail();$("#fltDlg").querySelectorAll("select").forEach(x=>x.selectedIndex=0);rFltLabels();rFltState()};
+$("#fltDlg").onclick=e=>{if(e.target===e.currentTarget)return e.currentTarget.close();const b=e.target.closest("[data-ft]");if(b)setF(b.dataset.ft,b.dataset.v)};
+$("#fltDlg").onchange=e=>{const k=e.target.dataset.fs;if(k==="sort"){msort=e.target.value;rMail()}else if(k)setF(k,e.target.value)};
+$("#fltDlg form").onsubmit=async e=>{e.preventDefault();const v=$("#ftI").value.replace(/\s+/g," ").trim(),say=t=>{$("#ftE").dataset.say=1;$("#ftE").textContent=t},has=()=>Object.keys(labs).find(l=>lc(l)===lc(v)&&labs[l].length);
+  if(!v)return say("Type the label's name as it is in Outlook.");if(v.includes('"'))return say("Outlook can't look up a label with a quote mark in its name.");
+  if(!has()){say(`Looking for “${v}”…`);const was=labTyped;labTyped=[...labTyped,v];await loadLabels();if(!has()){labTyped=was;return say(labErr?"Outlook didn't answer. Try again in a minute.":`No mail from ${rangeLabel()} has the label “${v}”.`)}put("labTyped",labTyped)}
+  if(!ff.labels.includes(has()))setF("labels",has());$("#ftI").value="";rFltLabels();say(`Showing “${has()}”.`)};
 $("#mMore").onclick=()=>{mlimit+=50;rMail()};
 $("#selClear").onclick=()=>{sel.clear();rMail()};
 $("#mlist").onchange=e=>{const id=e.target.dataset.sel;if(!id)return;if(e.target.checked){if(sel.size>=10){e.target.checked=false;return}sel.add(id)}else sel.delete(id);rSel()};
@@ -1490,6 +1575,7 @@ function demo(){
     {id:"r2",action:"sort",summary:"Treat placement cell mails as urgent",match:{senderContains:["placement"]},set:{level:"urgent",course:null,hide:false}},
     {id:"r3",action:"sort",summary:"Hide Microsoft quarantine notices",match:{fromAddresses:["quarantine@messaging.microsoft.com"]},set:{level:null,course:null,hide:true}}];
   log=["“Delete Unstop reminders” moved 2 mails to Deleted Items."];
+  labs={};demoAll.forEach((m,i)=>{const c=tri[m.id].course;if(c&&i%2===0)(labs[c]||=[]).push(m.id)});labs["To sort"]=["d1","d8"];labs["Open links"]=["d0","d2"];flags=new Set(["d0","d4","d9"]);ixLabs();
   loadSort();done.add("d4");saved.add("u0");saved.add("u3");sortedAt=now;demoFilter();
   const qa=(id,i,dir,h)=>({op:"save",id,uri:"u"+i,name:F[i/3%F.length|0],size:9e4+i*21e3,path:`${cfg.root}\\${dir}\\${F[i/3%F.length|0]}`,over:false,subject:S[i%S.length][0],from:P[i%4],at:new Date(now-h*36e5).toISOString()});
   reqs=[qa("q1",6,"Corporate Finance",.2),qa("q2",9,"Operations Management",.4),qa("q3",0,"Strategic Management",3),qa("q4",3,"Operations Management",5),qa("q5",12,"Strategic Management",7)];
